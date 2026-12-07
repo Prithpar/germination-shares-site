@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spotlight — Germination Shares</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ---------- shared top menu (gn) ---------- */
+.gn{position:sticky;top:0;z-index:60;padding:0 clamp(24px,4vw,72px);font-family:Inter,system-ui,sans-serif}
+.gn-dark{background:rgba(11,26,13,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#FFFFFF}
+.gn-light{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #EEF1EA;color:#152016}
+.gn-in{max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;position:relative}
+.gn-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.gn-logo-tile{background:#FFFFFF;border-radius:10px;padding:4px 6px;display:inline-flex}
+.gn-shares{font-size:11px;font-weight:600;letter-spacing:.24em}
+.gn-dark .gn-shares{color:#D7DF23}.gn-light .gn-shares{color:#5E8F1E}
+.gn-desk{display:flex;gap:2px;align-items:center}
+.gn-top{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;cursor:pointer;font:500 14px Inter,system-ui,sans-serif;text-decoration:none;padding:9px 11px;border-radius:8px;transition:color .15s,background .15s}
+.gn-dark .gn-top{color:#C9D8C2}.gn-light .gn-top{color:#2E3A2A}
+.gn-dark .gn-top:hover,.gn-dark .gn-dd:hover>.gn-top,.gn-dark .gn-dd:focus-within>.gn-top{color:#FFFFFF;background:rgba(255,255,255,.08)}
+.gn-light .gn-top:hover,.gn-light .gn-dd:hover>.gn-top,.gn-light .gn-dd:focus-within>.gn-top{color:#152016;background:#F2F6EC}
+.gn-dark .gn-top.cur{color:#FFFFFF;font-weight:600}.gn-light .gn-top.cur{color:#152016;font-weight:600}
+.gn-dd{position:relative}
+.gn-caret{transition:transform .2s}
+.gn-dd:hover .gn-caret,.gn-dd:focus-within .gn-caret{transform:rotate(180deg)}
+.gn-panel{position:absolute;top:100%;left:-8px;padding-top:12px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;z-index:70}
+.gn-dd:hover>.gn-panel,.gn-dd:focus-within>.gn-panel{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .18s ease,visibility 0s}
+.gn-card{background:#FFFFFF;border:1px solid #E5EADF;border-radius:16px;box-shadow:0 24px 60px rgba(11,26,13,.22);padding:10px;min-width:300px}
+.gn-panel.wide .gn-card{min-width:620px;padding:16px}
+.gn-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gn-ml .gn-cols{grid-template-columns:1fr;gap:4px}
+.gn-h{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#55604E;padding:6px 10px 4px}
+.gn-item{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:10px;text-decoration:none;color:#152016;transition:background .15s}
+.gn-item:hover,.gn-item:focus-visible{background:#F2F6EC;color:#152016}
+.gn-t{font-weight:600;font-size:15px}
+.gn-d{font-size:13px;color:#55604E;line-height:1.35}
+.gn-sub{display:flex;align-items:center;gap:9px;padding:7px 10px 7px 20px;font-size:14px;color:#2E3A2A;text-decoration:none;border-radius:8px}
+.gn-sub:hover{background:#F2F6EC;color:#152016}
+.gn-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.gn-cta{display:flex;gap:10px;align-items:center}
+.gn-signin{font-size:14px;text-decoration:none;padding:8px 6px}
+.gn-dark .gn-signin{color:#C9D8C2}.gn-light .gn-signin{color:#2E3A2A}
+.gn-btn{display:inline-block;font-size:14px;text-decoration:none;border-radius:8px;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
+.gn-btn-lime{background:#D7DF23;color:#1B3A1E;font-weight:600;padding:10px 16px}
+.gn-btn-lime:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(215,223,35,.35);color:#1B3A1E}
+.gn-btn-line{font-weight:500;padding:9px 14px}
+.gn-dark .gn-btn-line{color:#FFFFFF;border:1px solid rgba(255,255,255,.28)}.gn-dark .gn-btn-line:hover{background:rgba(255,255,255,.08)}
+.gn-light .gn-btn-line{color:#1B3A1E;border:1px solid #CFD8C6}.gn-light .gn-btn-line:hover{background:#F2F6EC}
+.gn-m{display:none}
+.gn-m>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:500 15px Inter,system-ui,sans-serif;padding:9px 12px;border-radius:10px}
+.gn-m>summary::-webkit-details-marker{display:none}
+.gn-dark .gn-m>summary{color:#FFFFFF;border:1px solid rgba(255,255,255,.25)}.gn-light .gn-m>summary{color:#152016;border:1px solid #CFD8C6}
+.gn-burger{display:inline-flex;flex-direction:column;gap:4px}.gn-burger span{display:block;width:16px;height:2px;border-radius:2px}
+.gn-dark .gn-burger span{background:#FFFFFF}.gn-light .gn-burger span{background:#1B3A1E}
+.gn-mpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#FFFFFF;border:1px solid #E5EADF;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:8px 18px 18px;max-height:78vh;overflow-y:auto;z-index:80;color:#152016}
+.gn-mg{border-bottom:1px solid #EEF1EA}
+.gn-mg>summary{list-style:none;cursor:pointer;padding:15px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.gn-mg>summary::-webkit-details-marker{display:none}
+.gn-mg>summary::after{content:'+';font-weight:400;font-size:22px;color:#55604E}
+.gn-mg[open]>summary::after{content:'–'}
+.gn-ml{padding:0 0 12px}
+.gn-mlink{display:block;padding:15px 0;font-size:17px;font-weight:600;color:#152016;text-decoration:none;border-bottom:1px solid #EEF1EA}
+.gn-mcta{display:flex;flex-direction:column;gap:10px;padding-top:16px}
+.gn-mcta .gn-btn{text-align:center;font-size:16px;padding:13px 18px}
+.gn-mcta .gn-btn-line{color:#1B3A1E;border:1px solid #CFD8C6}
+@media (max-width:1280px){.gn-signin{display:none}}
+@media (max-width:1080px){.gn-desk,.gn-cta{display:none !important}.gn-m{display:block}}
+
+/* scroll progress, back to top, scrollbar */
+.gs-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:80;pointer-events:none}
+.gs-progress span{display:block;height:100%;background:linear-gradient(90deg,#8EB936,#D7DF23);transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
+.gs-top{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid rgba(215,223,35,.5);background:#1B3A1E;color:#D7DF23;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 30px rgba(15,35,17,.3);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.gs-top.on{opacity:1;transform:none;pointer-events:auto}
+.gs-top:hover{background:#24492A}
+.gs-top:focus-visible{outline:3px solid #D7DF23;outline-offset:3px}
+html{scrollbar-color:#8EB936 #EEF2E8;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#EEF2E8}
+::-webkit-scrollbar-thumb{background:#8EB936;border-radius:999px;border:2px solid #EEF2E8}
+::-webkit-scrollbar-thumb:hover{background:#3F6F12}
+@media (prefers-reduced-motion:reduce){.gs-top,.gs-progress span{transition:none}}
+body{margin:0;background:#FBFCF7}
+.serif{font-family:'Source Serif 4',Georgia,serif;font-weight:400}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.eyebrow{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.18em}
+.wrap{max-width:1400px;margin:0 auto}
+.btn-lime{display:inline-block;background:#D7DF23;color:#1B3A1E;font-weight:600;text-decoration:none;border-radius:10px;white-space:nowrap;padding:15px 22px;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn-lime:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(215,223,35,.4);color:#1B3A1E}
+.btn-dark{display:inline-block;background:#1B3A1E;color:#FFFFFF;font-weight:600;text-decoration:none;border-radius:10px;white-space:nowrap;padding:15px 22px;font-size:16px}
+.btn-line-dark{display:inline-block;color:#FFFFFF;font-weight:500;text-decoration:none;border-radius:10px;border:1px solid rgba(255,255,255,.3);white-space:nowrap;padding:14px 21px;font-size:16px}
+.btn-line-dark:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.in-1{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.in-2{animation:up .8s .08s cubic-bezier(.2,.8,.2,1) both}.in-3{animation:up .8s .18s cubic-bezier(.2,.8,.2,1) both}.in-4{animation:up .8s .28s cubic-bezier(.2,.8,.2,1) both}
+/* ---------- masthead ---------- */
+.np{background:#FBFCF7;color:#0A0C09;padding:clamp(28px,3vw,44px) clamp(24px,4vw,72px) 0}
+.np-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#55604E;padding-bottom:12px;border-bottom:1px solid #0A0C09}
+.mast{text-align:center;padding:clamp(14px,2vw,26px) 0 clamp(10px,1.4vw,18px)}
+.mast h1{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(72px,11vw,176px);line-height:.86;letter-spacing:-.045em;color:#0A0C09}
+.mast h1 i{font-weight:400;color:#3F6F12}
+.mast p{margin:12px 0 0;font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-size:clamp(17px,1.5vw,21px);color:#2E3A2A}
+.np-nav{display:flex;justify-content:center;gap:clamp(14px,3vw,40px);flex-wrap:wrap;padding:12px 0;border-top:3px double #0A0C09;border-bottom:1px solid #0A0C09;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.np-nav a{color:#0A0C09;text-decoration:none}
+.np-nav a:hover{color:#3F6F12}
+/* ---------- front page ---------- */
+.fp{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr) minmax(0,.78fr);gap:0;padding:28px 0 36px}
+.fp>div{padding:0 26px}
+.fp>div+div{border-left:1px solid #C9D2C0}
+.fp>div:first-child{padding-left:0}.fp>div:last-child{padding-right:0}
+.kick{display:block;font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#3F6F12;margin-bottom:8px}
+.nums{display:flex;flex-direction:column}
+.nm{padding:14px 0;border-bottom:1px solid #DCE3D3}
+.nm:first-of-type{padding-top:0}
+.nm b{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:40px;line-height:1;letter-spacing:-.03em;color:#0A0C09}
+.nm span{font-size:13.5px;line-height:1.35;color:#55604E}
+.lead-img{position:relative;aspect-ratio:16/9;background-size:cover;background-position:center;border-radius:2px;overflow:hidden}
+.lead-img figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 8px;background:linear-gradient(transparent,rgba(10,12,9,.65));font-size:12px;color:#E6EEE1}
+.lead h2{margin:16px 0 0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(32px,3.2vw,50px);line-height:1.02;letter-spacing:-.025em;color:#0A0C09}
+.lead .deck{margin:12px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.4;color:#2E3A2A}
+.by{display:block;margin-top:12px;font:500 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;color:#7D8776}
+.lst h3{margin:0 0 10px;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:28px;line-height:1.05;color:#0A0C09}
+.lst ol{list-style:none;margin:0;padding:0;counter-reset:r}
+.lst li{counter-increment:r;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:10px 0;border-bottom:1px solid #DCE3D3;font-size:15px;color:#152016}
+.lst li::before{content:counter(r);font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:22px;color:#3F6F12}
+.lst li b{font:600 15px Inter,system-ui,sans-serif}
+.lst li span{display:block;font-size:12.5px;color:#7D8776}
+.lst li em{font-style:normal;font:600 15px Inter,system-ui,sans-serif;color:#0A0C09}
+.lst .more{display:inline-block;margin-top:12px;font-weight:600;font-size:14px;color:#1B3A1E;text-decoration:none;border-bottom:2px solid #D7DF23}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px double #0A0C09;border-bottom:1px solid #0A0C09}
+.st{padding:22px 26px;display:flex;flex-direction:column;gap:8px}
+.st:first-child{padding-left:0}.st:last-child{padding-right:0}
+.st+.st{border-left:1px solid #C9D2C0}
+.st h3{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;color:#0A0C09}
+.st p{margin:0;font-size:15px;line-height:1.5;color:#55604E}
+.st .by{margin-top:4px}
+/* ---------- the report ---------- */
+.rep{background:#1B3A1E;color:#FFFFFF;padding:clamp(88px,8vw,140px) clamp(24px,4vw,72px)}
+.rep-g{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(40px,6vw,110px);align-items:center}
+.cover{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:8.5/11;background:#FFFEF8;color:#0A0C09;border-radius:4px 10px 10px 4px;box-shadow:0 50px 90px rgba(0,0,0,.45),inset 10px 0 0 #3F6F12,inset 13px 0 0 #2D5A31;padding:30px 30px 26px 44px;display:flex;flex-direction:column;transform:rotate(-3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cover:hover{transform:rotate(-1deg) translateY(-6px)}
+.cv-k{font:500 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#55604E;display:flex;justify-content:space-between}
+.cv-t{margin-top:auto;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:52px;line-height:.92;letter-spacing:-.035em}
+.cv-t i{font-weight:400;color:#3F6F12}
+.cv-s{margin-top:12px;font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-size:17px;line-height:1.3;color:#2E3A2A}
+.cv-bars{display:flex;align-items:flex-end;gap:7px;height:90px;margin:22px 0 18px}
+.cv-bars i{flex:1;background:linear-gradient(180deg,#8EB936,#3F6F12);border-radius:3px 3px 0 0;height:var(--h)}
+.cv-f{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #0A0C09;font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.12em}
+.rep h2{margin:0;font-size:clamp(40px,4.4vw,70px);line-height:1;letter-spacing:-.03em}
+.rep h2 span{font-style:italic;color:#D7DF23}
+.rep-lede{margin:18px 0 0;font-size:18px;line-height:1.55;color:#C9D8C2;max-width:640px}
+.chap{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
+.chap li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:16.5px;color:#E6EEE1}
+.chap li b{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;color:#D7DF23;padding-top:3px}
+.eds{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.ed{border-radius:18px;padding:20px;border:1px solid rgba(215,223,35,.25);background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px}
+.ed .ek{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#D7DF23}
+.ed h4{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:24px}
+.ed p{margin:0;font-size:14.5px;line-height:1.5;color:#B9CBB1}
+.ed.mem{background:#D7DF23;border-color:#D7DF23;color:#1B3A1E}
+.ed.mem .ek{color:#3F6F12}.ed.mem p{color:#24492A}
+/* ---------- events ---------- */
+.ev{background:#FBFCF7;padding:clamp(88px,8vw,140px) clamp(24px,4vw,72px)}
+.ev-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:stretch}
+.ev-img{min-height:420px;border-radius:4px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.ev-img span{position:absolute;left:16px;bottom:14px;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.12em;color:#FFFFFF;background:rgba(10,12,9,.55);padding:6px 9px;border-radius:4px}
+.ev h2{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(38px,4vw,62px);line-height:1;letter-spacing:-.03em;color:#0A0C09}
+.cal{display:flex;flex-direction:column;border-top:1px solid #0A0C09;margin-top:24px}
+.cl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid #C9D2C0}
+.cl .dt{display:flex;flex-direction:column;align-items:center;justify-content:center;height:76px;border:1.5px solid #0A0C09;border-radius:4px}
+.cl .dt b{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:28px;line-height:1}
+.cl .dt span{font:600 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#3F6F12}
+.cl h3{margin:0 0 4px;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:23px;color:#0A0C09}
+.cl p{margin:0;font-size:15px;line-height:1.45;color:#55604E}
+.ev-note{margin-top:18px;font-size:14px;line-height:1.5;color:#55604E}
+/* ---------- access ---------- */
+.acc{background:#FFFFFF;padding:clamp(88px,8vw,140px) clamp(24px,4vw,72px)}
+.acc h2{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:clamp(38px,4vw,62px);line-height:1;letter-spacing:-.03em;color:#0A0C09}
+.tiers3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border-top:3px double #0A0C09}
+.t3{padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px}
+.t3:first-child{padding-left:0}.t3:last-child{padding-right:0}
+.t3+.t3{border-left:1px solid #C9D2C0}
+.t3 .tk{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#3F6F12}
+.t3 h3{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:28px;color:#0A0C09}
+.t3 .pr{font-size:14px;color:#7D8776}
+.t3 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.t3 li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;font-size:15.5px;line-height:1.45;color:#152016}
+.t3 li::before{content:'✓';font-weight:700;color:#3F6F12}
+.never{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:18px 22px;border-radius:14px;background:#0A0C09;color:#FFFFFF}
+.never b{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#D7DF23}
+.never span{font-size:15px;color:#E6EEE1}
+.never i{font-style:normal;color:#55604E}
+/* ---------- reveal ---------- */
+html.js{scroll-behavior:smooth}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s !important}.d2{transition-delay:.16s !important}.d3{transition-delay:.24s !important}
+.js .rv:not(.in) .cv-bars i{height:4% !important}
+.cv-bars i{transition:height 1s cubic-bezier(.2,.8,.2,1) .4s}
+@media (max-width:1100px){.fp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fp>div{padding:0 0 22px}.fp>div+div{border-left:0}.fp .lead{grid-column:1/-1;order:-1;border-bottom:1px solid #C9D2C0;margin-bottom:22px}.fp .nums{padding-right:22px !important}.fp .lst{padding-left:22px !important;border-left:1px solid #C9D2C0 !important}.rep-g,.ev-g{grid-template-columns:minmax(0,1fr)}.stories,.tiers3{grid-template-columns:minmax(0,1fr)}.st,.t3{padding-left:0 !important;padding-right:0 !important}.st+.st,.t3+.t3{border-left:0;border-top:1px solid #C9D2C0}}
+@media (max-width:760px){.fp{grid-template-columns:minmax(0,1fr)}.fp .nums{padding-right:0 !important}.fp .lst{padding-left:0 !important;border-left:0 !important}.eds{grid-template-columns:minmax(0,1fr)}.ev-img{min-height:260px}.np-top span:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){html.js{scroll-behavior:auto}.in-1,.in-2,.in-3,.in-4{animation:none !important}.js .rv{opacity:1 !important;transform:none !important;transition:none !important}.js .rv:not(.in) .cv-bars i{height:var(--h) !important}}
+/* =========== v2: edition front page (bento) =========== */
+.ed-hero{position:relative;overflow:clip;background:radial-gradient(50% 60% at 85% 0%,rgba(215,223,35,.28),rgba(215,223,35,0) 70%),radial-gradient(40% 50% at 0% 30%,rgba(142,185,54,.16),rgba(142,185,54,0) 70%),#F7F9F3;padding:clamp(40px,4.5vw,72px) clamp(24px,4vw,72px) clamp(64px,6vw,100px)}
+.ed-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:clamp(28px,3vw,44px)}
+.ed-title{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:clamp(64px,8.6vw,138px);line-height:1;letter-spacing:-.05em;color:#0A0C09;padding-bottom:.08em}
+.ed-title i{color:#3F6F12}
+.ed-strap{margin:10px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:#2E3A2A;max-width:620px}
+.ed-meta{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.ed-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1B3A1E;color:#D7DF23;font:600 12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.12em}
+.ed-pill i{width:8px;height:8px;border-radius:50%;background:#D7DF23;animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.ed-past{display:flex;gap:6px;font:500 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;color:#7D8776}
+.ed-past span{padding:6px 10px;border-radius:999px;border:1px solid #DCE8C6;background:#FFFFFF}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:14px}
+.tile{position:relative;border-radius:26px;overflow:hidden;padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+a.tile:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(21,32,22,.16)}
+.tk2{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em}
+.t-cover{grid-column:span 7;grid-row:span 3;background-size:cover;background-position:center;color:#FFFFFF;justify-content:flex-end;padding:30px;min-height:520px}
+.t-cover::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,9,0) 30%,rgba(10,12,9,.82))}
+.t-cover>*{position:relative}
+.t-cover .tk2{color:#D7DF23}
+.t-cover h2{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:clamp(32px,3.2vw,50px);line-height:1.04;letter-spacing:-.025em;max-width:640px}
+.t-cover p{margin:0;font-size:16px;line-height:1.5;color:#E6EEE1;max-width:560px}
+.t-cover .rd{align-self:flex-start;margin-top:6px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);font-weight:600;font-size:14px}
+.t-num{grid-column:span 5;background:#1B3A1E;color:#FFFFFF}
+.t-num .tk2{color:#D7DF23}
+.t-num .big{font:600 clamp(56px,5vw,84px)/1 Inter,system-ui,sans-serif;letter-spacing:-.05em}
+.t-num .sub{font-size:14.5px;color:#C9D8C2}
+.spark{display:flex;align-items:flex-end;gap:5px;height:54px;margin-top:auto}
+.spark i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#D7DF23,#8EB936);height:var(--h);transition:height 1s cubic-bezier(.2,.8,.2,1) .3s}
+.js .rv:not(.in) .spark i{height:6% !important}
+.t-num .mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+.mini3 b{display:block;font:600 22px Inter,system-ui,sans-serif;letter-spacing:-.03em}
+.mini3 span{font:500 10px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;color:#9FB397}
+.t-list{grid-column:span 5;grid-row:span 2;background:#FFFFFF;border:1px solid #DCE8C6}
+.t-list .tk2{color:#3F6F12}
+.t-list h3{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:28px;line-height:1.08;color:#0A0C09}
+.rk{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.rk-r{display:grid;grid-template-columns:26px minmax(0,1fr) 40px;gap:10px;align-items:center}
+.rk-r .n{font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#3F6F12}
+.rk-r .nm{display:flex;flex-direction:column;gap:5px;font:600 14.5px Inter,system-ui,sans-serif;color:#152016}
+.rk-r .bar{height:6px;border-radius:999px;background:#EEF2E8;overflow:hidden}
+.rk-r .bar i{display:block;height:100%;width:var(--w);border-radius:999px;background:linear-gradient(90deg,#3F6F12,#8EB936);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1) .2s}
+.js .rv:not(.in) .rk-r .bar i{transform:scaleX(0)}
+.rk-r .v{text-align:right;font:600 15px Inter,system-ui,sans-serif;color:#0A0C09}
+.t-list .more{margin-top:auto;font-weight:600;font-size:14px;color:#1B3A1E}
+.t-story{grid-column:span 4;min-height:220px}
+.t-story h3{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:25px;line-height:1.12}
+.t-story p{margin:0;font-size:14.5px;line-height:1.5}
+.t-story .arw{margin-top:auto;font-weight:700;font-size:20px}
+.s1{background:#D7DF23;color:#1B3A1E}.s1 .tk2{color:#3F6F12}.s1 p{color:#24492A}
+.s2{background:#EEF5E1;color:#152016}.s2 .tk2{color:#3F6F12}.s2 p{color:#55604E}
+.s3{background:#FFF6D6;color:#152016}.s3 .tk2{color:#7A5E1C}.s3 p{color:#55604E}
+.t-gala{grid-column:span 7;background:#0F2311;color:#FFFFFF;display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:center}
+.t-gala .tk2{color:#FFD978}
+.t-gala h3{margin:6px 0 6px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:30px;line-height:1.08}
+.t-gala p{margin:0;font-size:14.5px;line-height:1.5;color:#C9D8C2}
+.stub{border-radius:14px;background:#FFF8E6;color:#1A1A12;padding:14px;text-align:center;display:flex;flex-direction:column;gap:4px;position:relative;transform:rotate(4deg);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.stub::before,.stub::after{content:'';position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#0F2311}
+.stub::before{left:-8px}.stub::after{right:-8px}
+.stub .a{font:700 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#7A5E1C}
+.stub b{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:24px;line-height:1}
+.stub span{font-size:12px;color:#6E6650;border-top:1.5px dashed #C9A44C;padding-top:6px;margin-top:4px}
+.t-rep{grid-column:span 5;background:linear-gradient(150deg,#FFFEF8,#EEF5E1);border:1px solid #DCE8C6;display:grid;grid-template-columns:112px minmax(0,1fr);gap:26px;align-items:center;padding-left:30px}
+.mini-cover{width:92px;height:120px;border-radius:3px 7px 7px 3px;background:#FFFEF8;box-shadow:0 14px 28px rgba(21,32,22,.2),inset 6px 0 0 #3F6F12;padding:12px 10px 10px 14px;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:14px;line-height:1;color:#0A0C09;transform:rotate(-5deg)}
+.mini-cover i{font-weight:400;color:#3F6F12}
+.t-rep .tk2{color:#3F6F12}
+.t-rep h3{margin:4px 0 4px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:24px;line-height:1.1;color:#0A0C09}
+.t-rep p{margin:0;font-size:14px;line-height:1.45;color:#55604E}
+.js .bento .tile.rv:not(.in){transform:translateY(30px) scale(.98)}
+.bento .tile.rv{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+/* gala section */
+.gl2{background:#0F2311;color:#FFFFFF;padding:clamp(88px,8vw,140px) clamp(24px,4vw,72px)}
+.gl2-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,5vw,90px);align-items:center}
+.gl2-img{position:relative;min-height:460px;border-radius:26px;background-size:cover;background-position:center;overflow:hidden}
+.gl2-img .stub{position:absolute;right:22px;bottom:22px;width:190px}
+.gl2-img .stub::before,.gl2-img .stub::after{background:#1B3A1E}
+.gl2 h2{margin:0;font-size:clamp(40px,4.4vw,68px);line-height:1;letter-spacing:-.03em}
+.gl2 h2 em{color:#FFD978}
+.gl2 .lede{margin:18px 0 0;font-size:18px;line-height:1.55;color:#C9D8C2}
+.gi{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.14)}
+.gi li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:16px;color:#E6EEE1}
+.gi li b{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#FFD978;padding-top:3px}
+.gl2 .note{margin-top:16px;font-size:13.5px;line-height:1.5;color:#9FB397}
+/* access cards */
+.acc2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.ac{border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;border:1px solid #DCE8C6;background:#FBFCF7}
+.ac .tk{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#3F6F12}
+.ac h3{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:28px;color:#0A0C09}
+.ac .pr{font-size:14px;color:#7D8776}
+.ac ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.ac li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;font-size:15.5px;line-height:1.45;color:#152016}
+.ac li::before{content:'✓';font-weight:700;color:#3F6F12}
+.ac.mem{background:#1B3A1E;border-color:#1B3A1E}.ac.mem h3{color:#FFFFFF}.ac.mem .tk{color:#D7DF23}.ac.mem .pr{color:#9FB397}.ac.mem li{color:#E6EEE1}.ac.mem li::before{color:#D7DF23}
+.never2{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14.5px;color:#55604E}
+.never2 b{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#0A0C09;padding:6px 10px;border-radius:999px;background:#EEF5E1}
+@media (max-width:1100px){.bento{grid-template-columns:repeat(6,minmax(0,1fr))}.t-cover,.t-gala{grid-column:span 6}.t-num,.t-list,.t-rep{grid-column:span 6}.t-story{grid-column:span 3}.t-list{grid-row:span 1}.gl2-g,.acc2{grid-template-columns:minmax(0,1fr)}.ed-head{grid-template-columns:minmax(0,1fr)}.ed-meta{align-items:flex-start}}
+@media (max-width:760px){.bento{grid-template-columns:minmax(0,1fr)}.t-cover,.t-num,.t-list,.t-rep,.t-gala,.t-story{grid-column:auto}.t-cover{min-height:440px;grid-row:auto}.t-gala{grid-template-columns:minmax(0,1fr)}.stub{max-width:200px}.gi li{grid-template-columns:minmax(0,1fr);gap:4px}.ed-past{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.ed-pill i{animation:none}.js .rv:not(.in) .spark i{height:var(--h) !important}.js .rv:not(.in) .rk-r .bar i{transform:none}}
+/* =========== v3: editorial meets modern =========== */
+.ed-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0;margin-bottom:28px;border-top:1px solid #0A0C09;border-bottom:1px solid #DCE3D3}
+.ed-tabs a{padding:7px 13px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;color:#152016;text-decoration:none;border:1px solid transparent}
+.ed-tabs a:first-child{background:#0A0C09;color:#FFFFFF}
+.ed-tabs a:hover{border-color:#C9D2C0}
+.top2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,3vw,44px)}
+.lead2 .ph{display:block;aspect-ratio:16/9;border-radius:20px;background-size:cover;background-position:center;background-color:#1B3A1E;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.lead2:hover .ph{transform:scale(1.01)}
+.lead2{display:block;text-decoration:none;color:inherit}
+.tag{display:inline-block;font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#3F6F12;text-transform:uppercase}
+.lead2 .tag{margin-top:18px}
+.lead2 h2{margin:8px 0 0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:clamp(34px,3.4vw,54px);line-height:1.04;letter-spacing:-.025em;color:#0A0C09;max-width:900px}
+.lead2 p{margin:12px 0 0;font-size:18px;line-height:1.5;color:#2E3A2A;max-width:760px}
+.meta{display:block;margin-top:12px;font:500 11.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;color:#7D8776}
+.side2{display:flex;flex-direction:column;gap:18px}
+.latest h3,.sec-h h3{margin:0;font:600 12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#0A0C09}
+.latest{border-top:3px solid #0A0C09;padding-top:12px}
+.lt{display:block;padding:14px 0;border-bottom:1px solid #DCE3D3;text-decoration:none;color:inherit}
+.lt b{display:block;margin-top:4px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:20px;line-height:1.2;color:#0A0C09}
+.lt:hover b{color:#3F6F12}
+.lt .meta{margin-top:6px}
+.qs{border-radius:20px;background:#1B3A1E;color:#FFFFFF;padding:20px;display:flex;flex-direction:column;gap:6px}
+.qs .tk2{color:#D7DF23}
+.qs .big{font:600 48px/1 Inter,system-ui,sans-serif;letter-spacing:-.05em}
+.qs .sub{font-size:13.5px;color:#C9D8C2}
+.qs .spark{height:40px;margin-top:8px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:clamp(40px,4vw,60px) 0 18px;padding-top:12px;border-top:3px solid #0A0C09}
+.sec-h a{font-weight:600;font-size:14px;color:#1B3A1E;text-decoration:none;border-bottom:2px solid #D7DF23}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px)}
+.c3{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.c3 .im{position:relative;aspect-ratio:auto;height:150px;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;padding:18px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.c3:hover .im{transform:translateY(-4px)}
+.c3 .im b{font:600 clamp(40px,3.4vw,54px)/1 Inter,system-ui,sans-serif;letter-spacing:-.05em}
+.c3 .im span{position:absolute;top:16px;left:18px;font:600 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em}
+.c3 .im.i1{background:radial-gradient(80% 80% at 100% 0%,#FFFFFF66,transparent 60%),#D7DF23;color:#1B3A1E}
+.c3 .im.i2{background:radial-gradient(80% 80% at 100% 0%,#8EB93655,transparent 60%),#1B3A1E;color:#D7DF23}
+.c3 .im.i3{background:radial-gradient(80% 80% at 100% 0%,#FFFFFF88,transparent 60%),#FFF0C2;color:#5B4313}
+.c3 .tag{margin-top:6px}
+.c3 h4{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;color:#0A0C09}
+.c3:hover h4{color:#3F6F12}
+.c3 p{margin:0;font-size:15px;line-height:1.5;color:#55604E}
+.row3{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;margin-top:clamp(40px,4vw,60px)}
+.row3 .t-list,.row3 .t-gala{grid-column:auto;grid-row:auto}
+@media (max-width:1100px){.top2,.row3{grid-template-columns:minmax(0,1fr)}.cards3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:760px){.cards3{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</helmet>
+<div class="sp-root" style="font-family: Inter, system-ui, sans-serif; color: #152016; background: #FBFCF7; width: 100%; overflow-x: clip">
+<header class="gn gn-light">
+<div class="gn-in">
+<a href="Main.dc.html" class="gn-brand"><img src="/_blob/d143b2e1b188841cabae9f68adeb03a7" alt="Germination Shares home" style="height: 40px; width: auto"><span style="display: flex; flex-direction: column; line-height: 1.05"><span class="serif" style="font-size: 20px">Germination</span><span class="gn-shares">SHARES</span></span></a>
+<nav aria-label="Main" class="gn-desk"><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">Platform<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel wide"><div class="gn-card"><div class="gn-cols"><div><div class="gn-h">FOR COMPANIES</div><a href="Exchange.dc.html" class="gn-item"><span class="gn-t">The Exchange</span><span class="gn-d">The membership for companies</span></a><a href="Exchange.dc.html#console" class="gn-sub"><span class="gn-dot" style="background: #8EB936"></span>Partner Console</a><a href="Exchange.dc.html#data" class="gn-sub"><span class="gn-dot" style="background: #D7DF23"></span>Impact Data</a><a href="Exchange.dc.html#cert" class="gn-sub"><span class="gn-dot" style="background: #FFD978"></span>Certificates &amp; Profile</a><a href="Exchange.dc.html#workforce" class="gn-sub"><span class="gn-dot" style="background: #B9D36A"></span>Workforce Service</a></div><div><div class="gn-h">OPEN TO EVERYONE</div><a href="Shares.dc.html" class="gn-item"><span class="gn-t">Shares</span><span class="gn-d">The standard unit of verified service</span></a><a href="Ledger.dc.html" class="gn-item"><span class="gn-t">Ledger by Germination</span><span class="gn-d">Our AI agent measures every act and flags anything odd</span></a><a href="Registry.dc.html" class="gn-item"><span class="gn-t">The Registry</span><span class="gn-d">Look up any Share on the public record</span></a></div></div></div></div></div><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">Solutions<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel wide"><div class="gn-card"><div class="gn-cols"><div><div class="gn-h">FOR COMPANIES</div><a href="CorporateGiving.dc.html" class="gn-item"><span class="gn-t">Corporate giving</span><span class="gn-d">Your own impact dashboard</span></a><a href="LawFirms.dc.html" class="gn-item"><span class="gn-t">Law firms</span><span class="gn-d">Staffed pro bono, confirmed by legal aid</span></a><a href="HealthSystems.dc.html" class="gn-item"><span class="gn-t">Health systems</span><span class="gn-d">Evidence for your next CHNA</span></a></div><div><div class="gn-h">JOIN FREE</div><a href="Nonprofits.dc.html" class="gn-item"><span class="gn-t">Nonprofits</span><span class="gn-d">Turn hosted hours into grants</span></a><a href="Volunteers.dc.html" class="gn-item"><span class="gn-t">Volunteers</span><span class="gn-d">Confirmed hours, no signature chase</span></a></div></div></div></div></div><a href="Spotlight.dc.html" class="gn-top cur">Spotlight</a><a href="Pricing.dc.html" class="gn-top">Pricing</a><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">About<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel"><div class="gn-card"><a href="About.dc.html" class="gn-item"><span class="gn-t">About &amp; founders</span><span class="gn-d">Who we are</span></a><a href="FAQ.dc.html" class="gn-item"><span class="gn-t">FAQ</span><span class="gn-d">Common questions</span></a></div></div></div></nav>
+<div class="gn-cta"><a href="Main.dc.html" class="gn-signin">Sign in</a><a href="Join.dc.html" class="gn-btn gn-btn-line">Join free</a><a href="Demo.dc.html" class="gn-btn gn-btn-lime">Book a demo</a></div>
+<details class="gn-m"><summary aria-label="Open menu"><span class="gn-burger"><span></span><span></span><span></span></span>Menu</summary><div class="gn-mpanel"><details class="gn-mg"><summary>Platform</summary><div class="gn-ml"><div class="gn-h">FOR COMPANIES</div><a href="Exchange.dc.html" class="gn-item"><span class="gn-t">The Exchange</span><span class="gn-d">The membership for companies</span></a><a href="Exchange.dc.html#console" class="gn-sub"><span class="gn-dot" style="background: #8EB936"></span>Partner Console</a><a href="Exchange.dc.html#data" class="gn-sub"><span class="gn-dot" style="background: #D7DF23"></span>Impact Data</a><a href="Exchange.dc.html#cert" class="gn-sub"><span class="gn-dot" style="background: #FFD978"></span>Certificates &amp; Profile</a><a href="Exchange.dc.html#workforce" class="gn-sub"><span class="gn-dot" style="background: #B9D36A"></span>Workforce Service</a><div class="gn-h" style="margin-top: 10px">OPEN TO EVERYONE</div><a href="Shares.dc.html" class="gn-item"><span class="gn-t">Shares</span><span class="gn-d">The standard unit of verified service</span></a><a href="Ledger.dc.html" class="gn-item"><span class="gn-t">Ledger by Germination</span><span class="gn-d">Our AI agent measures every act and flags anything odd</span></a><a href="Registry.dc.html" class="gn-item"><span class="gn-t">The Registry</span><span class="gn-d">Look up any Share on the public record</span></a></div></details><details class="gn-mg"><summary>Solutions</summary><div class="gn-ml"><div class="gn-cols"><div><div class="gn-h">FOR COMPANIES</div><a href="CorporateGiving.dc.html" class="gn-item"><span class="gn-t">Corporate giving</span><span class="gn-d">Your own impact dashboard</span></a><a href="LawFirms.dc.html" class="gn-item"><span class="gn-t">Law firms</span><span class="gn-d">Staffed pro bono, confirmed by legal aid</span></a><a href="HealthSystems.dc.html" class="gn-item"><span class="gn-t">Health systems</span><span class="gn-d">Evidence for your next CHNA</span></a></div><div><div class="gn-h">JOIN FREE</div><a href="Nonprofits.dc.html" class="gn-item"><span class="gn-t">Nonprofits</span><span class="gn-d">Turn hosted hours into grants</span></a><a href="Volunteers.dc.html" class="gn-item"><span class="gn-t">Volunteers</span><span class="gn-d">Confirmed hours, no signature chase</span></a></div></div></div></details><a href="Spotlight.dc.html" class="gn-mlink">Spotlight</a><a href="Pricing.dc.html" class="gn-mlink">Pricing</a><details class="gn-mg"><summary>About</summary><div class="gn-ml"><a href="About.dc.html" class="gn-item"><span class="gn-t">About &amp; founders</span><span class="gn-d">Who we are</span></a><a href="FAQ.dc.html" class="gn-item"><span class="gn-t">FAQ</span><span class="gn-d">Common questions</span></a></div></details><div class="gn-mcta"><a href="Demo.dc.html" class="gn-btn gn-btn-lime">Book a demo</a><a href="Join.dc.html" class="gn-btn gn-btn-line">Join free</a><a href="Main.dc.html" class="gn-mlink" style="border: 0; text-align: center; font-weight: 500">Sign in</a></div></div></details>
+</div></header>
+
+<!-- Edition front page -->
+<div class="ed-hero" id="front">
+<div class="wrap">
+<div class="ed-head">
+<div><h1 class="ed-title in-2">Spotlight<i>.</i></h1><p class="ed-strap in-3">The people, nonprofits and companies behind Philadelphia’s service, each quarter.</p></div>
+<div class="ed-meta in-3"><span class="ed-pill"><i></i>Q1 2027 EDITION</span><span class="ed-past"><span>Q4 2026</span><span>Q3 2026</span><span>Archive</span></span></div>
+</div>
+<nav class="ed-tabs in-3" aria-label="Spotlight sections"><a href="#front">Front page</a><a href="#report">The Canopy Report</a><a href="#gala">The annual gala</a></nav>
+<div class="top2">
+<a href="#report" class="lead2 in-4"><span class="ph" style="background-image: url('/_blob/01ac791f3f870e6c60ca5e5dd6305fab')" role="img" aria-label="Draft Day Gala, The Germination Project"></span><span class="tag">Cover story · Legal access</span><h2>Legal aid led the city’s first quarter. These are the people behind it.</h2><p>Northside Legal Aid hosted 186 Shares of tenant and record-clearing work. Three member companies funded most of it.</p><span class="meta">BY THE SPOTLIGHT DESK · APR 3, 2027 · 5 MIN READ</span></a>
+<div class="side2 in-4"><div class="latest"><h3>LATEST</h3><a href="#front" class="lt"><span class="tag">Report</span><b>The Canopy Report, Q1 2027: legal access leads</b><span class="meta">APR 10 · 2 MIN READ</span></a><a href="#front" class="lt"><span class="tag">Nonprofits</span><b>Three new hosts joined in Kensington</b><span class="meta">APR 8 · 2 MIN READ</span></a><a href="#front" class="lt"><span class="tag">The gala</span><b>Nominations open for this year’s honorees</b><span class="meta">APR 5 · 1 MIN READ</span></a><a href="#front" class="lt"><span class="tag">Members</span><b>Two health systems joined The Exchange</b><span class="meta">APR 2 · 2 MIN READ</span></a></div>
+<div class="qs rv"><span class="tk2">THIS QUARTER</span><span class="big num cu" data-to="1284">1,284</span><span class="sub">Shares across 31 nonprofits and 18 member companies</span><div class="spark" aria-hidden="true"><i style="--h: 30%; transition-delay: 0.00s"></i><i style="--h: 38%; transition-delay: 0.05s"></i><i style="--h: 35%; transition-delay: 0.10s"></i><i style="--h: 46%; transition-delay: 0.15s"></i><i style="--h: 52%; transition-delay: 0.20s"></i><i style="--h: 49%; transition-delay: 0.25s"></i><i style="--h: 61%; transition-delay: 0.30s"></i><i style="--h: 58%; transition-delay: 0.35s"></i><i style="--h: 70%; transition-delay: 0.40s"></i><i style="--h: 74%; transition-delay: 0.45s"></i><i style="--h: 83%; transition-delay: 0.50s"></i><i style="--h: 100%; transition-delay: 0.55s"></i></div></div></div>
+</div>
+<div class="sec-h rv"><h3>ACROSS THE NETWORK</h3><a href="#front">All stories →</a></div>
+<div class="cards3"><a href="#front" class="c3 rv d1"><span class="im i1"><span>PROFILE</span><b>41<small style="font-size: 15px; font-weight: 500; letter-spacing: 0; margin-left: 8px">Shares funded</small></b></span><span class="tag">Nonprofits</span><h4>Riverside Food turned one drive into 41 funded Shares</h4><p>Thirty-eight volunteers, one roster, confirmed in a single step.</p><span class="meta">APR 1 · 3 MIN READ</span></a><a href="#front" class="c3 rv d2"><span class="im i2"><span>TEAMS</span><b>400<small style="font-size: 15px; font-weight: 500; letter-spacing: 0; margin-left: 8px">hours</small></b></span><span class="tag">Civic Cup</span><h4>A West Philadelphia student team reached 400 hours</h4><p>Tutoring and park cleanups, recognized at the team level.</p><span class="meta">MAR 28 · 3 MIN READ</span></a><a href="#front" class="c3 rv d3"><span class="im i3"><span>MEMBERS</span><b>6<small style="font-size: 15px; font-weight: 500; letter-spacing: 0; margin-left: 8px">tenant clinics</small></b></span><span class="tag">Companies</span><h4>Keystone Mutual’s legal team staffed six tenant clinics</h4><p>The company’s first full quarter on The Exchange.</p><span class="meta">MAR 21 · 4 MIN READ</span></a></div>
+<div class="row3" id="lists">
+<div class="tile t-list rv"><span class="tk2">THE LIST · Q1 2027</span><h3>Top companies by Shares funded</h3><div class="rk"><div class="rk-r"><span class="n">1</span><span class="nm">Keystone Mutual<span class="bar"><i style="--w: 100%; transition-delay: 0.0s"></i></span></span><span class="v">146</span></div><div class="rk-r"><span class="n">2</span><span class="nm">Harbor &amp; Pine<span class="bar"><i style="--w: 81%; transition-delay: 0.1s"></i></span></span><span class="v">118</span></div><div class="rk-r"><span class="n">3</span><span class="nm">Delaware Valley Health<span class="bar"><i style="--w: 66%; transition-delay: 0.2s"></i></span></span><span class="v">97</span></div><div class="rk-r"><span class="n">4</span><span class="nm">Schuylkill Partners<span class="bar"><i style="--w: 51%; transition-delay: 0.3s"></i></span></span><span class="v">74</span></div><div class="rk-r"><span class="n">5</span><span class="nm">Brandywine Analytics<span class="bar"><i style="--w: 36%; transition-delay: 0.4s"></i></span></span><span class="v">52</span></div></div><a href="Registry.dc.html" class="more">Full rankings on the Registry →</a></div>
+<a href="#gala" class="tile t-gala rv d1"><div><span class="tk2">THE ANNUAL GALA · PHILADELPHIA</span><h3>One night to recognize the city’s community changemakers.</h3><p>Every member company is invited.</p></div><div class="stub"><span class="a">ADMIT · MEMBER</span><b>Germination Gala</b><span>Philadelphia · 2027</span></div></a>
+</div>
+</div></div>
+
+<!-- The Canopy Report -->
+<section class="rep" id="report" style="scroll-margin-top: var(--gn-h, 65px)">
+<div class="wrap rep-g">
+<div class="cover rv" aria-label="Cover of The Canopy Report, Q1 2027 (sample)"><span class="cv-k"><span>Q1 2027</span><span>PHILADELPHIA</span></span><div class="cv-bars"><i style="--h: 44%"></i><i style="--h: 58%"></i><i style="--h: 51%"></i><i style="--h: 70%"></i><i style="--h: 64%"></i><i style="--h: 82%"></i><i style="--h: 76%"></i><i style="--h: 95%"></i></div><span class="cv-t">The Canopy <i>Report.</i></span><span class="cv-s">Corporate and community impact, measured in confirmed Shares.</span><span class="cv-f" style="margin-top: 22px"><span>GERMINATION SHARES</span><span>NO. 01</span></span></div>
+<div class="rv d1">
+<span class="eyebrow" style="color: #D7DF23">PUBLISHED EVERY QUARTER</span>
+<h2 class="serif" style="margin-top: 14px">The Canopy Report. <span>The standard read on civic impact.</span></h2>
+<p class="rep-lede">One report each quarter, built entirely from confirmed Shares. Companies use it to benchmark. Nonprofits and volunteers use it to see their work in context.</p>
+<ol class="chap"><li><b>01</b>The quarter in numbers</li><li><b>02</b>Company rankings and sector benchmarks</li><li><b>03</b>Causes and neighborhoods</li><li><b>04</b>The nonprofit and volunteer edition</li></ol>
+<div class="eds"><div class="ed"><span class="ek">PUBLIC EDITION · FREE</span><h4>For everyone</h4><p>Headline numbers, the quarter’s lists, cause trends and the nonprofit and volunteer edition.</p></div><div class="ed mem"><span class="ek">MEMBER EDITION · INCLUDED IN MEMBERSHIP</span><h4>For member companies</h4><p>Your results against your sector, full data tables and downloads, and a briefing with the report team each quarter.</p></div></div>
+</div>
+</div></section>
+
+<!-- The annual gala -->
+<section class="gl2" id="gala" style="scroll-margin-top: var(--gn-h, 65px)">
+<div class="wrap gl2-g">
+<div class="gl2-img rv" style="background-image: url('/_blob/10e49c5a10af72ceb67dfb4889321705')"><div class="stub"><span class="a">ADMIT · MEMBER</span><b>Germination Gala</b><span>Philadelphia · 2027</span></div></div>
+<div class="rv d1">
+<span class="eyebrow" style="color: #FFD978">THE ANNUAL GALA</span>
+<h2 class="serif" style="margin-top: 14px">One night a year, <em>the whole network in one room.</em></h2>
+<p class="lede">Each year in Philadelphia, volunteers, nonprofits and member companies come together to recognize the community changemakers behind the year’s work. Every member company receives standard invitations.</p>
+<ul class="gi"><li><b>WHO’S HONORED</b>Community changemakers: volunteers, teams, nonprofits and companies</li><li><b>MEMBERS</b>Standard invitations included with membership</li><li><b>TABLES</b>Reserved tables and sponsorships, sold separately</li></ul>
+<p class="note">Buying a table or sponsorship never changes who is honored. Date and venue to be announced.</p>
+</div>
+</div></section>
+
+<!-- What's free and what's for members -->
+<section class="acc" id="access" style="scroll-margin-top: var(--gn-h, 65px)">
+<div class="wrap">
+<h2 class="rv serif" style="font-weight: 400">What’s free, and what’s for members.</h2>
+<div class="acc2 rv d1"><div class="ac"><span class="tk">FREE TO READ</span><h3>Everyone</h3><span class="pr">No account needed</span><ul><li>The Spotlight front page and stories</li><li>The public edition of The Canopy Report</li><li>Quarterly lists of companies and nonprofits</li><li>Nonprofit and volunteer profiles, shared with their OK</li><li>Event announcements</li></ul></div><div class="ac mem"><span class="tk">MEMBERS</span><h3>Member companies</h3><span class="pr">Included in Exchange membership</span><ul><li>The member edition of The Canopy Report</li><li>Your sector benchmarks and data downloads</li><li>A quarterly briefing with the report team</li><li>Your Partner Profile on Spotlight</li><li>Standard invitations to the annual gala</li></ul></div><div class="ac"><span class="tk">ADD-ONS</span><h3>Member companies</h3><span class="pr">Priced by event</span><ul><li>Access to select events throughout the year</li><li>Reserved gala tables and sponsorship</li><li>A Canopy briefing for your leadership team</li><li>A hosted service day for your employees</li></ul></div></div>
+<div class="never2 rv"><b>NEVER FOR SALE</b><span>A place in a story · a rank on a list · an honoree slot · coverage by our media partners</span></div>
+</div></section>
+
+<!-- CTA -->
+<section style="overflow: clip; background: radial-gradient(60% 90% at 50% 120%, rgba(215,223,35,.3) 0%, rgba(215,223,35,0) 60%), #0F2311; color: #FFFFFF; text-align: center; padding: clamp(88px, 8vw, 130px) clamp(24px, 4vw, 72px)">
+<div class="rv" style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<span class="eyebrow" style="color: #D7DF23">THE CANOPY REPORT · Q1 2027</span>
+<h2 class="serif" style="margin: 0; font-size: clamp(38px, 4.4vw, 66px); line-height: 1; letter-spacing: -.03em">Get the next report <span style="font-style: italic; color: #D7DF23">first.</span></h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center"><a href="Join.dc.html" class="btn-lime">Get the public edition</a><a href="Exchange.dc.html" class="btn-line-dark">Become a member →</a></div>
+</div></section>
+
+<!-- Footer (compact) -->
+<div style="padding: 32px clamp(24px, 4vw, 72px); background: #0B1A0D; font-size: 14px; color: #9FB397">
+<div class="wrap" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap"><span>© 2026 Germination Shares. Sample data shown.</span><span style="display: flex; gap: 18px; flex-wrap: wrap"><a href="Main.dc.html" style="color: #9FB397; text-decoration: none">Home</a><a href="Exchange.dc.html" style="color: #9FB397; text-decoration: none">The Exchange</a><a href="Shares.dc.html" style="color: #9FB397; text-decoration: none">Shares</a><a href="Ledger.dc.html" style="color: #9FB397; text-decoration: none">Ledger</a><a href="Registry.dc.html" style="color: #9FB397; text-decoration: none">The Registry</a><a href="Spotlight.dc.html" style="color: #9FB397; text-decoration: none">Spotlight</a><a href="FAQ.dc.html" style="color: #9FB397; text-decoration: none">FAQ</a></span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

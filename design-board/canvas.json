@@ -1,0 +1,197 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 8400,
+      "is_interactive": true,
+      "title": "Homepage",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Types.dc.html": {
+      "h": 2560,
+      "title": "Type options",
+      "w": 1440,
+      "x": 2040,
+      "y": 0
+    },
+    "Exchange.dc.html": {
+      "expand": "fill",
+      "h": 7700,
+      "is_interactive": true,
+      "title": "The Exchange",
+      "w": 1440,
+      "x": 3560,
+      "y": 0
+    },
+    "Shares.dc.html": {
+      "expand": "fill",
+      "h": 6900,
+      "is_interactive": true,
+      "title": "Shares",
+      "w": 1440,
+      "x": 5080,
+      "y": 0
+    },
+    "Ledger.dc.html": {
+      "expand": "fill",
+      "h": 4400,
+      "is_interactive": true,
+      "title": "Ledger",
+      "w": 1440,
+      "x": 6600,
+      "y": 0
+    },
+    "Registry.dc.html": {
+      "expand": "fill",
+      "h": 4300,
+      "is_interactive": true,
+      "title": "The Registry",
+      "w": 1440,
+      "x": 8120,
+      "y": 0
+    },
+    "LawFirms.dc.html": {
+      "expand": "fill",
+      "h": 5000,
+      "is_interactive": true,
+      "title": "Law firms",
+      "w": 1440,
+      "x": 9640,
+      "y": 0
+    },
+    "HealthSystems.dc.html": {
+      "expand": "fill",
+      "h": 3900,
+      "is_interactive": true,
+      "title": "Health systems",
+      "w": 1440,
+      "x": 11160,
+      "y": 0
+    },
+    "Nonprofits.dc.html": {
+      "expand": "fill",
+      "h": 3500,
+      "is_interactive": true,
+      "title": "Nonprofits",
+      "w": 1440,
+      "x": 12680,
+      "y": 0
+    },
+    "Volunteers.dc.html": {
+      "expand": "fill",
+      "h": 4250,
+      "is_interactive": true,
+      "title": "Volunteers",
+      "w": 1440,
+      "x": 14200,
+      "y": 0
+    },
+    "CorporateGiving.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "title": "Corporate giving",
+      "w": 1440,
+      "x": 15720,
+      "y": 0
+    },
+    "Spotlight.dc.html": {
+      "expand": "fill",
+      "h": 5200,
+      "is_interactive": true,
+      "title": "Spotlight",
+      "w": 1440,
+      "x": 17240,
+      "y": 0
+    },
+    "Pricing.dc.html": {
+      "expand": "fill",
+      "h": 3900,
+      "is_interactive": true,
+      "title": "Pricing",
+      "w": 1440,
+      "x": 18760,
+      "y": 0
+    },
+    "About.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "About",
+      "w": 1440,
+      "x": 20280,
+      "y": 0
+    },
+    "FAQ.dc.html": {
+      "expand": "fill",
+      "h": 4700,
+      "is_interactive": true,
+      "title": "FAQ",
+      "w": 1440,
+      "x": 21800,
+      "y": 0
+    },
+    "Demo.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "Book a demo",
+      "w": 1440,
+      "x": 23320,
+      "y": 0
+    },
+    "Join.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "Join free",
+      "w": 1440,
+      "x": 24840,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-06T02:50:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "file": "Main.dc.html",
+    "view": "focused"
+  },
+  "notes": {
+    "n1": {
+      "fill": "orange",
+      "size": 24,
+      "text": "Before this goes public, replace or confirm:\n\n1. Partner and nonprofit names (logo strip, ticker, stories) are the prototype's fictional sample orgs. Swap in real ones only with written OK.\n2. Numbers marked Sample, and the calculator's hours and spotlight tiers, are illustrative. Set real packages and pricing.\n3. Media network: The Philadelphia Citizen keeps donors out of its journalism, so offer sponsorships, events and ads, never promised coverage. Name media partners only once agreed.\n4. Galas and events: confirm with The Germination Project what partner recognition it can offer (arm's-length).\n5. Founders: confirm titles and that Ajay is happy to be named.\n6. Civic Cup figures (18 teams, 92 students, 11 Fellows): confirm the wording with The Germination Project.\n7. Proof section uses 2026 Fellow pilot facts (22 portfolios, 69 activities, 18% evidence adjustment, one project scored seven times): confirm TGP is happy to publish them.\n8. Section and footer links scroll within this page until the subpages exist.",
+      "w": 440,
+      "x": 1520,
+      "y": 0
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Types.dc.html",
+    "Exchange.dc.html",
+    "Shares.dc.html",
+    "Ledger.dc.html",
+    "Registry.dc.html",
+    "LawFirms.dc.html",
+    "HealthSystems.dc.html",
+    "Nonprofits.dc.html",
+    "Volunteers.dc.html",
+    "CorporateGiving.dc.html",
+    "Spotlight.dc.html",
+    "Pricing.dc.html",
+    "About.dc.html",
+    "FAQ.dc.html",
+    "Demo.dc.html",
+    "Join.dc.html"
+  ],
+  "pages": [],
+  "title": "Germination Shares homepage redesign"
+}

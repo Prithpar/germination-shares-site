@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a demo — Germination Shares</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ---------- shared top menu (gn) ---------- */
+.gn{position:sticky;top:0;z-index:60;padding:0 clamp(24px,4vw,72px);font-family:Inter,system-ui,sans-serif}
+.gn-dark{background:rgba(11,26,13,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#FFFFFF}
+.gn-light{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #EEF1EA;color:#152016}
+.gn-in{max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;position:relative}
+.gn-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.gn-logo-tile{background:#FFFFFF;border-radius:10px;padding:4px 6px;display:inline-flex}
+.gn-shares{font-size:11px;font-weight:600;letter-spacing:.24em}
+.gn-dark .gn-shares{color:#D7DF23}.gn-light .gn-shares{color:#5E8F1E}
+.gn-desk{display:flex;gap:2px;align-items:center}
+.gn-top{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;cursor:pointer;font:500 14px Inter,system-ui,sans-serif;text-decoration:none;padding:9px 11px;border-radius:8px;transition:color .15s,background .15s}
+.gn-dark .gn-top{color:#C9D8C2}.gn-light .gn-top{color:#2E3A2A}
+.gn-dark .gn-top:hover,.gn-dark .gn-dd:hover>.gn-top,.gn-dark .gn-dd:focus-within>.gn-top{color:#FFFFFF;background:rgba(255,255,255,.08)}
+.gn-light .gn-top:hover,.gn-light .gn-dd:hover>.gn-top,.gn-light .gn-dd:focus-within>.gn-top{color:#152016;background:#F2F6EC}
+.gn-dark .gn-top.cur{color:#FFFFFF;font-weight:600}.gn-light .gn-top.cur{color:#152016;font-weight:600}
+.gn-dd{position:relative}
+.gn-caret{transition:transform .2s}
+.gn-dd:hover .gn-caret,.gn-dd:focus-within .gn-caret{transform:rotate(180deg)}
+.gn-panel{position:absolute;top:100%;left:-8px;padding-top:12px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;z-index:70}
+.gn-dd:hover>.gn-panel,.gn-dd:focus-within>.gn-panel{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .18s ease,visibility 0s}
+.gn-card{background:#FFFFFF;border:1px solid #E5EADF;border-radius:16px;box-shadow:0 24px 60px rgba(11,26,13,.22);padding:10px;min-width:300px}
+.gn-panel.wide .gn-card{min-width:620px;padding:16px}
+.gn-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gn-ml .gn-cols{grid-template-columns:1fr;gap:4px}
+.gn-h{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#55604E;padding:6px 10px 4px}
+.gn-item{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:10px;text-decoration:none;color:#152016;transition:background .15s}
+.gn-item:hover,.gn-item:focus-visible{background:#F2F6EC;color:#152016}
+.gn-t{font-weight:600;font-size:15px}
+.gn-d{font-size:13px;color:#55604E;line-height:1.35}
+.gn-sub{display:flex;align-items:center;gap:9px;padding:7px 10px 7px 20px;font-size:14px;color:#2E3A2A;text-decoration:none;border-radius:8px}
+.gn-sub:hover{background:#F2F6EC;color:#152016}
+.gn-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.gn-cta{display:flex;gap:10px;align-items:center}
+.gn-signin{font-size:14px;text-decoration:none;padding:8px 6px}
+.gn-dark .gn-signin{color:#C9D8C2}.gn-light .gn-signin{color:#2E3A2A}
+.gn-btn{display:inline-block;font-size:14px;text-decoration:none;border-radius:8px;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
+.gn-btn-lime{background:#D7DF23;color:#1B3A1E;font-weight:600;padding:10px 16px}
+.gn-btn-lime:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(215,223,35,.35);color:#1B3A1E}
+.gn-btn-line{font-weight:500;padding:9px 14px}
+.gn-dark .gn-btn-line{color:#FFFFFF;border:1px solid rgba(255,255,255,.28)}.gn-dark .gn-btn-line:hover{background:rgba(255,255,255,.08)}
+.gn-light .gn-btn-line{color:#1B3A1E;border:1px solid #CFD8C6}.gn-light .gn-btn-line:hover{background:#F2F6EC}
+.gn-m{display:none}
+.gn-m>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:500 15px Inter,system-ui,sans-serif;padding:9px 12px;border-radius:10px}
+.gn-m>summary::-webkit-details-marker{display:none}
+.gn-dark .gn-m>summary{color:#FFFFFF;border:1px solid rgba(255,255,255,.25)}.gn-light .gn-m>summary{color:#152016;border:1px solid #CFD8C6}
+.gn-burger{display:inline-flex;flex-direction:column;gap:4px}.gn-burger span{display:block;width:16px;height:2px;border-radius:2px}
+.gn-dark .gn-burger span{background:#FFFFFF}.gn-light .gn-burger span{background:#1B3A1E}
+.gn-mpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#FFFFFF;border:1px solid #E5EADF;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:8px 18px 18px;max-height:78vh;overflow-y:auto;z-index:80;color:#152016}
+.gn-mg{border-bottom:1px solid #EEF1EA}
+.gn-mg>summary{list-style:none;cursor:pointer;padding:15px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.gn-mg>summary::-webkit-details-marker{display:none}
+.gn-mg>summary::after{content:'+';font-weight:400;font-size:22px;color:#55604E}
+.gn-mg[open]>summary::after{content:'–'}
+.gn-ml{padding:0 0 12px}
+.gn-mlink{display:block;padding:15px 0;font-size:17px;font-weight:600;color:#152016;text-decoration:none;border-bottom:1px solid #EEF1EA}
+.gn-mcta{display:flex;flex-direction:column;gap:10px;padding-top:16px}
+.gn-mcta .gn-btn{text-align:center;font-size:16px;padding:13px 18px}
+.gn-mcta .gn-btn-line{color:#1B3A1E;border:1px solid #CFD8C6}
+@media (max-width:1280px){.gn-signin{display:none}}
+@media (max-width:1080px){.gn-desk,.gn-cta{display:none !important}.gn-m{display:block}}
+
+/* scroll progress, back to top, scrollbar */
+.gs-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:80;pointer-events:none}
+.gs-progress span{display:block;height:100%;background:linear-gradient(90deg,#8EB936,#D7DF23);transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
+.gs-top{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid rgba(215,223,35,.5);background:#1B3A1E;color:#D7DF23;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 30px rgba(15,35,17,.3);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.gs-top.on{opacity:1;transform:none;pointer-events:auto}
+.gs-top:hover{background:#24492A}
+.gs-top:focus-visible{outline:3px solid #D7DF23;outline-offset:3px}
+html{scrollbar-color:#8EB936 #EEF2E8;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#EEF2E8}
+::-webkit-scrollbar-thumb{background:#8EB936;border-radius:999px;border:2px solid #EEF2E8}
+::-webkit-scrollbar-thumb:hover{background:#3F6F12}
+@media (prefers-reduced-motion:reduce){.gs-top,.gs-progress span{transition:none}}
+body{margin:0;background:#F7F9F3}
+.serif{font-family:'Source Serif 4',Georgia,serif;font-weight:400}
+.eyebrow{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.18em}
+.wrap{max-width:1400px;margin:0 auto}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.in-1{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.in-2{animation:up .8s .08s cubic-bezier(.2,.8,.2,1) both}.in-3{animation:up .8s .18s cubic-bezier(.2,.8,.2,1) both}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fm .full{grid-column:1/-1}
+.fm label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2E3A2A}
+.fm input,.fm select,.fm textarea{font:400 16px Inter,system-ui,sans-serif;color:#152016;background:#FFFFFF;border:1px solid #C9D8C2;border-radius:10px;padding:12px 13px;outline:0;transition:border-color .2s,box-shadow .2s;width:100%;box-sizing:border-box}
+.fm textarea{min-height:96px;resize:vertical}
+.fm input:focus,.fm select:focus,.fm textarea:focus{border-color:#3F6F12;box-shadow:0 0 0 4px rgba(215,223,35,.35)}
+.fm button{grid-column:1/-1;margin-top:6px;border:0;cursor:pointer;background:#D7DF23;color:#1B3A1E;font:600 16px Inter,system-ui,sans-serif;border-radius:10px;padding:15px 22px;transition:transform .2s,box-shadow .2s}
+.fm button:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(215,223,35,.45)}
+.fm .fine{grid-column:1/-1;margin:0;font-size:12.5px;line-height:1.5;color:#7D8776}
+.thanks{display:none;flex-direction:column;gap:10px;align-items:flex-start}
+.sent .fm{display:none}.sent .thanks{display:flex}
+.thanks b{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;color:#152016}
+.thanks span{font-size:16px;line-height:1.55;color:#55604E}
+.thanks .ok{width:52px;height:52px;border-radius:50%;background:#D7DF23;display:flex;align-items:center;justify-content:center;color:#1B3A1E}
+/* demo */
+.dm{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:calc(100vh - 65px)}
+.dm-l{background:radial-gradient(70% 60% at 10% 0%,rgba(215,223,35,.18),rgba(215,223,35,0) 60%),#1B3A1E;color:#FFFFFF;padding:clamp(48px,6vw,96px) clamp(24px,4vw,72px);display:flex;flex-direction:column;gap:28px}
+.dm-l h1{margin:0;font-size:clamp(48px,5vw,84px);line-height:1;letter-spacing:-.04em}
+.dm-l h1 i{color:#D7DF23}
+.dm-l .sub{margin:0;max-width:500px;font-size:18px;line-height:1.55;color:#C9D8C2}
+.agenda{list-style:none;margin:0;padding:0;max-width:520px;border-top:1px solid rgba(255,255,255,.18)}
+.agenda li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.agenda .t{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;color:#D7DF23;padding-top:3px}
+.agenda b{display:block;font-size:17px;font-weight:600}
+.agenda span{font-size:15px;line-height:1.45;color:#C9D8C2}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who a{font-size:14px;color:#E6EEE1;text-decoration:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 13px}
+.who a:hover{background:#D7DF23;color:#1B3A1E;border-color:#D7DF23}
+.dm-r{padding:clamp(48px,6vw,96px) clamp(24px,4vw,72px);display:flex;align-items:flex-start;justify-content:center}
+.card{width:100%;max-width:600px;background:#FFFFFF;border:1px solid #DCE8C6;border-radius:24px;padding:clamp(24px,3vw,36px);box-shadow:0 30px 60px rgba(21,32,22,.08)}
+.card h2{margin:0 0 6px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:30px;color:#152016}
+.card .lead{margin:0 0 22px;font-size:15px;color:#55604E}
+.alt{margin-top:18px;padding-top:16px;border-top:1px dashed #C9D8C2;font-size:14px;color:#55604E}
+.alt a{color:#3F6F12;font-weight:600}
+/* join */
+.jn{padding:clamp(56px,6vw,96px) clamp(24px,4vw,72px) clamp(80px,7vw,120px);background:radial-gradient(50% 50% at 50% 0%,rgba(215,223,35,.28),rgba(215,223,35,0) 70%),#F7F9F3;text-align:center}
+.jn h1{margin:12px 0 0;font-size:clamp(52px,6vw,96px);line-height:.98;letter-spacing:-.045em;color:#152016}
+.jn h1 i{color:#3F6F12}
+.jn .sub{margin:16px auto 0;max-width:560px;font-size:18px;line-height:1.55;color:#2E3A2A}
+.jn .card{margin:36px auto 0;text-align:left}
+.role{position:absolute;opacity:0;pointer-events:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:14px;background:#EEF2E8;margin-bottom:22px}
+.seg label{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;padding:12px 10px;border-radius:10px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.seg label b{font-size:16px;color:#152016}
+.seg label span{font-size:12.5px;color:#55604E}
+#as-vol:checked~.card .seg label[for=as-vol],#as-npo:checked~.card .seg label[for=as-npo]{background:#FFFFFF;box-shadow:0 4px 14px rgba(21,32,22,.08)}
+#as-vol:focus-visible~.card .seg label[for=as-vol],#as-npo:focus-visible~.card .seg label[for=as-npo]{outline:2px solid #3F6F12}
+.npo-only{display:none !important}
+#as-npo:checked~.card .npo-only{display:flex !important}
+#as-npo:checked~.card .vol-only{display:none !important}
+.perks{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:14px;color:#55604E}
+.perks span::before{content:'✓ ';color:#3F6F12;font-weight:700}
+@media (max-width:1000px){.dm{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.fm{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.in-1,.in-2,.in-3{animation:none !important}}
+
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #152016; background: #F7F9F3; width: 100%; overflow-x: clip">
+<header class="gn gn-light">
+<div class="gn-in">
+<a href="index.html" class="gn-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OSAxNzUiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDg5IDE3NSI+PHBhdGggZmlsbD0iI0FBOTYyRSIgZD0iTTI2LjggMTU5LjVjMC04LjQgNi44LTE1LjMgMTUuMy0xNS4zczE1LjMgNi44IDE1LjMgMTUuM2MwIDguNC02LjggMTUuMy0xNS4zIDE1LjNzLTE1LjMtNi44LTE1LjMtMTUuMyIvPjxwYXRoIGZpbGw9IiM4RUI5MzYiIGQ9Ik01OC42LjFoLS4ydi0uMWMtMTMuOCAwLTMzLjIgMTUuMy0zMy4yIDE1LjNzMTkuMyAxNS4zIDMzLjEgMTUuM2guMmM4LjQgMCAxNS4zLTYuOCAxNS4zLTE1LjNzLTYuOC0xNS4yLTE1LjItMTUuMiIvPjxwYXRoIGQ9Ik0zOC44IDMxYzguNC40IDEwLjIgMTIuNyAxMC4yIDI5LjEgMCAxNi43LTEuOSAyOC43LTEwIDI5LjFoLS4yYy04LjItLjQtMTAuMS0xMi40LTEwLjEtMjkuMS0uMS0xNS4zIDItMjguNyAxMC4xLTI5LjFtMy41IDY3LjFjLTE1LjItMS4zLTM4LjUtMy42LTM4LjUtMTQuNiAwLTMuNSAxLjctNS4zIDQuNS03LjcgNi4zIDguNSAxNy42IDE0LjEgMzAuNSAxNC4xIDE5LjggMCAzNS44LTEzLjMgMzUuOC0yOS43IDAtNC45LTEuNS05LjctNC4xLTEzLjdsLS4zLS41LS4zLS41YzExLjEtMy4xIDE5LjEtMTEuNyAxOS4xLTIxLjkgMC0xMi45LTEyLjktMjMuMy0yOC43LTIzLjNoLTEuNGMxNS4zLjYgMjcuNCAxMC43IDI3LjQgMjMuMiAwIDkuNC02LjkgMTcuNS0xNi44IDIxLjItNi4zLTguNS0xNy42LTE0LjItMzAuNS0xNC4yLTIwIDAtMzYgMTMuMi0zNiAyOS42IDAgNS41IDIgMTEgNSAxNS4xLTE1LjEgMTEuNy03LjEgMzQuNyAxMC4xIDQ2LjJsLS40LS4xYy41LjMgMSAuNSAxLjUuOWguMmM2LjIgMy40IDEyLjYgNi40IDIzIDguMiAyMC4zIDMuNCAzMi4zIDYuOCAzMi4zIDIyLjEgMCA0LjEtMS4zIDcuNy0zLjYgMTAuNy0yLjggNC45LTEwLjggOS4xLTIxLjggMTEuOCAyNC4yLTMuNSAzNi43LTE5LjQgMzYuNy0zNi4zLS4xLTE2LjktMTEuNC0zNi40LTQzLjctNDAuNiIvPjwvc3ZnPg==" alt="Germination Shares home" style="height: 40px; width: auto"><span style="display: flex; flex-direction: column; line-height: 1.05"><span class="serif" style="font-size: 20px">Germination</span><span class="gn-shares">SHARES</span></span></a>
+<nav aria-label="Main" class="gn-desk"><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">Platform<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel wide"><div class="gn-card"><div class="gn-cols"><div><div class="gn-h">FOR COMPANIES</div><a href="exchange.html" class="gn-item"><span class="gn-t">The Exchange</span><span class="gn-d">The membership for companies</span></a><a href="exchange.html#console" class="gn-sub"><span class="gn-dot" style="background: #8EB936"></span>Partner Console</a><a href="exchange.html#data" class="gn-sub"><span class="gn-dot" style="background: #D7DF23"></span>Impact Data</a><a href="exchange.html#cert" class="gn-sub"><span class="gn-dot" style="background: #FFD978"></span>Certificates &amp; Profile</a><a href="exchange.html#workforce" class="gn-sub"><span class="gn-dot" style="background: #B9D36A"></span>Workforce Service</a></div><div><div class="gn-h">OPEN TO EVERYONE</div><a href="shares.html" class="gn-item"><span class="gn-t">Shares</span><span class="gn-d">The standard unit of verified service</span></a><a href="ledger.html" class="gn-item"><span class="gn-t">Ledger by Germination</span><span class="gn-d">Our AI agent measures every act and flags anything odd</span></a><a href="registry.html" class="gn-item"><span class="gn-t">The Registry</span><span class="gn-d">Look up any Share on the public record</span></a></div></div></div></div></div><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">Solutions<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel wide"><div class="gn-card"><div class="gn-cols"><div><div class="gn-h">FOR COMPANIES</div><a href="corporate-giving.html" class="gn-item"><span class="gn-t">Corporate giving</span><span class="gn-d">Your own impact dashboard</span></a><a href="law-firms.html" class="gn-item"><span class="gn-t">Law firms</span><span class="gn-d">Staffed pro bono, confirmed by legal aid</span></a><a href="health-systems.html" class="gn-item"><span class="gn-t">Health systems</span><span class="gn-d">Evidence for your next CHNA</span></a></div><div><div class="gn-h">JOIN FREE</div><a href="nonprofits.html" class="gn-item"><span class="gn-t">Nonprofits</span><span class="gn-d">Turn hosted hours into grants</span></a><a href="volunteers.html" class="gn-item"><span class="gn-t">Volunteers</span><span class="gn-d">Confirmed hours, no signature chase</span></a></div></div></div></div></div><a href="spotlight.html" class="gn-top">Spotlight</a><a href="pricing.html" class="gn-top">Pricing</a><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">About<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel"><div class="gn-card"><a href="about.html" class="gn-item"><span class="gn-t">About &amp; founders</span><span class="gn-d">Who we are</span></a><a href="faq.html" class="gn-item"><span class="gn-t">FAQ</span><span class="gn-d">Common questions</span></a></div></div></div></nav>
+<div class="gn-cta"><a href="index.html" class="gn-signin">Sign in</a><a href="join.html" class="gn-btn gn-btn-line">Join free</a><a href="demo.html" class="gn-btn gn-btn-lime">Book a demo</a></div>
+<details class="gn-m"><summary aria-label="Open menu"><span class="gn-burger"><span></span><span></span><span></span></span>Menu</summary><div class="gn-mpanel"><details class="gn-mg"><summary>Platform</summary><div class="gn-ml"><div class="gn-h">FOR COMPANIES</div><a href="exchange.html" class="gn-item"><span class="gn-t">The Exchange</span><span class="gn-d">The membership for companies</span></a><a href="exchange.html#console" class="gn-sub"><span class="gn-dot" style="background: #8EB936"></span>Partner Console</a><a href="exchange.html#data" class="gn-sub"><span class="gn-dot" style="background: #D7DF23"></span>Impact Data</a><a href="exchange.html#cert" class="gn-sub"><span class="gn-dot" style="background: #FFD978"></span>Certificates &amp; Profile</a><a href="exchange.html#workforce" class="gn-sub"><span class="gn-dot" style="background: #B9D36A"></span>Workforce Service</a><div class="gn-h" style="margin-top: 10px">OPEN TO EVERYONE</div><a href="shares.html" class="gn-item"><span class="gn-t">Shares</span><span class="gn-d">The standard unit of verified service</span></a><a href="ledger.html" class="gn-item"><span class="gn-t">Ledger by Germination</span><span class="gn-d">Our AI agent measures every act and flags anything odd</span></a><a href="registry.html" class="gn-item"><span class="gn-t">The Registry</span><span class="gn-d">Look up any Share on the public record</span></a></div></details><details class="gn-mg"><summary>Solutions</summary><div class="gn-ml"><div class="gn-cols"><div><div class="gn-h">FOR COMPANIES</div><a href="corporate-giving.html" class="gn-item"><span class="gn-t">Corporate giving</span><span class="gn-d">Your own impact dashboard</span></a><a href="law-firms.html" class="gn-item"><span class="gn-t">Law firms</span><span class="gn-d">Staffed pro bono, confirmed by legal aid</span></a><a href="health-systems.html" class="gn-item"><span class="gn-t">Health systems</span><span class="gn-d">Evidence for your next CHNA</span></a></div><div><div class="gn-h">JOIN FREE</div><a href="nonprofits.html" class="gn-item"><span class="gn-t">Nonprofits</span><span class="gn-d">Turn hosted hours into grants</span></a><a href="volunteers.html" class="gn-item"><span class="gn-t">Volunteers</span><span class="gn-d">Confirmed hours, no signature chase</span></a></div></div></div></details><a href="spotlight.html" class="gn-mlink">Spotlight</a><a href="pricing.html" class="gn-mlink">Pricing</a><details class="gn-mg"><summary>About</summary><div class="gn-ml"><a href="about.html" class="gn-item"><span class="gn-t">About &amp; founders</span><span class="gn-d">Who we are</span></a><a href="faq.html" class="gn-item"><span class="gn-t">FAQ</span><span class="gn-d">Common questions</span></a></div></details><div class="gn-mcta"><a href="demo.html" class="gn-btn gn-btn-lime">Book a demo</a><a href="join.html" class="gn-btn gn-btn-line">Join free</a><a href="index.html" class="gn-mlink" style="border: 0; text-align: center; font-weight: 500">Sign in</a></div></div></details>
+</div></header>
+
+<!-- Demo -->
+<div class="dm"><div class="dm-l">
+<div class="in-1" style="font-size: 13px; color: #9FB397"><a href="index.html" style="color: #9FB397; text-decoration: none">Home</a> / Book a demo</div>
+<h1 class="serif in-2">Book a <i>demo.</i></h1>
+<p class="sub in-2">Thirty minutes with our team. We’ll show you the platform with sample data built around your causes.</p>
+<ul class="agenda in-3"><li><span class="t">0–5 MIN</span><div><b>Your goals</b><span>Where your giving, pro bono or community benefit program stands today.</span></div></li><li><span class="t">5–20 MIN</span><div><b>A live walkthrough</b><span>Your dashboard, how service is confirmed and how funding reaches nonprofits.</span></div></li><li><span class="t">20–30 MIN</span><div><b>Pricing and next steps</b><span>What membership and funding would look like for your organization.</span></div></li></ul>
+<div class="in-3" style="display: flex; flex-direction: column; gap: 12px"><span class="eyebrow" style="color: #9FB397">SEE HOW IT WORKS FOR</span><div class="who"><a href="corporate-giving.html">Corporate giving</a><a href="law-firms.html">Law firms</a><a href="health-systems.html">Health systems</a></div></div>
+</div><div class="dm-r"><div class="card in-2">
+<h2>Tell us about you</h2><p class="lead">We’ll email you to pick a time.</p>
+<form class="fm" action="#">
+<label>First name<input name="first" autocomplete="given-name" required></label>
+<label>Last name<input name="last" autocomplete="family-name" required></label>
+<label class="full">Work email<input name="email" type="email" autocomplete="email" required></label>
+<label>Organization<input name="org" autocomplete="organization" required></label>
+<label>Organization type<select name="type"><option>Company</option><option>Law firm</option><option>Health system</option><option>Foundation</option><option>Other</option></select></label>
+<label class="full">Size<select name="size"><option>Under 250 people</option><option>250–1,000</option><option>1,000–5,000</option><option>5,000+</option></select></label>
+<label class="full">What would you like to cover? (optional)<textarea name="notes"></textarea></label>
+<button type="submit">Request a demo</button>
+<p class="fine">We’ll only use this to schedule your demo.</p>
+</form>
+<div class="thanks" role="status"><span class="ok"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Thanks. We’ll be in touch.</b><span>Look for an email from our team to pick a time. In the meantime, see <a href="pricing.html" style="color: #3F6F12">pricing</a>.</span></div>
+<div class="alt">Volunteer or nonprofit? <a href="join.html">Join free →</a></div>
+</div></div></div>
+
+<!-- Footer (compact) -->
+<div style="padding: 32px clamp(24px, 4vw, 72px); background: #0B1A0D; font-size: 14px; color: #9FB397">
+<div class="wrap" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap"><span>© 2026 Germination Shares. Sample data shown.</span><span style="display: flex; gap: 18px; flex-wrap: wrap"><a href="index.html" style="color: #9FB397; text-decoration: none">Home</a><a href="exchange.html" style="color: #9FB397; text-decoration: none">The Exchange</a><a href="shares.html" style="color: #9FB397; text-decoration: none">Shares</a><a href="ledger.html" style="color: #9FB397; text-decoration: none">Ledger</a><a href="registry.html" style="color: #9FB397; text-decoration: none">The Registry</a><a href="spotlight.html" style="color: #9FB397; text-decoration: none">Spotlight</a><a href="pricing.html" style="color: #9FB397; text-decoration: none">Pricing</a><a href="about.html" style="color: #9FB397; text-decoration: none">About</a><a href="faq.html" style="color: #9FB397; text-decoration: none">FAQ</a></span></div>
+</div>
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.rv'));
+  // count-up numbers: start from zero only on the website, and only for ones not yet on screen
+  function fmt(n, dec, pre, suf) { var s = dec ? n.toFixed(dec) : Math.round(n).toLocaleString('en-US'); return (pre || '') + s + (suf || ''); }
+  var cus = [].slice.call(document.querySelectorAll('.cu'));
+  cus.forEach(function (c) { c._to = parseFloat(c.getAttribute('data-to')); c._dec = +(c.getAttribute('data-dec') || 0); c._pre = c.getAttribute('data-pre') || ''; c._suf = c.getAttribute('data-suf') || ''; });
+  function count(c) {
+    if (c._done) return; c._done = true;
+    if (reduce) { c.textContent = fmt(c._to, c._dec, c._pre, c._suf); return; }
+    var t0 = null, dur = 1400;
+    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); p = 1 - Math.pow(1 - p, 3); c.textContent = fmt(c._to * p, c._dec, c._pre, c._suf); if (p < 1) requestAnimationFrame(step); else c.textContent = fmt(c._to, c._dec, c._pre, c._suf); }
+    requestAnimationFrame(step);
+  }
+  function show(e) { e.classList.add('in'); [].forEach.call(e.querySelectorAll('.cu'), count); }
+  function sweep() {
+    var vh = window.innerHeight || 800;
+    for (var i = 0; i < els.length; i++) { var e = els[i]; if (!e.classList.contains('in') && e.getBoundingClientRect().top < vh * 0.92) show(e); }
+  }
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(show); return; }
+  var vh0 = window.innerHeight || 800;
+  cus.forEach(function (c) { if (c.getBoundingClientRect().top > vh0 * 0.92) c.textContent = fmt(0, c._dec, c._pre, c._suf); });
+  var io = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  els.forEach(function (e) { io.observe(e); });
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; sweep(); }); } }, { passive: true });
+  window.addEventListener('resize', sweep); window.addEventListener('load', sweep);
+  window.addEventListener('hashchange', function () { setTimeout(sweep, 50); });
+  sweep();
+  // safety net: anything still hidden after 6 seconds of being on the page gets shown when scrolled to
+})();
+
+(function(){var m=document.querySelector('.gn-m');if(!m)return;
+[].forEach.call(document.querySelectorAll('.gn-m a'),function(a){a.addEventListener('click',function(){m.removeAttribute('open')})});
+document.addEventListener('click',function(e){if(m.hasAttribute('open')&&!m.contains(e.target))m.removeAttribute('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){m.removeAttribute('open');var a=document.activeElement;if(a&&a.closest&&a.closest('.gn-dd'))a.blur()}});
+var g=document.querySelector('.gn');function setH(){if(g)document.documentElement.style.setProperty('--gn-h',g.offsetHeight+'px')}setH();window.addEventListener('resize',setH);})();
+(function(){if(window.__gsScrollUI)return;window.__gsScrollUI=1;
+var bar=document.createElement('div');bar.className='gs-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span></span>';document.body.appendChild(bar);
+var fill=bar.firstChild;
+var btn=document.createElement('button');btn.type='button';btn.className='gs-top';btn.setAttribute('aria-label','Back to top');
+btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+document.body.appendChild(btn);
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});var t=document.querySelector('.gn a, a, button');});
+var tick=false;function upd(){tick=false;var h=document.documentElement.scrollHeight-window.innerHeight;var y=window.scrollY||window.pageYOffset;var p=h>0?Math.min(1,y/h):0;fill.style.transform='scaleX('+p+')';btn.classList.toggle('on',y>window.innerHeight*0.8);}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});window.addEventListener('resize',upd);upd();})();
+
+(function(){
+  document.querySelectorAll('form.fm').forEach(function(f){
+    f.addEventListener('submit',function(e){e.preventDefault(); var c=f.closest('.card'); c.classList.add('sent'); var t=c.querySelector('.thanks'); if(t){t.setAttribute('tabindex','-1'); t.focus();}});
+  });
+  var h=(location.hash||'').replace('#','');
+  if(h==='nonprofit'){var r=document.getElementById('as-npo'); if(r) r.checked=true;}
+  if(h==='volunteer'){var v=document.getElementById('as-vol'); if(v) v.checked=true;}
+})();
+
+</script>
+</body>
+</html>

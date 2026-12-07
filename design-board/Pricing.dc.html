@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pricing — Germination Shares</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ---------- shared top menu (gn) ---------- */
+.gn{position:sticky;top:0;z-index:60;padding:0 clamp(24px,4vw,72px);font-family:Inter,system-ui,sans-serif}
+.gn-dark{background:rgba(11,26,13,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#FFFFFF}
+.gn-light{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #EEF1EA;color:#152016}
+.gn-in{max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;position:relative}
+.gn-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.gn-logo-tile{background:#FFFFFF;border-radius:10px;padding:4px 6px;display:inline-flex}
+.gn-shares{font-size:11px;font-weight:600;letter-spacing:.24em}
+.gn-dark .gn-shares{color:#D7DF23}.gn-light .gn-shares{color:#5E8F1E}
+.gn-desk{display:flex;gap:2px;align-items:center}
+.gn-top{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;cursor:pointer;font:500 14px Inter,system-ui,sans-serif;text-decoration:none;padding:9px 11px;border-radius:8px;transition:color .15s,background .15s}
+.gn-dark .gn-top{color:#C9D8C2}.gn-light .gn-top{color:#2E3A2A}
+.gn-dark .gn-top:hover,.gn-dark .gn-dd:hover>.gn-top,.gn-dark .gn-dd:focus-within>.gn-top{color:#FFFFFF;background:rgba(255,255,255,.08)}
+.gn-light .gn-top:hover,.gn-light .gn-dd:hover>.gn-top,.gn-light .gn-dd:focus-within>.gn-top{color:#152016;background:#F2F6EC}
+.gn-dark .gn-top.cur{color:#FFFFFF;font-weight:600}.gn-light .gn-top.cur{color:#152016;font-weight:600}
+.gn-dd{position:relative}
+.gn-caret{transition:transform .2s}
+.gn-dd:hover .gn-caret,.gn-dd:focus-within .gn-caret{transform:rotate(180deg)}
+.gn-panel{position:absolute;top:100%;left:-8px;padding-top:12px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;z-index:70}
+.gn-dd:hover>.gn-panel,.gn-dd:focus-within>.gn-panel{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .18s ease,visibility 0s}
+.gn-card{background:#FFFFFF;border:1px solid #E5EADF;border-radius:16px;box-shadow:0 24px 60px rgba(11,26,13,.22);padding:10px;min-width:300px}
+.gn-panel.wide .gn-card{min-width:620px;padding:16px}
+.gn-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gn-ml .gn-cols{grid-template-columns:1fr;gap:4px}
+.gn-h{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#55604E;padding:6px 10px 4px}
+.gn-item{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:10px;text-decoration:none;color:#152016;transition:background .15s}
+.gn-item:hover,.gn-item:focus-visible{background:#F2F6EC;color:#152016}
+.gn-t{font-weight:600;font-size:15px}
+.gn-d{font-size:13px;color:#55604E;line-height:1.35}
+.gn-sub{display:flex;align-items:center;gap:9px;padding:7px 10px 7px 20px;font-size:14px;color:#2E3A2A;text-decoration:none;border-radius:8px}
+.gn-sub:hover{background:#F2F6EC;color:#152016}
+.gn-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.gn-cta{display:flex;gap:10px;align-items:center}
+.gn-signin{font-size:14px;text-decoration:none;padding:8px 6px}
+.gn-dark .gn-signin{color:#C9D8C2}.gn-light .gn-signin{color:#2E3A2A}
+.gn-btn{display:inline-block;font-size:14px;text-decoration:none;border-radius:8px;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
+.gn-btn-lime{background:#D7DF23;color:#1B3A1E;font-weight:600;padding:10px 16px}
+.gn-btn-lime:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(215,223,35,.35);color:#1B3A1E}
+.gn-btn-line{font-weight:500;padding:9px 14px}
+.gn-dark .gn-btn-line{color:#FFFFFF;border:1px solid rgba(255,255,255,.28)}.gn-dark .gn-btn-line:hover{background:rgba(255,255,255,.08)}
+.gn-light .gn-btn-line{color:#1B3A1E;border:1px solid #CFD8C6}.gn-light .gn-btn-line:hover{background:#F2F6EC}
+.gn-m{display:none}
+.gn-m>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:500 15px Inter,system-ui,sans-serif;padding:9px 12px;border-radius:10px}
+.gn-m>summary::-webkit-details-marker{display:none}
+.gn-dark .gn-m>summary{color:#FFFFFF;border:1px solid rgba(255,255,255,.25)}.gn-light .gn-m>summary{color:#152016;border:1px solid #CFD8C6}
+.gn-burger{display:inline-flex;flex-direction:column;gap:4px}.gn-burger span{display:block;width:16px;height:2px;border-radius:2px}
+.gn-dark .gn-burger span{background:#FFFFFF}.gn-light .gn-burger span{background:#1B3A1E}
+.gn-mpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#FFFFFF;border:1px solid #E5EADF;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:8px 18px 18px;max-height:78vh;overflow-y:auto;z-index:80;color:#152016}
+.gn-mg{border-bottom:1px solid #EEF1EA}
+.gn-mg>summary{list-style:none;cursor:pointer;padding:15px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.gn-mg>summary::-webkit-details-marker{display:none}
+.gn-mg>summary::after{content:'+';font-weight:400;font-size:22px;color:#55604E}
+.gn-mg[open]>summary::after{content:'–'}
+.gn-ml{padding:0 0 12px}
+.gn-mlink{display:block;padding:15px 0;font-size:17px;font-weight:600;color:#152016;text-decoration:none;border-bottom:1px solid #EEF1EA}
+.gn-mcta{display:flex;flex-direction:column;gap:10px;padding-top:16px}
+.gn-mcta .gn-btn{text-align:center;font-size:16px;padding:13px 18px}
+.gn-mcta .gn-btn-line{color:#1B3A1E;border:1px solid #CFD8C6}
+@media (max-width:1280px){.gn-signin{display:none}}
+@media (max-width:1080px){.gn-desk,.gn-cta{display:none !important}.gn-m{display:block}}
+
+/* scroll progress, back to top, scrollbar */
+.gs-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:80;pointer-events:none}
+.gs-progress span{display:block;height:100%;background:linear-gradient(90deg,#8EB936,#D7DF23);transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
+.gs-top{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid rgba(215,223,35,.5);background:#1B3A1E;color:#D7DF23;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 30px rgba(15,35,17,.3);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.gs-top.on{opacity:1;transform:none;pointer-events:auto}
+.gs-top:hover{background:#24492A}
+.gs-top:focus-visible{outline:3px solid #D7DF23;outline-offset:3px}
+html{scrollbar-color:#8EB936 #EEF2E8;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#EEF2E8}
+::-webkit-scrollbar-thumb{background:#8EB936;border-radius:999px;border:2px solid #EEF2E8}
+::-webkit-scrollbar-thumb:hover{background:#3F6F12}
+@media (prefers-reduced-motion:reduce){.gs-top,.gs-progress span{transition:none}}
+body{margin:0;background:#F7F9F3}
+.serif{font-family:'Source Serif 4',Georgia,serif;font-weight:400}
+.eyebrow{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.18em}
+.wrap{max-width:1400px;margin:0 auto}
+.btn-lime{display:inline-block;background:#D7DF23;color:#1B3A1E;font-weight:600;text-decoration:none;border-radius:10px;white-space:nowrap;padding:15px 22px;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn-lime:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(215,223,35,.4);color:#1B3A1E}
+.btn-dark{display:inline-block;background:#1B3A1E;color:#FFFFFF;font-weight:600;text-decoration:none;border-radius:10px;white-space:nowrap;padding:15px 22px;font-size:16px}
+.btn-line-dark{display:inline-block;color:#FFFFFF;font-weight:500;text-decoration:none;border-radius:10px;border:1px solid rgba(255,255,255,.3);white-space:nowrap;padding:14px 21px;font-size:16px}
+.btn-line-dark:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+.h2{margin:0;font-size:clamp(38px,4.2vw,66px);line-height:1;letter-spacing:-.03em}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.in-1{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.in-2{animation:up .8s .08s cubic-bezier(.2,.8,.2,1) both}.in-3{animation:up .8s .18s cubic-bezier(.2,.8,.2,1) both}.in-4{animation:up .8s .28s cubic-bezier(.2,.8,.2,1) both}
+/* hero: the equation */
+.pr-hero{position:relative;overflow:clip;padding:clamp(56px,6vw,96px) clamp(24px,4vw,72px) clamp(64px,6vw,100px);background:radial-gradient(55% 60% at 50% 0%,rgba(215,223,35,.3),rgba(215,223,35,0) 70%),#F7F9F3;color:#152016;text-align:center}
+.pr-hero h1{margin:0;font-size:clamp(56px,7vw,112px);line-height:.95;letter-spacing:-.045em}
+.pr-hero h1 i{color:#3F6F12}
+.pr-hero .sub{margin:16px auto 0;max-width:680px;font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:#2E3A2A}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr);align-items:stretch;gap:0;max-width:1180px;margin:44px auto 0;text-align:left}
+.eq-op{display:flex;align-items:center;justify-content:center;font:300 44px Inter,system-ui,sans-serif;color:#8EB936}
+.eqc{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #DCE8C6;box-shadow:0 24px 50px rgba(21,32,22,.07)}
+.eqc .k{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#3F6F12}
+.eqc b{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:clamp(30px,2.6vw,40px);line-height:1.05;color:#0A0C09}
+.eqc b small{font:500 15px Inter,system-ui,sans-serif;color:#55604E;margin-left:4px}
+.eqc span{font-size:15px;line-height:1.45;color:#55604E}
+.eqc.mid{background:#1B3A1E;border-color:#1B3A1E}
+.eqc.mid .k{color:#D7DF23}.eqc.mid b{color:#FFFFFF}.eqc.mid b small,.eqc.mid span{color:#C9D8C2}
+.free-line{margin-top:22px;font-size:15px;color:#55604E}
+.free-line b{color:#1B3A1E}
+/* calculator */
+.calc-sec{background:#0F2311;color:#FFFFFF;padding:clamp(88px,8vw,140px) clamp(24px,4vw,72px)}
+.calc-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,5vw,90px);align-items:center}
+.calc-sec h2 span{font-style:italic;color:#D7DF23}
+.calc-sec .lede{margin:16px 0 0;font-size:17px;line-height:1.55;color:#C9D8C2}
+.calc{border-radius:28px;background:#FFFEF8;color:#152016;padding:clamp(22px,2.6vw,34px);box-shadow:0 50px 90px rgba(0,0,0,.4)}
+.c-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.c-top label{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#55604E}
+.c-amt{display:flex;align-items:center;gap:4px;font-family:'Source Serif 4',Georgia,serif;font-size:clamp(44px,4.4vw,64px);line-height:1;color:#0A0C09}
+.c-amt input{width:5.2em;border:0;border-bottom:2px solid #D7DF23;background:transparent;font:inherit;color:inherit;padding:0;outline:0}
+.c-amt input:focus{border-bottom-color:#3F6F12}
+.c-range{width:100%;margin:18px 0 6px;accent-color:#3F6F12;height:28px}
+.c-ticks{display:flex;justify-content:space-between;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;color:#7D8776}
+.c-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.c-out div{border-radius:16px;background:#F4F8EA;padding:14px}
+.c-out b{display:block;font:600 30px Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#1B3A1E}
+.c-out span{font:500 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;color:#55604E}
+.c-q{margin-top:18px;padding-top:16px;border-top:1px dashed #C9D8C2}
+.c-q .k{display:flex;justify-content:space-between;font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#55604E;margin-bottom:10px}
+.qbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qbar div{border-radius:12px;padding:10px;background:#EEF2E8;display:flex;flex-direction:column;gap:2px;transition:background .3s,color .3s}
+.qbar div.on{background:#1B3A1E;color:#FFFFFF}
+.qbar div b{font:600 15px Inter,system-ui,sans-serif}
+.qbar div span{font:500 10px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;opacity:.75}
+.c-note{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:#7D8776}
+/* how funding works */
+.how{background:#FFFFFF;padding:clamp(88px,8vw,140px) clamp(24px,4vw,72px)}
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid #152016;margin-top:34px}
+.f4{padding:24px 22px 8px 0;display:flex;flex-direction:column;gap:8px}
+.f4+.f4{padding-left:22px;border-left:1px solid #DCE8C6}
+.f4 .n{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;color:#C9A44C}
+.f4 h3{margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:26px;line-height:1.1;color:#152016}
+.f4 p{margin:0;font-size:15.5px;line-height:1.5;color:#55604E}
+.slow{margin-top:30px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;padding:24px 26px;border-radius:22px;background:#F4F8EA}
+.slow .k{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#3F6F12;padding-top:4px;white-space:nowrap}
+.slow ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15.5px;line-height:1.5;color:#2E3A2A}
+/* plans */
+.plans{background:#F7F9F3;padding:clamp(88px,8vw,140px) clamp(24px,4vw,72px)}
+.pl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.pc{border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;border:1px solid #DCE8C6}
+.pc .k{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;color:#3F6F12}
+.pc b{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:38px;line-height:1;color:#0A0C09}
+.pc b small{font:500 15px Inter,system-ui,sans-serif;color:#55604E}
+.pc .who{font-size:14px;color:#7D8776}
+.pc ul{list-style:none;margin:6px 0 0;padding:14px 0 0;border-top:1px dashed #C9D8C2;display:flex;flex-direction:column;gap:9px}
+.pc li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;font-size:15.5px;line-height:1.45;color:#152016}
+.pc li::before{content:'✓';font-weight:700;color:#3F6F12}
+.pc.dark{background:#1B3A1E;border-color:#1B3A1E}.pc.dark .k{color:#D7DF23}.pc.dark b{color:#FFFFFF}.pc.dark b small,.pc.dark .who{color:#9FB397}.pc.dark li{color:#E6EEE1}.pc.dark li::before{color:#D7DF23}.pc.dark ul{border-top-color:rgba(255,255,255,.2)}
+/* faq */
+.pfaq{background:#FFFFFF;padding:clamp(80px,7vw,120px) clamp(24px,4vw,72px)}
+.pfaq .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);align-items:start}
+.qa{border-top:1px solid #DCE8C6}
+.qa details{border-bottom:1px solid #DCE8C6}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#152016}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'+';flex:none;width:30px;height:30px;border-radius:50%;background:#EEF5E1;display:inline-flex;align-items:center;justify-content:center;font:600 18px Inter,system-ui,sans-serif;color:#1B3A1E;transition:transform .3s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa p{margin:0 0 20px;font-size:16px;line-height:1.55;color:#55604E;max-width:680px}
+/* reveal */
+html.js{scroll-behavior:smooth}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s !important}.d2{transition-delay:.16s !important}.d3{transition-delay:.24s !important}
+@media (max-width:1100px){.eq{grid-template-columns:minmax(0,1fr)}.eq-op{height:40px}.calc-g,.pfaq .wrap{grid-template-columns:minmax(0,1fr)}.flow4,.pl3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f4:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:760px){.flow4,.pl3,.c-out{grid-template-columns:minmax(0,1fr)}.f4+.f4{padding-left:0;border-left:0;border-top:1px solid #DCE8C6}.qbar{grid-template-columns:repeat(2,minmax(0,1fr))}.slow{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html.js{scroll-behavior:auto}.in-1,.in-2,.in-3,.in-4{animation:none !important}.js .rv{opacity:1 !important;transform:none !important;transition:none !important}}
+
+</style>
+</helmet>
+<div class="pr-root" style="font-family: Inter, system-ui, sans-serif; color: #152016; background: #F7F9F3; width: 100%; overflow-x: clip">
+<header class="gn gn-light">
+<div class="gn-in">
+<a href="Main.dc.html" class="gn-brand"><img src="/_blob/d143b2e1b188841cabae9f68adeb03a7" alt="Germination Shares home" style="height: 40px; width: auto"><span style="display: flex; flex-direction: column; line-height: 1.05"><span class="serif" style="font-size: 20px">Germination</span><span class="gn-shares">SHARES</span></span></a>
+<nav aria-label="Main" class="gn-desk"><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">Platform<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel wide"><div class="gn-card"><div class="gn-cols"><div><div class="gn-h">FOR COMPANIES</div><a href="Exchange.dc.html" class="gn-item"><span class="gn-t">The Exchange</span><span class="gn-d">The membership for companies</span></a><a href="Exchange.dc.html#console" class="gn-sub"><span class="gn-dot" style="background: #8EB936"></span>Partner Console</a><a href="Exchange.dc.html#data" class="gn-sub"><span class="gn-dot" style="background: #D7DF23"></span>Impact Data</a><a href="Exchange.dc.html#cert" class="gn-sub"><span class="gn-dot" style="background: #FFD978"></span>Certificates &amp; Profile</a><a href="Exchange.dc.html#workforce" class="gn-sub"><span class="gn-dot" style="background: #B9D36A"></span>Workforce Service</a></div><div><div class="gn-h">OPEN TO EVERYONE</div><a href="Shares.dc.html" class="gn-item"><span class="gn-t">Shares</span><span class="gn-d">The standard unit of verified service</span></a><a href="Ledger.dc.html" class="gn-item"><span class="gn-t">Ledger by Germination</span><span class="gn-d">Our AI agent measures every act and flags anything odd</span></a><a href="Registry.dc.html" class="gn-item"><span class="gn-t">The Registry</span><span class="gn-d">Look up any Share on the public record</span></a></div></div></div></div></div><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">Solutions<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel wide"><div class="gn-card"><div class="gn-cols"><div><div class="gn-h">FOR COMPANIES</div><a href="CorporateGiving.dc.html" class="gn-item"><span class="gn-t">Corporate giving</span><span class="gn-d">Your own impact dashboard</span></a><a href="LawFirms.dc.html" class="gn-item"><span class="gn-t">Law firms</span><span class="gn-d">Staffed pro bono, confirmed by legal aid</span></a><a href="HealthSystems.dc.html" class="gn-item"><span class="gn-t">Health systems</span><span class="gn-d">Evidence for your next CHNA</span></a></div><div><div class="gn-h">JOIN FREE</div><a href="Nonprofits.dc.html" class="gn-item"><span class="gn-t">Nonprofits</span><span class="gn-d">Turn hosted hours into grants</span></a><a href="Volunteers.dc.html" class="gn-item"><span class="gn-t">Volunteers</span><span class="gn-d">Confirmed hours, no signature chase</span></a></div></div></div></div></div><a href="Spotlight.dc.html" class="gn-top">Spotlight</a><a href="Pricing.dc.html" class="gn-top cur">Pricing</a><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">About<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel"><div class="gn-card"><a href="About.dc.html" class="gn-item"><span class="gn-t">About &amp; founders</span><span class="gn-d">Who we are</span></a><a href="FAQ.dc.html" class="gn-item"><span class="gn-t">FAQ</span><span class="gn-d">Common questions</span></a></div></div></div></nav>
+<div class="gn-cta"><a href="Main.dc.html" class="gn-signin">Sign in</a><a href="Join.dc.html" class="gn-btn gn-btn-line">Join free</a><a href="Demo.dc.html" class="gn-btn gn-btn-lime">Book a demo</a></div>
+<details class="gn-m"><summary aria-label="Open menu"><span class="gn-burger"><span></span><span></span><span></span></span>Menu</summary><div class="gn-mpanel"><details class="gn-mg"><summary>Platform</summary><div class="gn-ml"><div class="gn-h">FOR COMPANIES</div><a href="Exchange.dc.html" class="gn-item"><span class="gn-t">The Exchange</span><span class="gn-d">The membership for companies</span></a><a href="Exchange.dc.html#console" class="gn-sub"><span class="gn-dot" style="background: #8EB936"></span>Partner Console</a><a href="Exchange.dc.html#data" class="gn-sub"><span class="gn-dot" style="background: #D7DF23"></span>Impact Data</a><a href="Exchange.dc.html#cert" class="gn-sub"><span class="gn-dot" style="background: #FFD978"></span>Certificates &amp; Profile</a><a href="Exchange.dc.html#workforce" class="gn-sub"><span class="gn-dot" style="background: #B9D36A"></span>Workforce Service</a><div class="gn-h" style="margin-top: 10px">OPEN TO EVERYONE</div><a href="Shares.dc.html" class="gn-item"><span class="gn-t">Shares</span><span class="gn-d">The standard unit of verified service</span></a><a href="Ledger.dc.html" class="gn-item"><span class="gn-t">Ledger by Germination</span><span class="gn-d">Our AI agent measures every act and flags anything odd</span></a><a href="Registry.dc.html" class="gn-item"><span class="gn-t">The Registry</span><span class="gn-d">Look up any Share on the public record</span></a></div></details><details class="gn-mg"><summary>Solutions</summary><div class="gn-ml"><div class="gn-cols"><div><div class="gn-h">FOR COMPANIES</div><a href="CorporateGiving.dc.html" class="gn-item"><span class="gn-t">Corporate giving</span><span class="gn-d">Your own impact dashboard</span></a><a href="LawFirms.dc.html" class="gn-item"><span class="gn-t">Law firms</span><span class="gn-d">Staffed pro bono, confirmed by legal aid</span></a><a href="HealthSystems.dc.html" class="gn-item"><span class="gn-t">Health systems</span><span class="gn-d">Evidence for your next CHNA</span></a></div><div><div class="gn-h">JOIN FREE</div><a href="Nonprofits.dc.html" class="gn-item"><span class="gn-t">Nonprofits</span><span class="gn-d">Turn hosted hours into grants</span></a><a href="Volunteers.dc.html" class="gn-item"><span class="gn-t">Volunteers</span><span class="gn-d">Confirmed hours, no signature chase</span></a></div></div></div></details><a href="Spotlight.dc.html" class="gn-mlink">Spotlight</a><a href="Pricing.dc.html" class="gn-mlink">Pricing</a><details class="gn-mg"><summary>About</summary><div class="gn-ml"><a href="About.dc.html" class="gn-item"><span class="gn-t">About &amp; founders</span><span class="gn-d">Who we are</span></a><a href="FAQ.dc.html" class="gn-item"><span class="gn-t">FAQ</span><span class="gn-d">Common questions</span></a></div></details><div class="gn-mcta"><a href="Demo.dc.html" class="gn-btn gn-btn-lime">Book a demo</a><a href="Join.dc.html" class="gn-btn gn-btn-line">Join free</a><a href="Main.dc.html" class="gn-mlink" style="border: 0; text-align: center; font-weight: 500">Sign in</a></div></div></details>
+</div></header>
+
+<!-- Hero: the equation -->
+<div class="pr-hero">
+<div class="wrap">
+<div class="in-1" style="font-size: 13px; color: #55604E"><a href="Main.dc.html" style="color: #55604E; text-decoration: none">Home</a> / Pricing</div>
+<h1 class="serif in-2" style="margin-top: 16px">Simple <i>pricing.</i></h1>
+<p class="sub in-3">A membership for the platform. Funding for the service, in any amount. Billed only as nonprofits confirm the work.</p>
+<div class="eq in-4">
+<div class="eqc"><span class="k">MEMBERSHIP</span><b>From $15,000<small>/ year</small></b><span>The platform, your dashboard, the member report and invitations to the annual gala.</span></div>
+<span class="eq-op" aria-hidden="true">+</span>
+<div class="eqc mid"><span class="k">FUNDING</span><b>$150<small>/ Share</small></b><span>Any amount from $7,500 a year. Each confirmed Share sends a grant to the nonprofit that hosted it.</span></div>
+<span class="eq-op" aria-hidden="true">+</span>
+<div class="eqc"><span class="k">ADD-ONS · OPTIONAL</span><b>Priced by event</b><span>Select events, gala tables and a hosted service day for your employees.</span></div>
+</div>
+<p class="free-line in-4"><b>Volunteers and nonprofits never pay.</b> The public edition of The Canopy Report is free for everyone.</p>
+</div></div>
+
+<!-- Funding calculator -->
+<section class="calc-sec" id="calculator" style="scroll-margin-top: var(--gn-h, 65px)">
+<div class="wrap calc-g">
+<div class="rv">
+<span class="eyebrow" style="color: #D7DF23">FUNDING CALCULATOR</span>
+<h2 class="serif h2" style="margin-top: 14px">See what your budget <span>funds.</span></h2>
+<p class="lede">Enter an annual amount. We’ll show about how many Shares it funds, how many nonprofits it reaches and how long it should take to fill at current capacity.</p>
+<p class="lede" style="font-size: 15px; color: #9FB397">Commitments of $50,000 or more open in four quarterly tranches, so each quarter is matched to service that’s actually planned.</p>
+</div>
+<div class="calc rv d1" aria-label="Funding calculator">
+<div class="c-top"><label for="c-amt">ANNUAL FUNDING</label><span class="c-amt">$<input id="c-amt" inputmode="numeric" value="100,000" aria-label="Annual funding in dollars"></span></div>
+<input id="c-rng" class="c-range" type="range" min="7500" max="1000000" step="2500" value="100000" aria-label="Annual funding slider">
+<div class="c-ticks"><span>$7.5K MINIMUM</span><span>$1M</span></div>
+<div class="c-out"><div><b id="o-sh">666</b><span>SHARES, ABOUT</span></div><div><b id="o-np">27</b><span>NONPROFITS, ABOUT</span></div><div><b id="o-fill">2–3 qtrs</b><span>ESTIMATED TO FILL</span></div></div>
+<div class="c-q"><span class="k"><span>HOW IT OPENS</span><span id="o-tr">OPENS IN 4 QUARTERLY TRANCHES</span></span><div class="qbar"><div class="on"><span>Q1</span><b>$25,000</b></div><div class="on"><span>Q2</span><b>$25,000</b></div><div class="on"><span>Q3</span><b>$25,000</b></div><div class="on"><span>Q4</span><b>$25,000</b></div></div></div>
+<p class="c-note">Estimates based on current portfolios. Fill times vary by cause and region. You’re billed only for Shares nonprofits confirm.</p>
+</div>
+</div></section>
+
+<!-- How funding works -->
+<section class="how">
+<div class="wrap">
+<h2 class="serif h2 rv" style="color: #152016">How funding <span style="font-style: italic; color: #3F6F12">works.</span></h2>
+<div class="flow4 rv d1"><div class="f4"><span class="n">01</span><h3>Commit an amount</h3><p>Any amount from $7,500 a year, across the causes and regions you choose.</p></div><div class="f4"><span class="n">02</span><h3>Open by quarter</h3><p>Large commitments open in quarterly tranches, matched to service nonprofits have planned.</p></div><div class="f4"><span class="n">03</span><h3>Billed as confirmed</h3><p>You pay only when a nonprofit confirms the service. Each Share sends it a grant.</p></div><div class="f4"><span class="n">04</span><h3>Roll over or refund</h3><p>Anything unfilled at year-end rolls over or is refunded, as your contract sets.</p></div></div>
+<div class="slow rv"><span class="k">IF A PORTFOLIO RUNS SLOW</span><ol><li>We show the estimated fill time before you commit, and update it every month.</li><li>Within the cause and region you chose, other vetted nonprofits fill the gap.</li><li>If needed, you can adopt a limited number of Shares already confirmed this year or last. Adoption is capped for each partner and reported on its own line.</li></ol></div>
+</div></section>
+
+<!-- What's included -->
+<section class="plans">
+<div class="wrap">
+<h2 class="serif h2 rv" style="color: #152016">What’s <span style="font-style: italic; color: #3F6F12">included.</span></h2>
+<div class="pl3">
+<div class="pc rv"><span class="k">FREE</span><b>$0</b><span class="who">Volunteers and nonprofits</span><ul><li>Log service and get it confirmed</li><li>Host, confirm and receive grants</li><li>Ledger’s basic assistant</li><li>The public edition of The Canopy Report</li></ul></div>
+<div class="pc dark rv d1"><span class="k">MEMBERSHIP</span><b>From $15,000<small> / year</small></b><span class="who">Companies</span><ul><li>Partner Console</li><li>Impact Data, with Ledger</li><li>Certificates &amp; Partner Profile</li><li>Workforce Service</li><li>The member edition of The Canopy Report</li><li>Invitations to the annual gala</li></ul></div>
+<div class="pc rv d2"><span class="k">ADD-ONS</span><b>Priced by event</b><span class="who">Member companies</span><ul><li>Access to select events throughout the year</li><li>Reserved gala tables and sponsorship</li><li>A Canopy briefing for your leadership team</li><li>A hosted service day for your employees</li></ul></div>
+</div>
+</div></section>
+
+<!-- Questions -->
+<section class="pfaq">
+<div class="wrap"><h2 class="serif h2 rv" style="color: #152016; font-size: clamp(34px, 3.4vw, 54px)">Questions.</h2><div class="qa rv d1"><details><summary>Is this paying for volunteering?</summary><p>No. Volunteers are never paid. Each funded Share sends a grant to the nonprofit that hosted the service, to spend on what it takes to run it.</p></details><details><summary>Why one price for every Share?</summary><p>A Share is a standard unit, sized by what the work took. One price keeps every Share comparable and keeps each nonprofit’s grant whole.</p></details><details><summary>What if my commitment doesn’t fill in time?</summary><p>You’re billed only for confirmed Shares, so unfilled dollars are never spent. They roll over or are refunded, as your contract sets.</p></details><details><summary>Can we start smaller?</summary><p>Funding starts at $7,500 a year. Membership is required to fund.</p></details><details><summary>How are payments recorded for tax purposes?</summary><p>It depends on how your company gives. We’ll walk your finance team through it before you commit.</p></details></div></div>
+</section>
+
+<!-- CTA -->
+<section style="overflow: clip; background: radial-gradient(60% 90% at 50% 120%, rgba(215,223,35,.3) 0%, rgba(215,223,35,0) 60%), #0F2311; color: #FFFFFF; text-align: center; padding: clamp(88px, 8vw, 130px) clamp(24px, 4vw, 72px)">
+<div class="rv" style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<span class="eyebrow" style="color: #D7DF23">PRICING</span>
+<h2 class="serif h2">Plan your commitment <span style="font-style: italic; color: #D7DF23">with us.</span></h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center"><a href="Demo.dc.html" class="btn-lime">Book a demo</a><a href="Exchange.dc.html" class="btn-line-dark">See The Exchange →</a></div>
+</div></section>
+
+<!-- Footer (compact) -->
+<div style="padding: 32px clamp(24px, 4vw, 72px); background: #0B1A0D; font-size: 14px; color: #9FB397">
+<div class="wrap" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap"><span>© 2026 Germination Shares. Sample data shown.</span><span style="display: flex; gap: 18px; flex-wrap: wrap"><a href="Main.dc.html" style="color: #9FB397; text-decoration: none">Home</a><a href="Exchange.dc.html" style="color: #9FB397; text-decoration: none">The Exchange</a><a href="Shares.dc.html" style="color: #9FB397; text-decoration: none">Shares</a><a href="Ledger.dc.html" style="color: #9FB397; text-decoration: none">Ledger</a><a href="Registry.dc.html" style="color: #9FB397; text-decoration: none">The Registry</a><a href="Spotlight.dc.html" style="color: #9FB397; text-decoration: none">Spotlight</a><a href="Pricing.dc.html" style="color: #9FB397; text-decoration: none">Pricing</a><a href="FAQ.dc.html" style="color: #9FB397; text-decoration: none">FAQ</a></span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
