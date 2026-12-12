@@ -146,53 +146,142 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 
 
 /* polish: balanced headline wrapping, checkable rules as a list */
-.pb2{background:#FFFFFF;padding:clamp(24px,2.5vw,40px) clamp(24px,4vw,64px) clamp(8px,1vw,16px)}
-.pb2-wrap{max-width:1600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,3vw,44px)}
-.pb2-q{margin:0;max-width:760px;text-align:center;font-size:clamp(30px,3vw,48px);line-height:1.12;font-weight:400;letter-spacing:-.015em;color:#152016}
-.pb2-panel{position:relative;width:100%;height:clamp(480px,40vw,600px);border:1px solid #EEF1EA;border-radius:16px;overflow:hidden;background-color:#F7F9F3;background-image:radial-gradient(#D9E2CE 1px,transparent 1px);background-size:22px 22px;display:flex;align-items:center;justify-content:center}
-.pb2-frags{position:absolute;inset:0;pointer-events:none}
-.pf{position:absolute;top:var(--y);width:clamp(160px,14vw,var(--w));box-sizing:border-box}
-.pf-l{left:var(--x)}.pf-r{right:var(--x)}
-.pf-in{background:#FFFFFF;border:1px solid #E5EADF;border-radius:10px;padding:11px 13px;font:11.5px/1.4 Inter,system-ui,sans-serif;color:#3D4A38;box-shadow:0 14px 30px rgba(21,32,22,.07);opacity:.9;animation:pf-float var(--fd) ease-in-out infinite;animation-delay:calc(var(--d) * -9)}
-@keyframes pf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.pf-h{font-size:10px;font-weight:600;letter-spacing:.06em;color:#7A8573;margin-bottom:6px}.pf-xl{letter-spacing:0;font-family:ui-monospace,Menlo,monospace}
-.pf-rows{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-family:'Source Serif 4',Georgia,serif;font-size:12.5px;color:#2E3A2A}.pf-rows i{font-style:normal;color:#7A8573}
-.pf-foot{margin-top:8px;font-size:10.5px;color:#8A9483}
-.pf-mail{display:flex;flex-direction:column;gap:4px}.pf-mail b{font-weight:600;color:#152016}.pf-mail span{color:#55604E}
-.pf-grid{display:grid;grid-template-columns:2fr 1fr .6fr;border-top:1px solid #E5EADF;border-left:1px solid #E5EADF}.pf-grid span{border-right:1px solid #E5EADF;border-bottom:1px solid #E5EADF;padding:2px 5px;font-size:10.5px;min-height:15px}
-.pf-photo{height:64px;border-radius:6px;background:#C9D6BB;margin-bottom:8px}.pf-cap{color:#3D4A38}
-.pf-sms{display:flex;flex-direction:column;gap:6px}.pf-sms span{align-self:flex-start;background:#F2F4EE;border-radius:12px;padding:6px 10px}.pf-sms .me{align-self:flex-end;background:#EEF5E1}
-.pf-big{font-family:'Source Serif 4',Georgia,serif;font-size:24px;color:#152016}
-.pf-slide{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.25;color:#152016}.pf-slide b{font-weight:500}
-.pf-time{display:flex;justify-content:space-between;gap:8px;color:#2E3A2A}.pf-time b{font-weight:600}
-.pb2-card{position:relative;z-index:5;width:min(58%,840px);box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#FFFFFF;border:1px solid #DCE4D2;border-radius:14px;padding:clamp(28px,3vw,48px) clamp(16px,2vw,32px);box-shadow:0 30px 60px rgba(21,32,22,.10)}
-.pb2-stat{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 clamp(12px,2vw,32px);text-align:center}
-.pb2-stat+.pb2-stat{border-left:1px solid #E5EADF}
-.pb-numrow{display:flex;flex-direction:column;align-items:center;gap:6px}
-.pb-num{font-size:clamp(48px,4.8vw,84px);line-height:.95;letter-spacing:-.02em;color:#152016;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pb-unit{font-size:clamp(16px,1.3vw,20px);font-weight:500;color:#5E8F1E}
-.pb-lab{font-size:clamp(14px,1.1vw,17px);line-height:1.45;color:#3D4A38;max-width:300px}
-.pb-src{font-size:12px;color:#8A9483}
-.pb2-close{max-width:1600px;margin:0 auto;padding:clamp(56px,6vw,96px) 0 clamp(16px,2vw,24px);display:flex;flex-direction:column;align-items:center;gap:clamp(28px,3vw,44px);text-align:center}
-.pb2-line{margin:0;font-size:clamp(36px,4vw,64px);line-height:1.06;font-weight:400;letter-spacing:-.02em;color:#152016}
-.pb2-line span{display:block}.pb-l2{color:rgba(21,32,22,.5)}
-.pb-share{width:min(460px,100%);box-sizing:border-box;text-align:left;background:#FFFFFF;border:1px solid #DCE4D2;border-radius:12px;padding:16px 18px;box-shadow:0 24px 50px rgba(21,32,22,.10)}
+.pf{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));transform:rotate(calc(var(--r)*1deg))}
+.pf-in{background:#FFFFFF;border:1px solid #E1E7D9;border-radius:calc(8*var(--u));box-shadow:0 1px calc(2*var(--u)) rgba(21,32,22,.06),0 calc(10*var(--u)) calc(24*var(--u)) rgba(21,32,22,.08);font:calc(11*var(--u))/1.35 Inter,system-ui,sans-serif;color:#3D4A38;overflow:hidden;transition:opacity .7s ease var(--d),filter .8s ease var(--d),transform .9s cubic-bezier(.2,.7,.2,1) var(--d)}
+.av{flex:none;width:calc(22*var(--u));height:calc(22*var(--u));border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:calc(8.5*var(--u));font-weight:600;color:#FFFFFF;letter-spacing:.02em}
+.w-dots{display:inline-flex;gap:calc(4*var(--u));margin-right:calc(8*var(--u))}.w-dots i{width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%}
+.pf-sheet .pf-in{background:#FFFDF6;border-color:#E8E2CF;padding:calc(22*var(--u)) calc(14*var(--u)) calc(12*var(--u));position:relative;overflow:visible}
+.sh-clip{position:absolute;top:calc(-7*var(--u));left:50%;width:calc(58*var(--u));height:calc(16*var(--u));margin-left:calc(-29*var(--u));border-radius:calc(4*var(--u));background:#1B3A1E}
+.sh-t{font-size:calc(10*var(--u));font-weight:600;letter-spacing:.08em;color:#1B3A1E}.sh-s{font-size:calc(9.5*var(--u));color:#8A8470;margin:calc(2*var(--u)) 0 calc(8*var(--u))}
+.sh-rows{display:grid;grid-template-columns:1fr calc(38*var(--u)) calc(38*var(--u));font-family:'Source Serif 4',Georgia,serif;font-size:calc(12*var(--u));color:#1F3A2A}
+.sh-rows b{font:600 calc(8.5*var(--u)) Inter,system-ui,sans-serif;letter-spacing:.06em;color:#8A8470;padding-bottom:calc(3*var(--u));border-bottom:1px solid #DCD5BF}
+.sh-rows span{padding:calc(4*var(--u)) 0 calc(3*var(--u));border-bottom:1px solid #EEE9D8}
+.sh-sig{margin-top:calc(10*var(--u));font-size:calc(9.5*var(--u));color:#8A8470}
+.pf-xl .pf-in{border-radius:calc(7*var(--u))}
+.xl-bar{display:flex;align-items:center;height:calc(24*var(--u));padding:0 calc(9*var(--u));background:#3E6614;color:#FFFFFF;font-size:calc(10*var(--u));font-weight:500}
+.xl-rib{display:flex;gap:calc(12*var(--u));padding:calc(5*var(--u)) calc(10*var(--u));background:#F3F5EF;border-bottom:1px solid #E1E7D9;font-size:calc(9.5*var(--u));color:#55604E}
+.xl-fx{display:flex;gap:calc(8*var(--u));padding:calc(4*var(--u)) calc(10*var(--u));border-bottom:1px solid #E1E7D9;font:calc(10*var(--u)) ui-monospace,Menlo,monospace;color:#55604E}.xl-fx b{font-style:italic;color:#8A9483}
+.xl-g{display:grid;grid-template-columns:calc(20*var(--u)) 1.5fr 1fr .8fr 1fr;font-size:calc(10*var(--u))}
+.xl-g>*{height:calc(19*var(--u));line-height:calc(19*var(--u));padding:0 calc(6*var(--u));border-right:1px solid #ECEFE7;border-bottom:1px solid #ECEFE7;font-style:normal;white-space:nowrap;overflow:hidden}
+.xl-g i{background:#F6F7F3;color:#9AA392;text-align:center;padding:0}.xl-g b{font-weight:600;color:#1B3A1E;background:#F7FAF0}
+.xl-g .hl{background:#FFD978;color:#3E3A1A;font-weight:600}.xl-g .er{box-shadow:inset 0 0 0 calc(1.5*var(--u)) #C2412D}
+.pf-chat .pf-in{background:transparent;border:0;box-shadow:none;overflow:visible;display:flex;flex-direction:column;gap:calc(10*var(--u))}
+.ch-row{display:flex;gap:calc(8*var(--u));align-items:flex-start}
+.ch-n{font-size:calc(9.5*var(--u));font-weight:600;color:#1B3A1E;margin:0 0 calc(3*var(--u)) calc(2*var(--u))}.ch-n em{font-style:normal;font-weight:400;color:#8A9483;margin-left:calc(4*var(--u))}
+.ch-b{display:inline-block;background:#FFFFFF;border:1px solid #E1E7D9;border-radius:calc(4*var(--u)) calc(12*var(--u)) calc(12*var(--u)) calc(12*var(--u));padding:calc(7*var(--u)) calc(10*var(--u));font-size:calc(11*var(--u));color:#2E3A2A;box-shadow:0 calc(8*var(--u)) calc(18*var(--u)) rgba(21,32,22,.08)}
+.pf-icon .pf-in{background:transparent;border:0;box-shadow:none;overflow:visible;text-align:center}
+.ic{position:relative;width:calc(46*var(--u));height:calc(46*var(--u));margin:0 auto;border-radius:calc(12*var(--u));background:#FFFFFF;border:1px solid #E1E7D9;box-shadow:0 calc(8*var(--u)) calc(18*var(--u)) rgba(21,32,22,.10);display:flex;align-items:center;justify-content:center}
+.ic svg{width:calc(26*var(--u));height:calc(26*var(--u))}.ic-f{background:#FFFFFF}
+.badge{position:absolute;top:calc(-7*var(--u));right:calc(-9*var(--u));min-width:calc(18*var(--u));height:calc(18*var(--u));padding:0 calc(5*var(--u));border-radius:calc(9*var(--u));background:#C2412D;color:#FFFFFF;font-size:calc(9*var(--u));font-weight:600;line-height:calc(18*var(--u));box-sizing:border-box}
+.ic-l{margin-top:calc(5*var(--u));font-size:calc(9.5*var(--u));color:#55604E}
+.ic-cal{flex-direction:column;justify-content:flex-start;overflow:hidden}.ic-cal b{display:block;width:100%;background:#3E6614;color:#FFFFFF;font-size:calc(8*var(--u));font-weight:600;letter-spacing:.08em;padding:calc(2*var(--u)) 0}.ic-cal span{font-family:'Source Serif 4',Georgia,serif;font-size:calc(20*var(--u));color:#152016;line-height:1.3}
+.pf-rc .pf-in{border-radius:calc(4*var(--u)) calc(4*var(--u)) 0 0;padding:calc(12*var(--u)) calc(12*var(--u)) calc(16*var(--u));-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(10*var(--u)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(10*var(--u)) 100%;box-shadow:none}
+.rc-t{font-size:calc(8.5*var(--u));font-weight:600;letter-spacing:.1em;color:#8A9483}.rc-a{font-family:'Source Serif 4',Georgia,serif;font-size:calc(22*var(--u));color:#152016;margin:calc(4*var(--u)) 0 calc(6*var(--u))}
+.rc-l{font-size:calc(9.5*var(--u));color:#55604E;border-top:1px dashed #E1E7D9;padding-top:calc(3*var(--u));margin-top:calc(3*var(--u))}
+.rc-bar{height:calc(18*var(--u));margin-top:calc(8*var(--u));background:repeating-linear-gradient(90deg,#2E3A2A 0 calc(1.5*var(--u)),transparent calc(1.5*var(--u)) calc(3*var(--u)),#2E3A2A calc(3*var(--u)) calc(5*var(--u)),transparent calc(5*var(--u)) calc(6.5*var(--u)));opacity:.75}
+.pf-form .pf-in{padding:calc(12*var(--u)) calc(13*var(--u))}
+.fm-t{font-size:calc(11*var(--u));font-weight:600;color:#152016;margin-bottom:calc(8*var(--u))}
+.fm-f{margin-bottom:calc(7*var(--u))}.fm-f label{display:block;font-size:calc(9*var(--u));color:#7A8573;margin-bottom:calc(3*var(--u))}
+.fm-i{height:calc(22*var(--u));border:1px solid #DCE4D2;border-radius:calc(5*var(--u));padding:0 calc(7*var(--u));font-size:calc(10.5*var(--u));line-height:calc(21*var(--u));color:#152016;display:flex;justify-content:space-between;align-items:center;box-sizing:border-box}
+.fm-i.bad{border-color:#C2412D;background:#FFF8F6}.fm-ok{color:#5E8F1E;display:flex}.fm-ok svg{width:calc(10*var(--u));height:calc(10*var(--u))}
+.fm-e{font-size:calc(9*var(--u));color:#C2412D;margin-top:calc(3*var(--u))}
+.fm-btn{margin-top:calc(9*var(--u));height:calc(22*var(--u));border-radius:calc(5*var(--u));background:#E9EDE4;color:#9AA392;font-size:calc(10*var(--u));font-weight:500;line-height:calc(22*var(--u));text-align:center}
+.pf-pdf .pf-in{background:#26302A;border-color:#26302A;padding:0 calc(14*var(--u)) calc(14*var(--u))}
+.pd-bar{display:flex;align-items:center;height:calc(24*var(--u));font-size:calc(9.5*var(--u));color:rgba(255,255,255,.7)}
+.pd-page{position:relative;background:#FFFFFF;border-radius:calc(2*var(--u));padding:calc(14*var(--u)) calc(14*var(--u)) calc(12*var(--u))}
+.pd-st{position:absolute;top:calc(10*var(--u));right:calc(10*var(--u));border:calc(1.5*var(--u)) solid #C2412D;color:#C2412D;border-radius:calc(3*var(--u));font-size:calc(8*var(--u));font-weight:700;letter-spacing:.1em;padding:1px calc(4*var(--u));transform:rotate(6deg)}
+.pd-h{padding-right:calc(44*var(--u));font-family:'Source Serif 4',Georgia,serif;font-size:calc(14*var(--u));color:#152016;margin-bottom:calc(9*var(--u))}
+.pd-ln{height:calc(4*var(--u));border-radius:calc(2*var(--u));background:#E5EADF;margin-bottom:calc(5*var(--u))}
+.pd-k{font-size:calc(10*var(--u));color:#2E3A2A;margin:calc(8*var(--u)) 0}.pd-k b{font-weight:600;background:#FFF3CC}
+.pd-fn{margin-top:calc(7*var(--u));font-size:calc(8.5*var(--u));color:#9AA392}
+.pf-pill .pf-in{border-radius:calc(999*var(--u));padding:calc(8*var(--u)) calc(14*var(--u))}
+.sp{display:flex;align-items:center;gap:calc(8*var(--u));font-size:calc(11*var(--u));color:#3D4A38}.sp svg{width:calc(15*var(--u));height:calc(15*var(--u))}
+.ch-b.ty{display:inline-grid}.ty>span{grid-area:1/1}
+.ty-d{display:inline-flex;gap:calc(3*var(--u));align-items:center;height:calc(15*var(--u))}.ty-d i{width:calc(5*var(--u));height:calc(5*var(--u));border-radius:50%;background:#9AA392}
+.ty-t{white-space:nowrap;opacity:0}
+.pf-mail .pf-in{border-radius:calc(8*var(--u))}
+.ml-bar{display:flex;align-items:center;height:calc(24*var(--u));padding:0 calc(9*var(--u));background:#F3F5EF;border-bottom:1px solid #E1E7D9;font-size:calc(9.5*var(--u));color:#55604E}
+.ml-m{display:flex;gap:calc(9*var(--u));padding:calc(11*var(--u)) calc(12*var(--u)) calc(12*var(--u))}
+.ml-f{display:flex;align-items:center;gap:calc(6*var(--u));font-size:calc(10*var(--u));font-weight:600;color:#152016}.ml-f i{width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:#8EB936}
+.ml-s{font-size:calc(11*var(--u));font-weight:600;color:#152016;margin:calc(3*var(--u)) 0 calc(4*var(--u))}.ml-p{font-size:calc(10*var(--u));color:#55604E}
+.ml-at{display:inline-flex;align-items:center;gap:calc(5*var(--u));margin-top:calc(8*var(--u));padding:calc(3*var(--u)) calc(8*var(--u)) calc(3*var(--u)) calc(5*var(--u));border:1px solid #E1E7D9;border-radius:calc(6*var(--u));font-size:calc(9.5*var(--u));color:#3D4A38}.ml-at svg{width:calc(12*var(--u));height:calc(12*var(--u))}
+.pf-ts .pf-in{padding:calc(11*var(--u)) calc(13*var(--u)) calc(12*var(--u))}
+.ts-h{display:flex;justify-content:space-between;align-items:center;font-size:calc(11*var(--u));font-weight:600;color:#152016;margin-bottom:calc(9*var(--u))}.ts-h em{font-style:normal;font-size:calc(9*var(--u));font-weight:500;color:#3E6614;background:#EEF5E1;border-radius:calc(999*var(--u));padding:calc(2*var(--u)) calc(7*var(--u))}
+.ts-r{display:flex;justify-content:space-between;font-size:calc(11*var(--u));color:#2E3A2A;padding:calc(6*var(--u)) 0 calc(2*var(--u));border-top:1px solid #ECEFE7}.ts-r b{font-weight:600}
+.ts-s{font-size:calc(9.5*var(--u));color:#8A9483}
+.ts-c{display:flex;gap:calc(6*var(--u));margin-top:calc(8*var(--u))}.ts-c span{font-size:calc(9*var(--u));border-radius:calc(4*var(--u));padding:calc(2*var(--u)) calc(6*var(--u))}.ts-c .c1{background:#F0F2EC;color:#55604E}.ts-c .c2{background:#FFF3CC;color:#6B5600}
+.pf-post .pf-in{padding:calc(10*var(--u))}
+.po-h{display:flex;gap:calc(7*var(--u));align-items:center;font-size:calc(10*var(--u));color:#152016}.po-h b{display:block;font-weight:600}.po-h em{font-style:normal;color:#8A9483;font-size:calc(9*var(--u))}
+.po-img{height:calc(72*var(--u));border-radius:calc(5*var(--u));margin:calc(8*var(--u)) 0 calc(7*var(--u));background:radial-gradient(120% 90% at 20% 110%,#5E8F1E 0 38%,transparent 39%),radial-gradient(110% 80% at 85% 115%,#8EB936 0 40%,transparent 41%),linear-gradient(#EEF5E1,#D6E5BC)}
+.po-c{font-size:calc(10.5*var(--u));color:#2E3A2A}.po-f{display:flex;align-items:center;gap:calc(4*var(--u));margin-top:calc(6*var(--u));font-size:calc(9.5*var(--u));color:#7A8573}.po-f svg{width:calc(11*var(--u));height:calc(11*var(--u))}
+
+.pb3{background:#FFFFFF;padding:clamp(24px,2.5vw,40px) clamp(20px,4vw,58px) clamp(16px,2vw,32px)}
+.pb3-wrap{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(14px,1.4vw,20px)}
+.pb3-top{display:flex;justify-content:center;padding-bottom:clamp(14px,2vw,28px)}
+.pb3-q{margin:0;max-width:760px;text-align:center;font-size:clamp(30px,3vw,48px);line-height:1.12;font-weight:400;letter-spacing:-.015em;color:#152016}
+.pb3-panel{position:relative;aspect-ratio:1320/620;border-radius:12px;overflow:hidden;container-type:inline-size;background:radial-gradient(52% 58% at 50% 50%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),linear-gradient(180deg,#F3F7EC,#EAF1DE)}
+.pb3-in{position:absolute;inset:0;--u:1px;--u:calc(100cqw / 1320);display:flex;align-items:center;justify-content:center}
+.pb3-layer{position:absolute;inset:0}
+.pb3-wires{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.pb3-wires .wv,.pb3-wires .wh{fill:none;stroke:#7F8C76;stroke-width:1.1;stroke-linecap:round}
+.pb3-wires .wv{stroke-dasharray:1.5 4}.pb3-wires .wo{fill:#F3F7EC;stroke:#7F8C76;stroke-width:1.1}
+.wm{fill:none;stroke:#FFFFFF;stroke-width:8;stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.45,0,.2,1) var(--d)}
+.wmh{stroke-width:10;transition-duration:.25s}
+.wmo{fill:#FFFFFF;transition:opacity .3s ease var(--d)}
+.pb3-card{position:relative;z-index:5;width:min(56%,760px);box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#FFFFFF;border:1px solid #DCE4D2;border-radius:12px;padding:calc(40*var(--u)) calc(16*var(--u));box-shadow:0 2px 4px rgba(21,32,22,.04),0 30px 70px rgba(21,32,22,.14)}
+.pb3-stat{display:flex;flex-direction:column;align-items:center;gap:calc(8*var(--u));padding:0 calc(20*var(--u));text-align:center}
+.pb3-stat+.pb3-stat{border-left:1px solid #E5EADF}
+.pb-num{font-size:clamp(40px,calc(70*var(--u)),80px);line-height:1;letter-spacing:-.02em;color:#152016;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb-unit{font-size:clamp(14px,calc(18*var(--u)),20px);font-weight:500;color:#5E8F1E;margin-top:calc(-2*var(--u))}
+.pb-lab{font-size:clamp(13px,calc(16*var(--u)),17px);line-height:1.45;color:#3D4A38;max-width:300px}
+.pb-src{font-size:clamp(11px,calc(12*var(--u)),12px);color:#8A9483}
+.pb3-band{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(90px,13vw,220px);padding:clamp(48px,5vw,80px) clamp(28px,5vw,80px);border-radius:12px;overflow:hidden;background-color:#152016;background-image:radial-gradient(rgba(247,249,243,.07) 1px,transparent 1px);background-size:22px 22px}
+.pb3-line{margin:0;font-size:clamp(34px,3.6vw,58px);line-height:1.06;font-weight:400;letter-spacing:-.02em;color:#F7F9F3}
+.pb3-line span{display:block}.pb3-line .pb-l2{color:rgba(247,249,243,.5)}
+.pb3-rec{position:relative}
+.pb3-in-w{position:absolute;right:100%;top:50%;width:clamp(80px,12vw,204px);height:300px;margin-top:-150px;overflow:visible}
+.pb3-in-w g path{fill:none;stroke:#8EB936;stroke-width:1.3;stroke-dasharray:1.5 4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.pb3-stack{position:relative}
+.pb3-stack::before,.pb3-stack::after{content:"";position:absolute;inset:0;border-radius:12px;border:1px solid rgba(247,249,243,.14);background:rgba(247,249,243,.04)}
+.pb3-stack::before{transform:translate(12px,-12px)}.pb3-stack::after{transform:translate(24px,-24px);opacity:.6}
+.pb3-stack .pb-share{position:relative;z-index:2}
+.pb-share{width:min(460px,100%);box-sizing:border-box;text-align:left;background:#FFFFFF;border:1px solid #DCE4D2;border-radius:12px;padding:18px 20px;box-shadow:0 24px 50px rgba(0,0,0,.25)}
 .ps-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ps-lbl{font-size:11px;font-weight:600;letter-spacing:.08em;color:#4F7A19}
-.ps-ok{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#3E6614;background:#EEF5E1;border-radius:999px;padding:2px 8px;transition:opacity .5s ease 1.1s}
+.ps-ok{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#3E6614;background:#EEF5E1;border-radius:999px;padding:2px 8px;transition:opacity .5s ease 1.3s,transform .5s cubic-bezier(.2,.7,.2,1) 1.3s}
 .ps-t{font-size:22px;color:#152016;margin-top:6px}
-.ps-row{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:#55604E}.ps-row .num{color:#152016;font-weight:500}
+.ps-row{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:#55604E}.ps-row .num{color:#152016;font-weight:500;white-space:nowrap}
 .ps-ser{margin-top:10px;padding-top:8px;border-top:1px dashed #DDE3D4;font-size:11px;color:#7A8573}
+.spin{animation:pb-spin 1s linear infinite}@keyframes pb-spin{to{transform:rotate(360deg)}}
 .rv{transition:opacity .8s ease var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .io [data-io]:not(.is-in) .rv{opacity:0;transform:translateY(22px)}
-.io [data-io]:not(.is-in) .pf-l{transform:translateX(-40px)}
-.io [data-io]:not(.is-in) .pf-r{transform:translateX(40px)}
+.io [data-io]:not(.is-in) .pf-in{opacity:0;filter:blur(8px);transform:scale(.88)}
+.io [data-io]:not(.is-in) .wm{stroke-dashoffset:1}
+.io [data-io]:not(.is-in) .wmo{opacity:0}
 .io [data-io]:not(.is-in) .pb-share{transform:translateY(22px) scale(.96)}
-.io [data-io]:not(.is-in) .ps-ok{opacity:0}
-@media (max-width:1240px){.pf-alt{display:none}.pb2-card{width:min(64%,760px)}}
-@media (max-width:900px){.pb2-panel{height:auto;padding:110px 16px 24px;align-items:flex-start}.pf{display:none}.pf-keep{display:block;width:180px;top:16px}.pf-keep.pf-l{left:12px}.pf-keep.pf-r{right:12px}.pb2-card{width:100%}}
-@media (max-width:600px){.pb2-card{grid-template-columns:minmax(0,1fr);gap:28px}.pb2-stat+.pb2-stat{border-left:0;border-top:1px solid #E5EADF;padding-top:28px}.pf-keep{width:150px}}
-
+.io [data-io]:not(.is-in) .ps-ok{opacity:0;transform:scale(.8)}
+.io [data-io]:not(.is-in) .pb3-stack::before,.io [data-io]:not(.is-in) .pb3-stack::after{opacity:0}
+.pb3-stack::before,.pb3-stack::after{transition:opacity .8s ease .9s}
+.io .is-in .ty-d{animation:pb-ty-out .3s ease 3.2s forwards}.io .is-in .ty-d i{animation:pb-ty 1s ease-in-out infinite}.io .is-in .ty-d i:nth-child(2){animation-delay:.15s}.io .is-in .ty-d i:nth-child(3){animation-delay:.3s}
+.io .is-in .ty-t{animation:pb-ty-in .4s ease 3.4s forwards}
+html:not(.io) .ty-d{display:none}html:not(.io) .ty-t{opacity:1}
+@keyframes pb-ty{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+@keyframes pb-ty-out{to{opacity:0}}@keyframes pb-ty-in{to{opacity:1}}
+@media (max-width:1240px){.pb3-card{width:62%}.pf-alt{display:none}.pb3-band{column-gap:110px}.pb3-in-w{width:96px}.pb-share{width:400px}}
+@media (max-width:900px){
+.pb3-panel{aspect-ratio:auto}
+.pb3-in{position:relative;--u:.7px;padding:150px 12px 16px;display:block}
+.pb3-wires,.pf{display:none}
+.pf-keep{display:block;top:14px}.pf-keep.pf-l{left:14px}.pf-keep.pf-r{left:auto;right:12px}
+.pb3-card{width:100%;padding:28px 8px}
+.pb3-band{grid-template-columns:minmax(0,1fr);row-gap:40px;padding:40px 22px 44px}
+.pb3-in-w{display:none}
+.pb3-stack::before{transform:translate(8px,-8px)}.pb3-stack::after{transform:translate(16px,-16px)}
+.pb3-stack{margin-right:16px}
+.pb-share{width:100%}
+}
+@media (max-width:600px){.pb3-card{grid-template-columns:minmax(0,1fr);row-gap:26px}.pb3-stat+.pb3-stat{border-left:0;border-top:1px solid #E5EADF;padding-top:26px}.pb-share{padding:16px}}
+@media (prefers-reduced-motion:reduce){.spin,.ty-d i{animation:none !important}.pf-in,.rv,.ps-ok,.wm,.wmo{transition:none !important}}
 .ms-sx{background:#FFFFFF;padding:clamp(48px,5vw,80px) clamp(24px,4vw,64px) clamp(88px,8vw,152px)}
 .ms-pin{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:center}
 .ms-copy{display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -462,21 +551,23 @@ h1,h2{text-wrap:balance}
 </div>
 </div>
 
-<!-- The problem: statement; one panel with the figures among scattered records; the line and a Share record -->
-<section id="problem" class="pb2" aria-label="The problem">
-<div class="pb2-wrap" data-io>
-<h2 class="pb2-q serif rv">Today, service lives in sign-in sheets, inboxes and spreadsheets.</h2>
-<div class="pb2-panel">
-<div class="pb2-frags" aria-hidden="true"><div class="pf pf-l pf-keep rv" style="--x: 2%; --y: 5%; --d: 0.05s; --w: 230px; --fd: 7.5s; z-index: 2"><div class="pf-in"><div class="pf-h">SIGN-IN SHEET · Saturday pantry shift</div><div class="pf-rows"><span>J. Martinez</span><i>9–1</i><span>A. Lee</span><i>9–12?</i><span>R. Kaur</span><i>—</i><span>D. Owens</span><i>9–1</i></div><div class="pf-foot">Hours: ______ &nbsp; Signed: ______</div></div></div><div class="pf pf-l pf-alt rv" style="--x: 21%; --y: 6%; --d: 0.2s; --w: 220px; --fd: 8.5s; z-index: 1"><div class="pf-in"><div class="pf-h pf-xl">volunteer_hours_FINAL_v3.xlsx</div><div class="pf-grid"><span>Name</span><span>Date</span><span>Hrs</span><span>Kim</span><span>3/14</span><span>4</span><span>Patel</span><span>3/14</span><span>4?</span><span>Ortiz</span><span>3/21</span><span></span></div></div></div><div class="pf pf-l rv" style="--x: 2%; --y: 52%; --d: 0.35s; --w: 200px; --fd: 6.8s; z-index: 2"><div class="pf-in"><div class="pf-h">RECEIPT · Volunteer grant</div><div class="pf-big">$1,200</div><div class="pf-foot">Granted to Northside Legal Aid · Q3</div></div></div><div class="pf pf-l pf-alt rv" style="--x: 23%; --y: 74%; --d: 0.5s; --w: 210px; --fd: 7.9s; z-index: 1"><div class="pf-in"><div class="pf-sms"><span>Did anyone log Saturday’s hours?</span><span class="me">I think Dana has the sheet</span></div></div></div><div class="pf pf-r pf-keep rv" style="--x: 2%; --y: 7%; --d: 0.12s; --w: 230px; --fd: 8.2s; z-index: 2"><div class="pf-in"><div class="pf-mail"><b>Can you sign my hours form?</b><span>From: student volunteer</span><span>Hi! My school needs a signature for the 12 hours I did in March…</span></div></div></div><div class="pf pf-r pf-alt rv" style="--x: 21%; --y: 7%; --d: 0.28s; --w: 210px; --fd: 7.2s; z-index: 1"><div class="pf-in"><div class="pf-photo"></div><div class="pf-cap">Great turnout at the clinic today! Thanks to everyone who came out.</div></div></div><div class="pf pf-r rv" style="--x: 2%; --y: 50%; --d: 0.42s; --w: 210px; --fd: 8.8s; z-index: 2"><div class="pf-in"><div class="pf-h">TIME ENTRY · Pro bono</div><div class="pf-time"><span>Matter 9999-000</span><b>120.0 hrs</b></div><div class="pf-foot">Not billable · not reported</div></div></div><div class="pf pf-r pf-alt rv" style="--x: 23%; --y: 73%; --d: 0.58s; --w: 220px; --fd: 7.6s; z-index: 1"><div class="pf-in"><div class="pf-h">CSR SUMMARY · Q3</div><div class="pf-slide">Employees volunteered <b>12,000 hours</b></div><div class="pf-foot">Source: internal survey</div></div></div></div>
-<div class="pb2-card rv" style="--d: .15s">
-<div class="pb2-stat"><div class="pb-numrow"><span class="pb-num serif" data-to="5" data-fmt="b">5 billion</span><span class="pb-unit">hours</span></div><div class="pb-lab">of volunteer service by Americans in a single year</div><div class="pb-src">AmeriCorps &amp; US Census Bureau, 2022–23</div></div>
-<div class="pb2-stat"><div class="pb-numrow"><span class="pb-num serif" data-to="44" data-fmt="d">$44 billion</span><span class="pb-unit">given</span></div><div class="pb-lab">to charity by US companies in 2025</div><div class="pb-src">Giving USA 2026</div></div>
+<!-- The problem: statement; a tile of scattered records around the figures; a dark tile with the line and a Share record -->
+<section id="problem" class="pb3" aria-label="The problem">
+<div class="pb3-wrap">
+<div class="pb3-top" data-io><h2 class="pb3-q serif rv">Today, service lives in sign-in sheets, inboxes and spreadsheets.</h2></div>
+<div class="pb3-panel" data-io>
+<div class="pb3-in">
+<div class="pb3-layer" aria-hidden="true"><svg class="pb3-wires" viewBox="0 0 1320 620" aria-hidden="true"><defs><mask id="pb3-wm" maskUnits="userSpaceOnUse" x="0" y="0" width="1320" height="620"><path class="wm" style="--d:0.9s" pathLength="1" d="M240 210C282 236 252 282 262 300"/><path class="wm wmh" style="--d:1.4500000000000002s" pathLength="1" d="M262.3 294.0L262 300L256.8 297.1"/><circle class="wmo" style="--d:0.9s" cx="240" cy="210" r="5"/><path class="wm" style="--d:1.0s" pathLength="1" d="M128 406C124 444 196 470 232 492"/><path class="wm wmh" style="--d:1.55s" pathLength="1" d="M229.3 486.7L232 492L226.0 492.0"/><circle class="wmo" style="--d:1.0s" cx="128" cy="406" r="5"/><path class="wm" style="--d:1.1s" pathLength="1" d="M206 538C318 586 404 468 446 520"/><path class="wm wmh" style="--d:1.6500000000000001s" pathLength="1" d="M445.2 514.1L446 520L440.3 518.0"/><circle class="wmo" style="--d:1.1s" cx="206" cy="538" r="5"/><path class="wm" style="--d:1.2s" pathLength="1" d="M540 542C552 604 800 612 812 574"/><path class="wm wmh" style="--d:1.75s" pathLength="1" d="M807.5 577.9L812 574L813.5 579.8"/><circle class="wmo" style="--d:1.2s" cx="540" cy="542" r="5"/><path class="wm" style="--d:1.0s" pathLength="1" d="M600 182C548 206 526 150 498 132"/><path class="wm wmh" style="--d:1.55s" pathLength="1" d="M500.6 137.4L498 132L504.0 132.1"/><circle class="wmo" style="--d:1.0s" cx="600" cy="182" r="5"/><path class="wm" style="--d:1.1s" pathLength="1" d="M1014 112C1044 168 1092 150 1120 208"/><path class="wm wmh" style="--d:1.6500000000000001s" pathLength="1" d="M1120.6 202.0L1120 208L1115.0 204.8"/><circle class="wmo" style="--d:1.1s" cx="1014" cy="112" r="5"/><path class="wm" style="--d:1.2s" pathLength="1" d="M1258 214C1306 236 1298 268 1250 290"/><path class="wm wmh" style="--d:1.75s" pathLength="1" d="M1256.0 290.7L1250 290L1253.3 285.0"/><circle class="wmo" style="--d:1.2s" cx="1258" cy="214" r="5"/><path class="wm" style="--d:1.3s" pathLength="1" d="M1110 392C1056 418 1050 440 1044 470"/><path class="wm wmh" style="--d:1.85s" pathLength="1" d="M1048.1 465.6L1044 470L1041.9 464.4"/><circle class="wmo" style="--d:1.3s" cx="1110" cy="392" r="5"/><path class="wm" style="--d:1.4s" pathLength="1" d="M1074 500C1086 512 1080 470 1094 470"/><path class="wm wmh" style="--d:1.95s" pathLength="1" d="M1088.9 466.9L1094 470L1088.9 473.1"/><circle class="wmo" style="--d:1.4s" cx="1074" cy="500" r="5"/></mask></defs><g mask="url(#pb3-wm)"><path class="wv" d="M240 210C282 236 252 282 262 300"/><path class="wh" d="M262.3 294.0L262 300L256.8 297.1"/><circle class="wo" cx="240" cy="210" r="2.2"/><path class="wv" d="M128 406C124 444 196 470 232 492"/><path class="wh" d="M229.3 486.7L232 492L226.0 492.0"/><circle class="wo" cx="128" cy="406" r="2.2"/><path class="wv" d="M206 538C318 586 404 468 446 520"/><path class="wh" d="M445.2 514.1L446 520L440.3 518.0"/><circle class="wo" cx="206" cy="538" r="2.2"/><path class="wv" d="M540 542C552 604 800 612 812 574"/><path class="wh" d="M807.5 577.9L812 574L813.5 579.8"/><circle class="wo" cx="540" cy="542" r="2.2"/><path class="wv" d="M600 182C548 206 526 150 498 132"/><path class="wh" d="M500.6 137.4L498 132L504.0 132.1"/><circle class="wo" cx="600" cy="182" r="2.2"/><path class="wv" d="M1014 112C1044 168 1092 150 1120 208"/><path class="wh" d="M1120.6 202.0L1120 208L1115.0 204.8"/><circle class="wo" cx="1014" cy="112" r="2.2"/><path class="wv" d="M1258 214C1306 236 1298 268 1250 290"/><path class="wh" d="M1256.0 290.7L1250 290L1253.3 285.0"/><circle class="wo" cx="1258" cy="214" r="2.2"/><path class="wv" d="M1110 392C1056 418 1050 440 1044 470"/><path class="wh" d="M1048.1 465.6L1044 470L1041.9 464.4"/><circle class="wo" cx="1110" cy="392" r="2.2"/><path class="wv" d="M1074 500C1086 512 1080 470 1094 470"/><path class="wh" d="M1088.9 466.9L1094 470L1088.9 473.1"/><circle class="wo" cx="1074" cy="500" r="2.2"/></g></svg><div class="pf pf-sheet pf-l pf-keep" style="--x:26;--y:34;--w:214;--r:-3;--d:0.05s;z-index:2"><div class="pf-in"><div class="sh-clip"></div><div class="sh-t">SATURDAY PANTRY SHIFT</div><div class="sh-s">Volunteer sign-in · please print</div><div class="sh-rows"><b>Name</b><b>In</b><b>Out</b><span>J. Martinez</span><span>9:00</span><span>1:00</span><span>A. Lee</span><span>9:15</span><span>12:??</span><span>R. Kaur</span><span>—</span><span>—</span><span>D. Owens</span><span>9:00</span><span>1:00</span><span>T. Nguyen</span><span>10</span><span></span></div><div class="sh-sig">Coordinator ______________</div></div></div><div class="pf pf-xl pf-l" style="--x:196;--y:16;--w:300;--r:0;--d:0.18s;z-index:3"><div class="pf-in"><div class="xl-bar"><span class="w-dots"><i style="background:rgba(255,255,255,.55)"></i><i style="background:rgba(255,255,255,.55)"></i><i style="background:rgba(255,255,255,.55)"></i></span><span>volunteer_hours_FINAL_v3.xlsx</span></div><div class="xl-rib"><span>Home</span><span>Insert</span><span>Data</span><span>Review</span></div><div class="xl-fx"><b>fx</b><span>=SUM(C2:C9)</span></div><div class="xl-g"><i></i><i>A</i><i>B</i><i>C</i><i>D</i><i>1</i><b>Name</b><b>Date</b><b>Hours</b><b>Verified</b><i>2</i><span>Kim</span><span>3/14</span><span>4</span><span>—</span><i>3</i><span>Patel</span><span>3/14</span><span class="hl">4?</span><span>—</span><i>4</i><span>Ortiz</span><span>3/21</span><span class="er"></span><span>—</span><i>5</i><span>Lee</span><span>3/21</span><span>3</span><span>?</span><i>6</i><span></span><span></span><span></span><span></span></div></div></div><div class="pf pf-chat pf-l" style="--x:24;--y:300;--w:214;--r:0;--d:0.32s;z-index:2"><div class="pf-in"><div class="ch-row"><span class="av" style="background:#8EB936">MK</span><div><div class="ch-n">Maya K. <em>Pantry lead</em></div><div class="ch-b">Did anyone log Saturday’s hours?</div></div></div><div class="ch-row"><span class="av" style="background:#FFD978;color:#3E3A1A">DO</span><div><div class="ch-n">Dev O.</div><div class="ch-b">I think Dana has the sheet</div></div></div></div></div><div class="pf pf-icon pf-l pf-alt" style="--x:232;--y:302;--w:62;--r:0;--d:0.4s;z-index:2"><div class="pf-in"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3E6614" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span class="badge">214</span></div><div class="ic-l">Inbox</div></div></div><div class="pf pf-rc pf-l" style="--x:54;--y:452;--w:150;--r:-4;--d:0.48s;z-index:2"><div class="pf-in"><div class="rc-t">VOLUNTEER GRANT</div><div class="rc-a">$1,200.00</div><div class="rc-l">Northside Legal Aid</div><div class="rc-l">Q3 · ref 88213</div><div class="rc-bar"></div></div></div><div class="pf pf-icon pf-l" style="--x:232;--y:470;--w:62;--r:0;--d:0.56s;z-index:2"><div class="pf-in"><div class="ic ic-f"><svg viewBox="0 0 24 24"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#CFE0B4"/><path d="M3 10h18v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#8EB936"/></svg></div><div class="ic-l">Q3 photos</div></div></div><div class="pf pf-form pf-m" style="--x:540;--y:22;--w:198;--r:0;--d:0.26s;z-index:2"><div class="pf-in"><div class="fm-t">Service hours form</div><div class="fm-f"><label>Name</label><div class="fm-i ok">Priya S.<span class="fm-ok"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div></div><div class="fm-f"><label>Hours</label><div class="fm-i bad"></div><div class="fm-e">Required</div></div><div class="fm-f"><label>Supervisor signature</label><div class="fm-i bad"></div><div class="fm-e">Missing signature</div></div><div class="fm-btn">Submit</div></div></div><div class="pf pf-pdf pf-m" style="--x:782;--y:8;--w:232;--r:2;--d:0.36s;z-index:2"><div class="pf-in"><div class="pd-bar"><span class="w-dots"><i style="background:rgba(255,255,255,.35)"></i><i style="background:rgba(255,255,255,.35)"></i><i style="background:rgba(255,255,255,.35)"></i></span><span>CSR_report_DRAFT_v7.pdf</span></div><div class="pd-page"><div class="pd-st">DRAFT</div><div class="pd-h">Community Impact Report</div><div class="pd-ln" style="width:92%"></div><div class="pd-ln" style="width:80%"></div><div class="pd-k">Employees volunteered <b>12,000 hours*</b></div><div class="pd-ln" style="width:86%"></div><div class="pd-ln" style="width:64%"></div><div class="pd-fn">*internal survey, estimated</div></div></div></div><div class="pf pf-pill pf-m" style="--x:446;--y:506;--w:190;--r:0;--d:0.62s;z-index:2"><div class="pf-in"><div class="sp"><svg class="spin" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke="#E5EADF"/><path d="M12 3a9 9 0 0 1 9 9" stroke="#5E8F1E"/></svg><span>Syncing hours…</span></div></div></div><div class="pf pf-chat pf-m" style="--x:690;--y:520;--w:250;--r:0;--d:0.7s;z-index:2"><div class="pf-in"><div class="ch-row"><span class="av" style="background:#3E6614">JR</span><div><div class="ch-n">Jordan R. <em>HR</em></div><div class="ch-b ty"><span class="ty-d"><i></i><i></i><i></i></span><span class="ty-t">hey, quick question about Saturday</span></div></div></div></div></div><div class="pf pf-mail pf-r pf-keep" style="--x:1052;--y:36;--w:252;--r:0;--d:0.12s;z-index:2"><div class="pf-in"><div class="ml-bar"><span class="w-dots"><i style="background:#D9DED3"></i><i style="background:#D9DED3"></i><i style="background:#D9DED3"></i></span><span>Inbox · 3 unread</span></div><div class="ml-m"><span class="av" style="background:#5E8F1E">SV</span><div><div class="ml-f">Student volunteer <i></i></div><div class="ml-s">Can you sign my hours form?</div><div class="ml-p">Hi! My school needs a signature for the 12 hours I did in March…</div><div class="ml-at"><svg viewBox="0 0 24 24" fill="none" stroke="#5E8F1E" stroke-width="2" stroke-linecap="round"><path d="M15.5 7.5l-6.4 6.4a2 2 0 0 0 2.8 2.8l7-7a4 4 0 0 0-5.7-5.7l-7.1 7.1a6 6 0 0 0 8.5 8.5l5.4-5.4"/></svg>hours_form.pdf</div></div></div></div></div><div class="pf pf-ts pf-r" style="--x:1056;--y:290;--w:246;--r:0;--d:0.44s;z-index:2"><div class="pf-in"><div class="ts-h"><span>Time entry</span><em>Pro bono</em></div><div class="ts-r"><span>Matter 9999-000</span><b>120.0 h</b></div><div class="ts-s">Tenant clinic · Oct</div><div class="ts-c"><span class="c1">Non-billable</span><span class="c2">Not reported</span></div></div></div><div class="pf pf-icon pf-r pf-alt" style="--x:1012;--y:472;--w:62;--r:0;--d:0.58s;z-index:2"><div class="pf-in"><div class="ic ic-cal"><b>SAT</b><span>14</span></div><div class="ic-l">Pantry</div></div></div><div class="pf pf-post pf-r" style="--x:1094;--y:432;--w:200;--r:2;--d:0.66s;z-index:2"><div class="pf-in"><div class="po-h"><span class="av" style="background:#1B3A1E">NL</span><div><b>Northside Legal Aid</b><em>2d</em></div></div><div class="po-img"></div><div class="po-c">Great turnout at the clinic today!</div><div class="po-f"><svg viewBox="0 0 24 24" fill="#8EB936"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>48 &nbsp;·&nbsp; 6 comments</div></div></div></div>
+<div class="pb3-card rv" style="--d: .3s">
+<div class="pb3-stat"><div class="pb-num serif" data-to="5" data-fmt="b">5 billion</div><div class="pb-unit">hours</div><div class="pb-lab">of volunteer service by Americans in a single year</div><div class="pb-src">AmeriCorps &amp; US Census Bureau, 2022–23</div></div>
+<div class="pb3-stat"><div class="pb-num serif" data-to="44" data-fmt="d">$44 billion</div><div class="pb-unit">given</div><div class="pb-lab">to charity by US companies in 2025</div><div class="pb-src">Giving USA 2026</div></div>
 </div>
 </div>
 </div>
-<div class="pb2-close" data-io>
-<h2 class="pb2-line serif rv"><span>A hidden economy of good.</span> <span class="pb-l2">We’re putting it on the record.</span></h2>
-<div class="pb-share rv" style="--d: .25s"><div class="ps-top"><span class="ps-lbl">SHARE RECORD</span><span class="ps-ok"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirmed by host</span></div><div class="ps-t serif">Tenant-rights intake clinic</div><div class="ps-row"><span>Northside Legal Aid · 6 volunteers · 24 hrs</span><span class="num">3.2 Shares</span></div><div class="ps-ser num">GS-26-004812 · issued once · permanent</div></div>
+<div class="pb3-band" data-io>
+<h2 class="pb3-line serif rv"><span>A hidden economy of good.</span> <span class="pb-l2">We’re putting it on the record.</span></h2>
+<div class="pb3-rec"><svg class="pb3-in-w" viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="pb3-im" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="300"><path class="wm" style="--d:.2s" pathLength="1" d="M0 36C90 36 110 150 200 150"/><path class="wm" style="--d:.35s" pathLength="1" d="M0 150C70 150 130 150 200 150"/><path class="wm" style="--d:.5s" pathLength="1" d="M0 264C90 264 110 150 200 150"/></mask></defs><g mask="url(#pb3-im)"><path d="M0 36C90 36 110 150 200 150"/><path d="M0 150C70 150 130 150 200 150"/><path d="M0 264C90 264 110 150 200 150"/></g></svg><div class="pb3-stack"><div class="pb-share rv" style="--d: .35s"><div class="ps-top"><span class="ps-lbl">SHARE RECORD</span><span class="ps-ok"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirmed by host</span></div><div class="ps-t serif">Tenant-rights intake clinic</div><div class="ps-row"><span>Northside Legal Aid · 6 volunteers · 24 hrs</span><span class="num">3.2 Shares</span></div><div class="ps-ser num">GS-26-004812 · issued once · permanent</div></div></div></div>
+</div>
 </div>
 </section>
 
