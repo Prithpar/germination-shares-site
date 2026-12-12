@@ -146,23 +146,51 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 
 
 /* polish: balanced headline wrapping, checkable rules as a list */
+.pb2{background:#FFFFFF;padding:clamp(40px,4vw,64px) clamp(24px,4vw,64px) 0}
+.pb2-stage{position:relative;max-width:1600px;margin:0 auto;min-height:clamp(560px,44vw,700px);display:flex;align-items:center;justify-content:center}
+.pb2-frags{position:absolute;inset:0;pointer-events:none}
+.pf{position:absolute;top:var(--y);width:clamp(170px,15vw,var(--w));box-sizing:border-box;z-index:1}
+.pf-l{left:var(--x)}.pf-r{right:var(--x)}
+.pf-in{background:#FFFFFF;border:1px solid #E5EADF;border-radius:10px;padding:12px 14px;font:12px/1.4 Inter,system-ui,sans-serif;color:#3D4A38;box-shadow:0 16px 36px rgba(21,32,22,.07);animation:pf-float var(--fd) ease-in-out infinite;animation-delay:calc(var(--d) * -9)}
+@keyframes pf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.pf-h{font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#7A8573;margin-bottom:6px}.pf-xl{letter-spacing:0;font-family:ui-monospace,Menlo,monospace}
+.pf-rows{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-family:'Source Serif 4',Georgia,serif;font-size:13px;color:#2E3A2A}.pf-rows i{font-style:normal;color:#7A8573}
+.pf-foot{margin-top:8px;font-size:11px;color:#8A9483}
+.pf-mail{display:flex;flex-direction:column;gap:4px}.pf-mail b{font-weight:600;color:#152016}.pf-mail span{color:#55604E}
+.pf-grid{display:grid;grid-template-columns:2fr 1fr .6fr;border-top:1px solid #E5EADF;border-left:1px solid #E5EADF}.pf-grid span{border-right:1px solid #E5EADF;border-bottom:1px solid #E5EADF;padding:2px 5px;font-size:11px;min-height:16px}
+.pf-photo{height:72px;border-radius:6px;background:#C9D6BB;margin-bottom:8px}.pf-cap{color:#3D4A38}
+.pf-sms{display:flex;flex-direction:column;gap:6px}.pf-sms span{align-self:flex-start;background:#F2F4EE;border-radius:12px;padding:6px 10px}.pf-sms .me{align-self:flex-end;background:#EEF5E1}
+.pf-big{font-family:'Source Serif 4',Georgia,serif;font-size:26px;color:#152016}
+.pf-slide{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.25;color:#152016}.pf-slide b{font-weight:500}
+.pf-time{display:flex;justify-content:space-between;gap:8px;color:#2E3A2A}.pf-time b{font-weight:600}
+.pb2-center{position:relative;z-index:2;width:min(52%,820px);display:flex;flex-direction:column;align-items:center;gap:clamp(32px,3.4vw,52px);text-align:center;padding:24px 0}
+.pb2-q{margin:0;font-size:clamp(26px,2.4vw,38px);line-height:1.2;font-weight:400;letter-spacing:-.01em;color:#152016;max-width:640px}
+.pb2-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+.pb2-stat{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 clamp(12px,2vw,32px)}
+.pb2-stat+.pb2-stat{border-left:1px solid #E5EADF}
+.pb-numrow{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.pb-num{font-size:clamp(52px,5.4vw,92px);line-height:.95;letter-spacing:-.02em;color:#152016;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb-unit{font-size:clamp(16px,1.3vw,20px);font-weight:500;color:#5E8F1E}
+.pb-lab{font-size:clamp(15px,1.15vw,17px);line-height:1.45;color:#3D4A38;max-width:300px}
+.pb-src{font-size:12px;color:#8A9483}
+.pb2-close{max-width:1600px;margin:0 auto;padding:clamp(48px,5vw,80px) 0 clamp(16px,2vw,24px);display:flex;flex-direction:column;align-items:center;gap:clamp(36px,4vw,56px);text-align:center}
+.pb2-line{margin:0;font-size:clamp(40px,4.6vw,72px);line-height:1.06;font-weight:400;letter-spacing:-.02em;color:#152016}
+.pb2-line span{display:block}.pb-l2{color:rgba(21,32,22,.5)}
+.pb-share{width:min(460px,100%);box-sizing:border-box;text-align:left;background:#FFFFFF;border:1px solid #DCE4D2;border-radius:12px;padding:16px 18px;box-shadow:0 24px 50px rgba(21,32,22,.10)}
+.ps-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ps-lbl{font-size:11px;font-weight:600;letter-spacing:.08em;color:#4F7A19}
+.ps-ok{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#3E6614;background:#EEF5E1;border-radius:999px;padding:2px 8px;transition:opacity .5s ease 1.1s}
+.ps-t{font-size:22px;color:#152016;margin-top:6px}
+.ps-row{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:#55604E}.ps-row .num{color:#152016;font-weight:500}
+.ps-ser{margin-top:10px;padding-top:8px;border-top:1px dashed #DDE3D4;font-size:11px;color:#7A8573}
+.rv{transition:opacity .8s ease var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.io [data-io]:not(.is-in) .rv{opacity:0;transform:translateY(22px)}
+.io [data-io]:not(.is-in) .pb-share{transform:translateY(22px) scale(.96)}
+.io [data-io]:not(.is-in) .ps-ok{opacity:0}
+@media (max-width:1240px){.pf-alt{display:none}.pf-l,.pf-r{--x:0%}.pb2-center{width:56%}.pf{width:clamp(150px,17vw,210px)}}
+@media (max-width:900px){.pb2-frags{display:none}.pb2-stage{min-height:0}.pb2-center{width:100%}}
+@media (max-width:600px){.pb2-stats{grid-template-columns:minmax(0,1fr);gap:32px}.pb2-stat+.pb2-stat{border-left:0;border-top:1px solid #E5EADF;padding-top:32px}}
 /* ---------- scroll stories (static first; .sx-on adds the pinned version) ---------- */
-.pb-sx{background:#FFFFFF;padding:clamp(24px,3vw,40px) clamp(24px,4vw,64px) 0}
-.pb-pin{max-width:1600px;margin:0 auto;position:relative}
-.pb-frags,.pb-cap,.pb-share{display:none}
-.pb-center{display:flex;flex-direction:column;gap:clamp(56px,6vw,104px)}
-.pb-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pb-stat{min-width:0;border-radius:12px;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:12px;min-height:clamp(200px,18vw,280px);box-sizing:border-box;background:#F7F9F3;border:1px solid #E5EADF}
-.pb-b{background:#1B3A1E;border-color:#1B3A1E}
-.pb-numrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.pb-num{font-size:clamp(48px,5.2vw,88px);line-height:.95;letter-spacing:-.02em;color:#152016;font-variant-numeric:tabular-nums}
-.pb-b .pb-num{color:#FFFFFF}
-.pb-unit{font-size:clamp(17px,1.4vw,21px);font-weight:500;color:#5E8F1E}.pb-b .pb-unit{color:#D7DF23}
-.pb-lab{font-size:clamp(16px,1.2vw,18px);line-height:1.45;color:#3D4A38;max-width:420px}.pb-b .pb-lab{color:#C9D8C2}
-.pb-src{margin-top:auto;font-size:12px;color:#8A9483}.pb-b .pb-src{color:#8FA889}
-.pb-line{margin:0;max-width:1100px;font-size:clamp(34px,3.8vw,60px);line-height:1.08;font-weight:400;letter-spacing:-.02em;color:#152016}
-.pb-l2{color:rgba(21,32,22,.5)}
-@media (max-width:760px){.pb-stats{grid-template-columns:minmax(0,1fr)}}
 
 .ms-sx{background:#FFFFFF;padding:clamp(48px,5vw,80px) clamp(24px,4vw,64px) clamp(88px,8vw,152px)}
 .ms-pin{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:center}
@@ -204,48 +232,6 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 @media (max-width:600px){.ms-stage{height:290px}.ms-stack{transform:translate(-50%,-50%) scale(.5) rotateX(56deg) rotateZ(-34deg)}}
 
 /* ---------- pinned versions (site, wide screens, motion allowed) ---------- */
-.sx-on .pb-sx{height:400vh;padding:0}
-.sx-on .pb-pin{position:sticky;top:var(--gn-h,64px);height:calc(100vh - var(--gn-h,64px));max-width:none;overflow:hidden;display:grid;place-items:center}
-.sx-on .pb-frags{display:block;position:absolute;inset:0;max-width:1600px;margin:0 auto}
-.sx-on .pf{position:absolute;left:var(--x);top:var(--y);width:var(--w);max-width:19vw;box-sizing:border-box;background:#FFFFFF;border:1px solid #E5EADF;border-radius:10px;padding:12px 14px;font:12px/1.4 Inter,system-ui,sans-serif;color:#3D4A38;box-shadow:0 16px 36px rgba(21,32,22,.08);opacity:0;transform:translateY(18px) scale(.97);transition:opacity .6s ease var(--d),transform .9s cubic-bezier(.2,.7,.2,1) var(--d),left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1)}
-.sx-on .pb-sx.s0 .pf.ga,.sx-on .pb-sx.s1 .pf.gb{opacity:1;transform:none}
-.sx-on .pb-sx.s2 .pf.ga,.sx-on .pb-sx.s2 .pf.gb{left:calc(50% - var(--w) / 2);top:46%;opacity:0;transform:scale(.5);transition-delay:0s}
-.pf-h{font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#7A8573;margin-bottom:6px}.pf-xl{letter-spacing:0;font-family:ui-monospace,Menlo,monospace}
-.pf-rows{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-family:'Source Serif 4',Georgia,serif;font-size:13px;color:#2E3A2A}.pf-rows i{font-style:normal;color:#7A8573}
-.pf-foot{margin-top:8px;font-size:11px;color:#8A9483}
-.pf-mail{display:flex;flex-direction:column;gap:4px}.pf-mail b{font-weight:600;color:#152016}.pf-mail span{color:#55604E}
-.pf-grid{display:grid;grid-template-columns:2fr 1fr .6fr;border-top:1px solid #E5EADF;border-left:1px solid #E5EADF}.pf-grid span{border-right:1px solid #E5EADF;border-bottom:1px solid #E5EADF;padding:2px 5px;font-size:11px;min-height:16px}
-.pf-photo{height:84px;border-radius:6px;background:#C9D6BB;margin-bottom:8px}.pf-cap{color:#3D4A38}
-.pf-sms{display:flex;flex-direction:column;gap:6px}.pf-sms span{align-self:flex-start;background:#F2F4EE;border-radius:12px;padding:6px 10px}.pf-sms .me{align-self:flex-end;background:#EEF5E1}
-.pf-big{font-family:'Source Serif 4',Georgia,serif;font-size:26px;color:#152016}
-.pf-slide{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.25;color:#152016}.pf-slide b{font-weight:500}
-.pf-time{display:flex;justify-content:space-between;gap:8px;color:#2E3A2A}.pf-time b{font-weight:600}
-.sx-on .pb-center{position:relative;z-index:2;display:block;width:min(940px,64vw);height:min(560px,70vh);text-align:center}
-.sx-on .pb-cap{display:block;position:absolute;left:0;right:0;top:4%;font-size:clamp(15px,1.2vw,18px);color:#55604E;transition:opacity .5s}
-.sx-on .pb-sx.s2 .pb-cap{opacity:0}
-.sx-on .pb-stats{display:block;position:absolute;inset:0}
-.sx-on .pb-stat{position:absolute;left:0;right:0;top:50%;background:none;border:0;padding:0;min-height:0;align-items:center;text-align:center;opacity:0;transform:translateY(-40%);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.sx-on .pb-num{font-size:clamp(72px,8.4vw,136px);color:#152016}
-.sx-on .pb-b .pb-num{color:#1B3A1E}
-.sx-on .pb-b .pb-unit{color:#5E8F1E}.sx-on .pb-b .pb-lab{color:#3D4A38}.sx-on .pb-b .pb-src{color:#8A9483}
-.sx-on .pb-lab{max-width:none;font-size:clamp(17px,1.4vw,21px)}.sx-on .pb-src{margin-top:4px}
-.sx-on .pb-numrow{justify-content:center}
-.sx-on .pb-sx.s0 .pb-a{opacity:1;transform:translateY(-50%)}
-.sx-on .pb-sx.s1 .pb-a{opacity:0;transform:translateY(-75%)}
-.sx-on .pb-sx.s1 .pb-b{opacity:1;transform:translateY(-50%)}
-.sx-on .pb-sx.s2 .pb-b{opacity:0;transform:translateY(-75%)}
-.sx-on .pb-line{position:absolute;left:0;right:0;top:20%;max-width:none;text-align:center;font-size:clamp(40px,4.6vw,72px)}
-.sx-on .pb-l1,.sx-on .pb-l2{display:block;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.sx-on .pb-sx.s2 .pb-l1{opacity:1;transform:none}
-.sx-on .pb-sx.s3 .pb-l2{opacity:1;transform:none}
-.sx-on .pb-share{display:block;position:absolute;left:50%;top:62%;width:min(460px,90%);box-sizing:border-box;text-align:left;background:#FFFFFF;border:1px solid #DCE4D2;border-radius:12px;padding:16px 18px;box-shadow:0 24px 50px rgba(21,32,22,.10);opacity:0;transform:translate(-50%,10px) scale(.92);transition:opacity .6s ease .15s,transform .8s cubic-bezier(.2,.7,.2,1) .15s}
-.sx-on .pb-sx.s3 .pb-share{opacity:1;transform:translate(-50%,0) scale(1)}
-.ps-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ps-lbl{font-size:11px;font-weight:600;letter-spacing:.08em;color:#4F7A19}
-.ps-ok{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#3E6614;background:#EEF5E1;border-radius:999px;padding:2px 8px}
-.ps-t{font-size:22px;color:#152016;margin-top:6px}
-.ps-row{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:#55604E}.ps-row .num{color:#152016;font-weight:500}
-.ps-ser{margin-top:10px;padding-top:8px;border-top:1px dashed #DDE3D4;font-size:11px;color:#7A8573}
 
 .sx-on .ms-sx{height:420vh;padding:0}
 .sx-on .ms-pin{position:sticky;top:var(--gn-h,64px);height:calc(100vh - var(--gn-h,64px));padding:0 clamp(24px,4vw,64px);box-sizing:border-box}
@@ -259,7 +245,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .sx-on .ms-plate.is-in:not(.is-on):not(.mp-record){background:rgba(247,249,243,.92)}
 .sx-on .ms-plate.is-on{border-color:#8EB936;background:#FFFFFF}
 .sx-on .ms-plate.mp-record.is-on{border-color:#D7DF23;background:#1B3A1E}
-@media (prefers-reduced-motion:reduce){.pf,.pb-stat,.pb-l1,.pb-l2,.pb-share,.ms-plate,.ms-d{transition:none !important}}
+@media (prefers-reduced-motion:reduce){.pf-in{animation:none !important}.rv,.ps-ok,.ms-plate,.ms-d{transition:none !important}}
 h1,h2{text-wrap:balance}
 
 /* ---------- hero: partner workspace (sample) ---------- */
@@ -475,19 +461,21 @@ h1,h2{text-wrap:balance}
 </div>
 </div>
 
-<!-- The problem: pinned scroll (Ramp "Systems that never spoke" pattern) -->
-<section id="problem" class="pb-sx" data-sx="4" aria-label="The problem">
-<div class="pb-pin">
-<div class="pb-frags" aria-hidden="true"><div class="pf ga" style="--x: 2%; --y: 7%; --d: 0.0s; --w: 250px"><div class="pf-h">SIGN-IN SHEET · Saturday pantry shift</div><div class="pf-rows"><span>J. Martinez</span><i>9–1</i><span>A. Lee</span><i>9–12?</i><span>R. Kaur</span><i>—</i><span>D. Owens</span><i>9–1</i></div><div class="pf-foot">Hours: ______ &nbsp; Signed: ______</div></div><div class="pf ga" style="--x: 78%; --y: 9%; --d: 0.12s; --w: 250px"><div class="pf-mail"><b>Can you sign my hours form?</b><span>From: student volunteer</span><span>Hi! My school needs a signature for the 12 hours I did in March…</span></div></div><div class="pf ga" style="--x: 3%; --y: 61%; --d: 0.24s; --w: 240px"><div class="pf-h pf-xl">volunteer_hours_FINAL_v3.xlsx</div><div class="pf-grid"><span>Name</span><span>Date</span><span>Hrs</span><span>Kim</span><span>3/14</span><span>4</span><span>Patel</span><span>3/14</span><span>4?</span><span>Ortiz</span><span>3/21</span><span></span></div></div><div class="pf ga" style="--x: 77%; --y: 61%; --d: 0.36s; --w: 230px"><div class="pf-photo"></div><div class="pf-cap">Great turnout at the clinic today! Thanks to everyone who came out.</div></div><div class="pf ga" style="--x: 40%; --y: 80%; --d: 0.48s; --w: 230px"><div class="pf-sms"><span>Did anyone log Saturday’s hours?</span><span class="me">I think Dana has the sheet</span></div></div><div class="pf gb" style="--x: 25%; --y: 5%; --d: 0.0s; --w: 220px"><div class="pf-h">RECEIPT · Volunteer grant</div><div class="pf-big">$1,200</div><div class="pf-foot">Granted to Northside Legal Aid · Q3</div></div><div class="pf gb" style="--x: 54%; --y: 4%; --d: 0.12s; --w: 240px"><div class="pf-h">CSR SUMMARY · Q3</div><div class="pf-slide">Employees volunteered <b>12,000 hours</b></div><div class="pf-foot">Source: internal survey</div></div><div class="pf gb" style="--x: 60%; --y: 79%; --d: 0.24s; --w: 230px"><div class="pf-h">TIME ENTRY · Pro bono</div><div class="pf-time"><span>Matter 9999-000</span><b>120.0 hrs</b></div><div class="pf-foot">Not billable · not reported</div></div></div>
-<div class="pb-center">
-<div class="pb-cap">Today, service lives in sign-in sheets, inboxes and spreadsheets.</div>
-<div class="pb-stats">
-<div class="pb-stat pb-a"><div class="pb-numrow"><span class="pb-num serif" data-to="5" data-fmt="b">5 billion</span><span class="pb-unit">hours</span></div><div class="pb-lab">of volunteer service by Americans in a single year</div><div class="pb-src">AmeriCorps &amp; US Census Bureau, 2022–23</div></div>
-<div class="pb-stat pb-b"><div class="pb-numrow"><span class="pb-num serif" data-to="44" data-fmt="d">$44 billion</span><span class="pb-unit">given</span></div><div class="pb-lab">to charity by US companies in 2025</div><div class="pb-src">Giving USA 2026</div></div>
+<!-- The problem: one composed section (statement, two figures, scattered records), then the line and a Share record -->
+<section id="problem" class="pb2" aria-label="The problem">
+<div class="pb2-stage" data-io>
+<div class="pb2-frags" aria-hidden="true"><div class="pf pf-l rv" style="--x: 0%; --y: 0%; --d: 0.1s; --w: 240px; --fd: 7.5s"><div class="pf-in"><div class="pf-h">SIGN-IN SHEET · Saturday pantry shift</div><div class="pf-rows"><span>J. Martinez</span><i>9–1</i><span>A. Lee</span><i>9–12?</i><span>R. Kaur</span><i>—</i><span>D. Owens</span><i>9–1</i></div><div class="pf-foot">Hours: ______ &nbsp; Signed: ______</div></div></div><div class="pf pf-l pf-alt rv" style="--x: 6%; --y: 31%; --d: 0.25s; --w: 230px; --fd: 8.5s"><div class="pf-in"><div class="pf-h pf-xl">volunteer_hours_FINAL_v3.xlsx</div><div class="pf-grid"><span>Name</span><span>Date</span><span>Hrs</span><span>Kim</span><span>3/14</span><span>4</span><span>Patel</span><span>3/14</span><span>4?</span><span>Ortiz</span><span>3/21</span><span></span></div></div></div><div class="pf pf-l rv" style="--x: 1%; --y: 58%; --d: 0.4s; --w: 210px; --fd: 6.8s"><div class="pf-in"><div class="pf-h">RECEIPT · Volunteer grant</div><div class="pf-big">$1,200</div><div class="pf-foot">Granted to Northside Legal Aid · Q3</div></div></div><div class="pf pf-l pf-alt rv" style="--x: 7%; --y: 81%; --d: 0.55s; --w: 220px; --fd: 7.9s"><div class="pf-in"><div class="pf-sms"><span>Did anyone log Saturday’s hours?</span><span class="me">I think Dana has the sheet</span></div></div></div><div class="pf pf-r rv" style="--x: 0%; --y: 1%; --d: 0.18s; --w: 240px; --fd: 8.2s"><div class="pf-in"><div class="pf-mail"><b>Can you sign my hours form?</b><span>From: student volunteer</span><span>Hi! My school needs a signature for the 12 hours I did in March…</span></div></div></div><div class="pf pf-r pf-alt rv" style="--x: 6%; --y: 30%; --d: 0.33s; --w: 220px; --fd: 7.2s"><div class="pf-in"><div class="pf-photo"></div><div class="pf-cap">Great turnout at the clinic today! Thanks to everyone who came out.</div></div></div><div class="pf pf-r rv" style="--x: 1%; --y: 62%; --d: 0.48s; --w: 220px; --fd: 8.8s"><div class="pf-in"><div class="pf-h">TIME ENTRY · Pro bono</div><div class="pf-time"><span>Matter 9999-000</span><b>120.0 hrs</b></div><div class="pf-foot">Not billable · not reported</div></div></div><div class="pf pf-r pf-alt rv" style="--x: 7%; --y: 84%; --d: 0.62s; --w: 230px; --fd: 7.6s"><div class="pf-in"><div class="pf-h">CSR SUMMARY · Q3</div><div class="pf-slide">Employees volunteered <b>12,000 hours</b></div><div class="pf-foot">Source: internal survey</div></div></div></div>
+<div class="pb2-center">
+<h2 class="pb2-q serif rv">Today, service lives in sign-in sheets, inboxes and spreadsheets.</h2>
+<div class="pb2-stats">
+<div class="pb2-stat rv" style="--d: .15s"><div class="pb-numrow"><span class="pb-num serif" data-to="5" data-fmt="b">5 billion</span><span class="pb-unit">hours</span></div><div class="pb-lab">of volunteer service by Americans in a single year</div><div class="pb-src">AmeriCorps &amp; US Census Bureau, 2022–23</div></div>
+<div class="pb2-stat rv" style="--d: .3s"><div class="pb-numrow"><span class="pb-num serif" data-to="44" data-fmt="d">$44 billion</span><span class="pb-unit">given</span></div><div class="pb-lab">to charity by US companies in 2025</div><div class="pb-src">Giving USA 2026</div></div>
 </div>
-<h2 class="pb-line serif"><span class="pb-l1">A hidden economy of good.</span> <span class="pb-l2">We’re putting it on the record.</span></h2>
-<div class="pb-share" aria-hidden="true"><div class="ps-top"><span class="ps-lbl">SHARE RECORD</span><span class="ps-ok"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirmed by host</span></div><div class="ps-t serif">Tenant-rights intake clinic</div><div class="ps-row"><span>Northside Legal Aid · 6 volunteers · 24 hrs</span><span class="num">3.2 Shares</span></div><div class="ps-ser num">GS-26-004812 · issued once · permanent</div></div>
 </div>
+</div>
+<div class="pb2-close" data-io>
+<h2 class="pb2-line serif rv"><span>A hidden economy of good.</span> <span class="pb-l2">We’re putting it on the record.</span></h2>
+<div class="pb-share rv" style="--d: .25s"><div class="ps-top"><span class="ps-lbl">SHARE RECORD</span><span class="ps-ok"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirmed by host</span></div><div class="ps-t serif">Tenant-rights intake clinic</div><div class="ps-row"><span>Northside Legal Aid · 6 volunteers · 24 hrs</span><span class="num">3.2 Shares</span></div><div class="ps-ser num">GS-26-004812 · issued once · permanent</div></div>
 </div>
 </section>
 
@@ -875,8 +863,6 @@ var g=document.querySelector('.gn');function setH(){if(g)document.documentElemen
       for(var i=0;i<n;i++) s.classList.toggle('s'+i, st>=i);
       [].forEach.call(s.querySelectorAll('.ms-step'),function(li,i){ li.classList.toggle('is-on',i===st||(st<0&&i===0)); li.classList.toggle('is-done',i<st); });
       [].forEach.call(s.querySelectorAll('.ms-plate'),function(pl,i){ pl.classList.toggle('is-in',i<=Math.max(st,0)); pl.classList.toggle('is-on',i===Math.max(st,0)); });
-      if(st>=0){ var a=s.querySelector('.pb-a .pb-num'); if(a) count(a); }
-      if(st>=1){ var b=s.querySelector('.pb-b .pb-num'); if(b) count(b); }
     });
   }
   function apply(){ root.classList.toggle('sx-on',mq.matches); secs.forEach(function(s){ s._st=null; }); update(); }
@@ -884,6 +870,15 @@ var g=document.querySelector('.gn');function setH(){if(g)document.documentElemen
   window.addEventListener('resize',apply);
   if(mq.addEventListener) mq.addEventListener('change',apply);
   apply();
+  // reveal-on-view (problem section and anything else marked data-io)
+  var ios=[].slice.call(document.querySelectorAll('[data-io]'));
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(ios.length&&('IntersectionObserver' in window)&&!still){
+    root.classList.add('io');
+    var seen=function(el){ el.classList.add('is-in'); [].forEach.call(el.querySelectorAll('[data-to]'),count); };
+    var ob=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ seen(e.target); ob.unobserve(e.target); } }); },{threshold:0.2});
+    ios.forEach(function(el){ ob.observe(el); });
+  }
 })();
 </script>
 </body>
