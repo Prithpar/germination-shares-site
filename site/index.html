@@ -147,34 +147,34 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 
 /* polish: balanced headline wrapping, checkable rules as a list */
 .pb2{background:#FFFFFF;padding:clamp(24px,2.5vw,40px) clamp(24px,4vw,64px) clamp(8px,1vw,16px)}
-.pb2-stage{position:relative;max-width:1600px;margin:0 auto;display:flex;justify-content:center}
+.pb2-wrap{max-width:1600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,3vw,44px)}
+.pb2-q{margin:0;max-width:760px;text-align:center;font-size:clamp(30px,3vw,48px);line-height:1.12;font-weight:400;letter-spacing:-.015em;color:#152016}
+.pb2-panel{position:relative;width:100%;height:clamp(480px,40vw,600px);border:1px solid #EEF1EA;border-radius:16px;overflow:hidden;background-color:#F7F9F3;background-image:radial-gradient(#D9E2CE 1px,transparent 1px);background-size:22px 22px;display:flex;align-items:center;justify-content:center}
 .pb2-frags{position:absolute;inset:0;pointer-events:none}
-.pf{position:absolute;top:var(--y);width:clamp(170px,15vw,var(--w));box-sizing:border-box;z-index:1}
+.pf{position:absolute;top:var(--y);width:clamp(160px,14vw,var(--w));box-sizing:border-box}
 .pf-l{left:var(--x)}.pf-r{right:var(--x)}
-.pf-in{background:#FFFFFF;border:1px solid #E5EADF;border-radius:10px;padding:12px 14px;font:12px/1.4 Inter,system-ui,sans-serif;color:#3D4A38;box-shadow:0 16px 36px rgba(21,32,22,.07);animation:pf-float var(--fd) ease-in-out infinite;animation-delay:calc(var(--d) * -9)}
-@keyframes pf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.pf-h{font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#7A8573;margin-bottom:6px}.pf-xl{letter-spacing:0;font-family:ui-monospace,Menlo,monospace}
-.pf-rows{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-family:'Source Serif 4',Georgia,serif;font-size:13px;color:#2E3A2A}.pf-rows i{font-style:normal;color:#7A8573}
-.pf-foot{margin-top:8px;font-size:11px;color:#8A9483}
+.pf-in{background:#FFFFFF;border:1px solid #E5EADF;border-radius:10px;padding:11px 13px;font:11.5px/1.4 Inter,system-ui,sans-serif;color:#3D4A38;box-shadow:0 14px 30px rgba(21,32,22,.07);opacity:.9;animation:pf-float var(--fd) ease-in-out infinite;animation-delay:calc(var(--d) * -9)}
+@keyframes pf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pf-h{font-size:10px;font-weight:600;letter-spacing:.06em;color:#7A8573;margin-bottom:6px}.pf-xl{letter-spacing:0;font-family:ui-monospace,Menlo,monospace}
+.pf-rows{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-family:'Source Serif 4',Georgia,serif;font-size:12.5px;color:#2E3A2A}.pf-rows i{font-style:normal;color:#7A8573}
+.pf-foot{margin-top:8px;font-size:10.5px;color:#8A9483}
 .pf-mail{display:flex;flex-direction:column;gap:4px}.pf-mail b{font-weight:600;color:#152016}.pf-mail span{color:#55604E}
-.pf-grid{display:grid;grid-template-columns:2fr 1fr .6fr;border-top:1px solid #E5EADF;border-left:1px solid #E5EADF}.pf-grid span{border-right:1px solid #E5EADF;border-bottom:1px solid #E5EADF;padding:2px 5px;font-size:11px;min-height:16px}
-.pf-photo{height:72px;border-radius:6px;background:#C9D6BB;margin-bottom:8px}.pf-cap{color:#3D4A38}
+.pf-grid{display:grid;grid-template-columns:2fr 1fr .6fr;border-top:1px solid #E5EADF;border-left:1px solid #E5EADF}.pf-grid span{border-right:1px solid #E5EADF;border-bottom:1px solid #E5EADF;padding:2px 5px;font-size:10.5px;min-height:15px}
+.pf-photo{height:64px;border-radius:6px;background:#C9D6BB;margin-bottom:8px}.pf-cap{color:#3D4A38}
 .pf-sms{display:flex;flex-direction:column;gap:6px}.pf-sms span{align-self:flex-start;background:#F2F4EE;border-radius:12px;padding:6px 10px}.pf-sms .me{align-self:flex-end;background:#EEF5E1}
-.pf-big{font-family:'Source Serif 4',Georgia,serif;font-size:26px;color:#152016}
-.pf-slide{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.25;color:#152016}.pf-slide b{font-weight:500}
+.pf-big{font-family:'Source Serif 4',Georgia,serif;font-size:24px;color:#152016}
+.pf-slide{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.25;color:#152016}.pf-slide b{font-weight:500}
 .pf-time{display:flex;justify-content:space-between;gap:8px;color:#2E3A2A}.pf-time b{font-weight:600}
-.pb2-center{position:relative;z-index:2;width:min(52%,820px);display:flex;flex-direction:column;align-items:center;gap:clamp(32px,3.4vw,52px);text-align:center;padding:clamp(24px,3vw,48px) 0 clamp(32px,3vw,48px)}
-.pb2-q{margin:0;font-size:clamp(26px,2.4vw,38px);line-height:1.2;font-weight:400;letter-spacing:-.01em;color:#152016;max-width:640px}
-.pb2-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
-.pb2-stat{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 clamp(12px,2vw,32px)}
+.pb2-card{position:relative;z-index:5;width:min(58%,840px);box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#FFFFFF;border:1px solid #DCE4D2;border-radius:14px;padding:clamp(28px,3vw,48px) clamp(16px,2vw,32px);box-shadow:0 30px 60px rgba(21,32,22,.10)}
+.pb2-stat{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 clamp(12px,2vw,32px);text-align:center}
 .pb2-stat+.pb2-stat{border-left:1px solid #E5EADF}
-.pb-numrow{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
-.pb-num{font-size:clamp(52px,5.4vw,92px);line-height:.95;letter-spacing:-.02em;color:#152016;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb-numrow{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pb-num{font-size:clamp(48px,4.8vw,84px);line-height:.95;letter-spacing:-.02em;color:#152016;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pb-unit{font-size:clamp(16px,1.3vw,20px);font-weight:500;color:#5E8F1E}
-.pb-lab{font-size:clamp(15px,1.15vw,17px);line-height:1.45;color:#3D4A38;max-width:300px}
+.pb-lab{font-size:clamp(14px,1.1vw,17px);line-height:1.45;color:#3D4A38;max-width:300px}
 .pb-src{font-size:12px;color:#8A9483}
-.pb2-close{width:100%;margin-top:clamp(24px,4vw,64px);padding-top:clamp(40px,4.4vw,72px);border-top:1px solid #EEF1EA;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,3vw,44px);text-align:center}
-.pb2-line{margin:0;font-size:clamp(34px,3.6vw,58px);line-height:1.08;font-weight:400;letter-spacing:-.02em;color:#152016}
+.pb2-close{max-width:1600px;margin:0 auto;padding:clamp(56px,6vw,96px) 0 clamp(16px,2vw,24px);display:flex;flex-direction:column;align-items:center;gap:clamp(28px,3vw,44px);text-align:center}
+.pb2-line{margin:0;font-size:clamp(36px,4vw,64px);line-height:1.06;font-weight:400;letter-spacing:-.02em;color:#152016}
 .pb2-line span{display:block}.pb-l2{color:rgba(21,32,22,.5)}
 .pb-share{width:min(460px,100%);box-sizing:border-box;text-align:left;background:#FFFFFF;border:1px solid #DCE4D2;border-radius:12px;padding:16px 18px;box-shadow:0 24px 50px rgba(21,32,22,.10)}
 .ps-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -185,12 +185,13 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .ps-ser{margin-top:10px;padding-top:8px;border-top:1px dashed #DDE3D4;font-size:11px;color:#7A8573}
 .rv{transition:opacity .8s ease var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .io [data-io]:not(.is-in) .rv{opacity:0;transform:translateY(22px)}
+.io [data-io]:not(.is-in) .pf-l{transform:translateX(-40px)}
+.io [data-io]:not(.is-in) .pf-r{transform:translateX(40px)}
 .io [data-io]:not(.is-in) .pb-share{transform:translateY(22px) scale(.96)}
 .io [data-io]:not(.is-in) .ps-ok{opacity:0}
-@media (max-width:1240px){.pf-alt{display:none}.pf-l,.pf-r{--x:0%}.pb2-center{width:56%}.pf{width:clamp(150px,17vw,210px)}}
-@media (max-width:900px){.pb2-frags{display:none}.pb2-center{width:100%}}
-@media (max-width:600px){.pb2-stats{grid-template-columns:minmax(0,1fr);gap:32px}.pb2-stat+.pb2-stat{border-left:0;border-top:1px solid #E5EADF;padding-top:32px}}
-/* ---------- scroll stories (static first; .sx-on adds the pinned version) ---------- */
+@media (max-width:1240px){.pf-alt{display:none}.pb2-card{width:min(64%,760px)}}
+@media (max-width:900px){.pb2-panel{height:auto;padding:110px 16px 24px;align-items:flex-start}.pf{display:none}.pf-keep{display:block;width:180px;top:16px}.pf-keep.pf-l{left:12px}.pf-keep.pf-r{right:12px}.pb2-card{width:100%}}
+@media (max-width:600px){.pb2-card{grid-template-columns:minmax(0,1fr);gap:28px}.pb2-stat+.pb2-stat{border-left:0;border-top:1px solid #E5EADF;padding-top:28px}.pf-keep{width:150px}}
 
 .ms-sx{background:#FFFFFF;padding:clamp(48px,5vw,80px) clamp(24px,4vw,64px) clamp(88px,8vw,152px)}
 .ms-pin{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:center}
@@ -461,21 +462,21 @@ h1,h2{text-wrap:balance}
 </div>
 </div>
 
-<!-- The problem: one composed section (statement, two figures, scattered records), then the line and a Share record -->
+<!-- The problem: statement; one panel with the figures among scattered records; the line and a Share record -->
 <section id="problem" class="pb2" aria-label="The problem">
-<div class="pb2-stage" data-io>
-<div class="pb2-frags" aria-hidden="true"><div class="pf pf-l rv" style="--x: 0%; --y: 1%; --d: 0.1s; --w: 240px; --fd: 7.5s"><div class="pf-in"><div class="pf-h">SIGN-IN SHEET · Saturday pantry shift</div><div class="pf-rows"><span>J. Martinez</span><i>9–1</i><span>A. Lee</span><i>9–12?</i><span>R. Kaur</span><i>—</i><span>D. Owens</span><i>9–1</i></div><div class="pf-foot">Hours: ______ &nbsp; Signed: ______</div></div></div><div class="pf pf-l pf-alt rv" style="--x: 6%; --y: 26%; --d: 0.25s; --w: 230px; --fd: 8.5s"><div class="pf-in"><div class="pf-h pf-xl">volunteer_hours_FINAL_v3.xlsx</div><div class="pf-grid"><span>Name</span><span>Date</span><span>Hrs</span><span>Kim</span><span>3/14</span><span>4</span><span>Patel</span><span>3/14</span><span>4?</span><span>Ortiz</span><span>3/21</span><span></span></div></div></div><div class="pf pf-l rv" style="--x: 0%; --y: 52%; --d: 0.4s; --w: 210px; --fd: 6.8s"><div class="pf-in"><div class="pf-h">RECEIPT · Volunteer grant</div><div class="pf-big">$1,200</div><div class="pf-foot">Granted to Northside Legal Aid · Q3</div></div></div><div class="pf pf-l pf-alt rv" style="--x: 6%; --y: 76%; --d: 0.55s; --w: 220px; --fd: 7.9s"><div class="pf-in"><div class="pf-sms"><span>Did anyone log Saturday’s hours?</span><span class="me">I think Dana has the sheet</span></div></div></div><div class="pf pf-r rv" style="--x: 0%; --y: 2%; --d: 0.18s; --w: 240px; --fd: 8.2s"><div class="pf-in"><div class="pf-mail"><b>Can you sign my hours form?</b><span>From: student volunteer</span><span>Hi! My school needs a signature for the 12 hours I did in March…</span></div></div></div><div class="pf pf-r pf-alt rv" style="--x: 6%; --y: 27%; --d: 0.33s; --w: 220px; --fd: 7.2s"><div class="pf-in"><div class="pf-photo"></div><div class="pf-cap">Great turnout at the clinic today! Thanks to everyone who came out.</div></div></div><div class="pf pf-r rv" style="--x: 0%; --y: 55%; --d: 0.48s; --w: 220px; --fd: 8.8s"><div class="pf-in"><div class="pf-h">TIME ENTRY · Pro bono</div><div class="pf-time"><span>Matter 9999-000</span><b>120.0 hrs</b></div><div class="pf-foot">Not billable · not reported</div></div></div><div class="pf pf-r pf-alt rv" style="--x: 6%; --y: 77%; --d: 0.62s; --w: 230px; --fd: 7.6s"><div class="pf-in"><div class="pf-h">CSR SUMMARY · Q3</div><div class="pf-slide">Employees volunteered <b>12,000 hours</b></div><div class="pf-foot">Source: internal survey</div></div></div></div>
-<div class="pb2-center">
+<div class="pb2-wrap" data-io>
 <h2 class="pb2-q serif rv">Today, service lives in sign-in sheets, inboxes and spreadsheets.</h2>
-<div class="pb2-stats">
-<div class="pb2-stat rv" style="--d: .15s"><div class="pb-numrow"><span class="pb-num serif" data-to="5" data-fmt="b">5 billion</span><span class="pb-unit">hours</span></div><div class="pb-lab">of volunteer service by Americans in a single year</div><div class="pb-src">AmeriCorps &amp; US Census Bureau, 2022–23</div></div>
-<div class="pb2-stat rv" style="--d: .3s"><div class="pb-numrow"><span class="pb-num serif" data-to="44" data-fmt="d">$44 billion</span><span class="pb-unit">given</span></div><div class="pb-lab">to charity by US companies in 2025</div><div class="pb-src">Giving USA 2026</div></div>
+<div class="pb2-panel">
+<div class="pb2-frags" aria-hidden="true"><div class="pf pf-l pf-keep rv" style="--x: 2%; --y: 5%; --d: 0.05s; --w: 230px; --fd: 7.5s; z-index: 2"><div class="pf-in"><div class="pf-h">SIGN-IN SHEET · Saturday pantry shift</div><div class="pf-rows"><span>J. Martinez</span><i>9–1</i><span>A. Lee</span><i>9–12?</i><span>R. Kaur</span><i>—</i><span>D. Owens</span><i>9–1</i></div><div class="pf-foot">Hours: ______ &nbsp; Signed: ______</div></div></div><div class="pf pf-l pf-alt rv" style="--x: 21%; --y: 6%; --d: 0.2s; --w: 220px; --fd: 8.5s; z-index: 1"><div class="pf-in"><div class="pf-h pf-xl">volunteer_hours_FINAL_v3.xlsx</div><div class="pf-grid"><span>Name</span><span>Date</span><span>Hrs</span><span>Kim</span><span>3/14</span><span>4</span><span>Patel</span><span>3/14</span><span>4?</span><span>Ortiz</span><span>3/21</span><span></span></div></div></div><div class="pf pf-l rv" style="--x: 2%; --y: 52%; --d: 0.35s; --w: 200px; --fd: 6.8s; z-index: 2"><div class="pf-in"><div class="pf-h">RECEIPT · Volunteer grant</div><div class="pf-big">$1,200</div><div class="pf-foot">Granted to Northside Legal Aid · Q3</div></div></div><div class="pf pf-l pf-alt rv" style="--x: 23%; --y: 74%; --d: 0.5s; --w: 210px; --fd: 7.9s; z-index: 1"><div class="pf-in"><div class="pf-sms"><span>Did anyone log Saturday’s hours?</span><span class="me">I think Dana has the sheet</span></div></div></div><div class="pf pf-r pf-keep rv" style="--x: 2%; --y: 7%; --d: 0.12s; --w: 230px; --fd: 8.2s; z-index: 2"><div class="pf-in"><div class="pf-mail"><b>Can you sign my hours form?</b><span>From: student volunteer</span><span>Hi! My school needs a signature for the 12 hours I did in March…</span></div></div></div><div class="pf pf-r pf-alt rv" style="--x: 21%; --y: 7%; --d: 0.28s; --w: 210px; --fd: 7.2s; z-index: 1"><div class="pf-in"><div class="pf-photo"></div><div class="pf-cap">Great turnout at the clinic today! Thanks to everyone who came out.</div></div></div><div class="pf pf-r rv" style="--x: 2%; --y: 50%; --d: 0.42s; --w: 210px; --fd: 8.8s; z-index: 2"><div class="pf-in"><div class="pf-h">TIME ENTRY · Pro bono</div><div class="pf-time"><span>Matter 9999-000</span><b>120.0 hrs</b></div><div class="pf-foot">Not billable · not reported</div></div></div><div class="pf pf-r pf-alt rv" style="--x: 23%; --y: 73%; --d: 0.58s; --w: 220px; --fd: 7.6s; z-index: 1"><div class="pf-in"><div class="pf-h">CSR SUMMARY · Q3</div><div class="pf-slide">Employees volunteered <b>12,000 hours</b></div><div class="pf-foot">Source: internal survey</div></div></div></div>
+<div class="pb2-card rv" style="--d: .15s">
+<div class="pb2-stat"><div class="pb-numrow"><span class="pb-num serif" data-to="5" data-fmt="b">5 billion</span><span class="pb-unit">hours</span></div><div class="pb-lab">of volunteer service by Americans in a single year</div><div class="pb-src">AmeriCorps &amp; US Census Bureau, 2022–23</div></div>
+<div class="pb2-stat"><div class="pb-numrow"><span class="pb-num serif" data-to="44" data-fmt="d">$44 billion</span><span class="pb-unit">given</span></div><div class="pb-lab">to charity by US companies in 2025</div><div class="pb-src">Giving USA 2026</div></div>
+</div>
+</div>
 </div>
 <div class="pb2-close" data-io>
 <h2 class="pb2-line serif rv"><span>A hidden economy of good.</span> <span class="pb-l2">We’re putting it on the record.</span></h2>
 <div class="pb-share rv" style="--d: .25s"><div class="ps-top"><span class="ps-lbl">SHARE RECORD</span><span class="ps-ok"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirmed by host</span></div><div class="ps-t serif">Tenant-rights intake clinic</div><div class="ps-row"><span>Northside Legal Aid · 6 volunteers · 24 hrs</span><span class="num">3.2 Shares</span></div><div class="ps-ser num">GS-26-004812 · issued once · permanent</div></div>
-</div>
-</div>
 </div>
 </section>
 
