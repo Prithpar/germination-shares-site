@@ -146,6 +146,101 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 
 /* polish: balanced headline wrapping, checkable rules as a list */
 h1,h2{text-wrap:balance}
+/* ---------- hero: partner workspace (sample) ---------- */
+.gx-win{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;height:100%;min-height:0;box-sizing:border-box;background:#FFFFFF;border:1px solid #DCE4D2;border-radius:12px 12px 0 0;border-bottom:0;overflow:hidden;font:13px/1.4 Inter,system-ui,sans-serif;color:#2E3A2A;text-align:left;box-shadow:0 24px 60px rgba(21,32,22,.10)}
+.gx-win b{font-weight:600;color:#152016}
+.gx-side{background:#1B3A1E;color:#C9D8C2;padding:14px 10px;display:flex;flex-direction:column;gap:2px;min-height:0;overflow:hidden}
+.gx-brand{display:flex;align-items:center;gap:8px;padding:2px 6px 12px}
+.gx-logo{background:#FFFFFF;border-radius:6px;padding:3px 4px;display:inline-flex}
+.gx-sicons{margin-left:auto;display:flex;gap:8px;color:#A9C48A}
+.gx-org{display:flex;align-items:center;gap:8px;padding:7px 8px;margin-bottom:8px;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#FFFFFF}
+.gx-av{width:20px;height:20px;border-radius:5px;background:#D7DF23;color:#1B3A1E;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.gx-sec{font-size:10.5px;letter-spacing:.08em;color:#7F9A78;padding:10px 8px 4px}
+.gx-nav{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:6px}
+.gx-nav.on{background:rgba(255,255,255,.10);color:#FFFFFF}
+.gx-badge{margin-left:auto;background:#D7DF23;color:#1B3A1E;font-size:10.5px;font-weight:600;border-radius:999px;padding:0 6px}
+.gx-sfoot{margin-top:auto}
+.gx-main{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;overflow:hidden;background:#FAFBF8}
+.gx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.gx-crumb{font-size:11.5px;color:#7A8573}
+.gx-title{font-size:21px;color:#152016;line-height:1.2;margin-top:2px}
+.gx-actions{display:flex;gap:6px;flex:none}
+.gx-select,.gx-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #DCE4D2;background:#FFFFFF;border-radius:6px;padding:5px 9px;font-size:12px;color:#2E3A2A;white-space:nowrap}
+.gx-primary{background:#1B3A1E;border-color:#1B3A1E;color:#FFFFFF}
+.gx-sm{padding:4px 8px;font-size:11.5px}
+.gx-banner{display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E5EADF;border-radius:8px;padding:7px 10px;color:#3D4A38}
+.gx-banner svg{color:#5E8F1E;flex:none}
+.gx-blink{margin-left:auto;color:#1B3A1E;font-weight:500;border-bottom:1px solid #8EB936}
+.gx-card{background:#FFFFFF;border:1px solid #E5EADF;border-radius:10px;padding:12px}
+.gx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gx-klabel{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#55604E;font-size:12px}
+.gx-tag{font-size:10px;padding:1px 6px;border-radius:999px;background:#EEF5E1;color:#3E6614}
+.gx-kval{font-family:'Source Serif 4',Georgia,serif;font-size:28px;line-height:1.1;color:#152016;margin-top:6px;font-variant-numeric:tabular-nums}
+.gx-kfoot{font-size:11px;color:#7A8573;margin-top:3px;line-height:1.3}
+.gx-swap{position:relative;display:inline-block}
+.gx-old{position:absolute;left:0;top:0;opacity:0}
+.gx-mid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+.gx-ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gx-ct{font-weight:600;color:#152016}
+.gx-cs{font-size:11px;color:#8A9483;margin:2px 0 6px}
+.gx-legend{display:flex;gap:10px;font-size:11px;color:#55604E}
+.gx-legend span{display:inline-flex;align-items:center;gap:5px}.gx-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.gx-bar{transform-box:fill-box;transform-origin:50% 100%;animation:gx-grow .7s cubic-bezier(.2,.7,.2,1) both}
+.gx-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#3E6614}
+.gx-live span{width:6px;height:6px;border-radius:50%;background:#8EB936}
+.gx-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid #F0F3EC}
+.gx-feed .gx-ch{margin-bottom:4px}
+.gx-dot{width:20px;height:20px;border-radius:50%;background:#EEF5E1;color:#3E6614;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.gx-rmain{display:flex;flex-direction:column;min-width:0;flex:1}
+.gx-rt{color:#152016;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-rs{font-size:11px;color:#7A8573;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-rr{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.gx-num{font-variant-numeric:tabular-nums;color:#152016;font-weight:500}
+.gx-new{animation:gx-row .6s ease both 6.2s,gx-hl 2.4s ease both 6.2s;overflow:hidden}
+.gx-ports .gx-ch{margin-bottom:6px}
+.gx-prow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 38px 56px 64px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #F0F3EC}
+.gx-pn{display:flex;flex-direction:column;min-width:0}
+.gx-bar2{height:6px;border-radius:999px;background:#EEF1EA;overflow:hidden}
+.gx-bar2 span{display:block;height:100%;background:#8EB936;border-radius:999px;transform-origin:left;animation:gx-fill 1s cubic-bezier(.2,.7,.2,1) both .9s}
+.gx-pp{text-align:right}
+.gx-ledger{border-left:1px solid #E5EADF;background:#FFFFFF;display:flex;flex-direction:column;min-width:0;min-height:0}
+.gx-lhead{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid #EEF1EA}
+.gx-lmark{width:26px;height:26px;border-radius:7px;background:#1B3A1E;color:#D7DF23;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.gx-thread{flex:1;min-height:0;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden}
+.gx-thread>*{flex:none}
+.gx-msg{margin-left:auto;width:fit-content;max-width:85%;background:#EEF5E1;color:#152016;border-radius:10px 10px 2px 10px;padding:8px 10px}
+.gx-thread p{margin:0;color:#2E3A2A}
+.gx-typing{display:flex;gap:4px;width:fit-content;padding:0 10px;background:#F4F6F1;border-radius:10px;max-height:0;opacity:0;overflow:hidden;animation:gx-blip 1.3s ease both 1.9s}
+.gx-typing span{width:5px;height:5px;margin:8px 0;border-radius:50%;background:#7A8573;animation:gx-dots 1s ease-in-out infinite}
+.gx-typing span:nth-child(2){animation-delay:.15s}.gx-typing span:nth-child(3){animation-delay:.3s}
+.gx-l{overflow:hidden;animation:gx-grow-in .5s ease both}
+.gx-l0{animation-delay:1.3s}.gx-l1{animation-delay:3.2s}.gx-l2{animation-delay:3.6s}.gx-l3{animation-delay:4s}.gx-l4{animation-delay:4.8s}
+.gx-cites{display:flex;flex-wrap:wrap;gap:6px}
+.gx-cites span{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#3E6614;background:#F4F8EA;border:1px solid #DDEBC5;border-radius:6px;padding:2px 7px}
+.gx-check{border:1px solid #E5EADF;border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:6px;background:#FAFBF8}
+.gx-cklabel{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#3E6614;letter-spacing:.02em}
+.gx-was{color:#8A9483;text-decoration:line-through;text-decoration-color:#B6C0AE}
+.gx-is{color:#152016}
+.gx-ckbtns{display:flex;gap:6px;margin-top:2px}
+.gx-input{flex:none;margin:0 14px 14px;display:flex;align-items:center;gap:8px;border:1px solid #DCE4D2;border-radius:10px;padding:9px 8px 9px 12px;color:#8A9483}
+.gx-send{width:26px;height:26px;border-radius:7px;background:#D7DF23;color:#1B3A1E;display:inline-flex;align-items:center;justify-content:center}
+.gx-a1,.gx-a2,.gx-a3,.gx-a4{animation:gx-up .5s ease both}
+.gx-a1{animation-delay:.15s}.gx-a2{animation-delay:.25s}.gx-a3{animation-delay:.35s}.gx-a4{animation-delay:.45s}
+.gx-old{animation:gx-out .5s ease both 6.4s}
+.gx-newv{animation:gx-in .5s ease both 6.4s}
+@keyframes gx-up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes gx-in{from{opacity:0}to{opacity:1}}
+@keyframes gx-out{from{opacity:1}to{opacity:0}}
+@keyframes gx-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes gx-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gx-row{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0}to{opacity:1;max-height:60px}}
+@keyframes gx-hl{0%{background:#F4F8EA}100%{background:rgba(244,248,234,0)}}
+@keyframes gx-blip{0%{opacity:0;max-height:0}12%{opacity:1;max-height:24px}85%{opacity:1;max-height:24px}100%{opacity:0;max-height:0}}
+@keyframes gx-grow-in{from{opacity:0;max-height:0}to{opacity:1;max-height:220px}}
+@keyframes gx-dots{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-3px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.gx-win *{animation:none !important}.gx-typing{display:none}}
+@media (max-width:1240px){.gx-win{grid-template-columns:minmax(0,1fr) 290px}.gx-side{display:none}}
+@media (max-width:900px){.gx-win{grid-template-columns:minmax(0,1fr)}.gx-main{display:none}.gx-ledger{border-left:0}}
 .hx-stage .hero-dash-inner{max-height:none !important}.hx-stage .hero-dash-inner::after{display:none !important}
 @media (max-width:1100px){.hx-float{display:none !important}}
 @media (max-width:700px){.hx-stage{height:420px !important}}
@@ -187,99 +282,70 @@ h1,h2{text-wrap:balance}
 </div>
 </div>
 
-<!-- Hero stage: product on a dotted panel (sample data) -->
+<!-- Hero stage: partner workspace (sample data) -->
 <div style="background: #FFFFFF; padding: clamp(32px, 3vw, 40px) clamp(24px, 4vw, 64px) 0">
-<div class="hx-stage" style="max-width: 1600px; margin: 0 auto; position: relative; border: 1px solid #EEF1EA; border-radius: 16px; overflow: hidden; background-color: #F7F9F3; background-image: radial-gradient(#D9E2CE 1px, transparent 1px); background-size: 22px 22px; padding: clamp(20px, 3.5vw, 48px) clamp(12px, 8vw, 120px) 0; height: clamp(380px, 42vw, 600px); box-sizing: border-box">
-<div class="hero-dash" style="font-size: 14px"><div class="hero-dash-inner" style="position: relative; background: #1B3A1E; border-radius: 12px; padding: 12px">
-<div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 10px 12px">
-<div style="font-size: 12px; color: #A9C48A">app.germinationshares.com / keystone-mutual / overview</div>
-<span style="font-size: 11px; background: #24482A; color: #C7D6BA; padding: 3px 9px; border-radius: 999px">Sample data</span>
-</div>
-<div class="dash-body" style="background: #FFFFFF; border-radius: 10px; display: flex; overflow: hidden; font-size: 14px; color: #2E3A2A">
+<div class="hx-stage" style="max-width: 1600px; margin: 0 auto; position: relative; border: 1px solid #EEF1EA; border-radius: 16px; overflow: hidden; background-color: #F7F9F3; background-image: radial-gradient(#D9E2CE 1px, transparent 1px); background-size: 22px 22px; padding: clamp(16px, 3vw, 44px) clamp(12px, 4.5vw, 72px) 0; height: clamp(460px, 46vw, 660px); box-sizing: border-box">
+<div class="gx-win" role="img" aria-label="Sample Germination partner workspace for Keystone Mutual: impact overview with funded and supported Shares, confirmations from nonprofits, portfolios, and the Ledger assistant drafting a report line.">
+<aside class="gx-side">
+<div class="gx-brand"><span class="gx-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OSAxNzUiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDg5IDE3NSI+PHBhdGggZmlsbD0iI0FBOTYyRSIgZD0iTTI2LjggMTU5LjVjMC04LjQgNi44LTE1LjMgMTUuMy0xNS4zczE1LjMgNi44IDE1LjMgMTUuM2MwIDguNC02LjggMTUuMy0xNS4zIDE1LjNzLTE1LjMtNi44LTE1LjMtMTUuMyIvPjxwYXRoIGZpbGw9IiM4RUI5MzYiIGQ9Ik01OC42LjFoLS4ydi0uMWMtMTMuOCAwLTMzLjIgMTUuMy0zMy4yIDE1LjNzMTkuMyAxNS4zIDMzLjEgMTUuM2guMmM4LjQgMCAxNS4zLTYuOCAxNS4zLTE1LjNzLTYuOC0xNS4yLTE1LjItMTUuMiIvPjxwYXRoIGQ9Ik0zOC44IDMxYzguNC40IDEwLjIgMTIuNyAxMC4yIDI5LjEgMCAxNi43LTEuOSAyOC43LTEwIDI5LjFoLS4yYy04LjItLjQtMTAuMS0xMi40LTEwLjEtMjkuMS0uMS0xNS4zIDItMjguNyAxMC4xLTI5LjFtMy41IDY3LjFjLTE1LjItMS4zLTM4LjUtMy42LTM4LjUtMTQuNiAwLTMuNSAxLjctNS4zIDQuNS03LjcgNi4zIDguNSAxNy42IDE0LjEgMzAuNSAxNC4xIDE5LjggMCAzNS44LTEzLjMgMzUuOC0yOS43IDAtNC45LTEuNS05LjctNC4xLTEzLjdsLS4zLS41LS4zLS41YzExLjEtMy4xIDE5LjEtMTEuNyAxOS4xLTIxLjkgMC0xMi45LTEyLjktMjMuMy0yOC43LTIzLjNoLTEuNGMxNS4zLjYgMjcuNCAxMC43IDI3LjQgMjMuMiAwIDkuNC02LjkgMTcuNS0xNi44IDIxLjItNi4zLTguNS0xNy42LTE0LjItMzAuNS0xNC4yLTIwIDAtMzYgMTMuMi0zNiAyOS42IDAgNS41IDIgMTEgNSAxNS4xLTE1LjEgMTEuNy03LjEgMzQuNyAxMC4xIDQ2LjJsLS40LS4xYy41LjMgMSAuNSAxLjUuOWguMmM2LjIgMy40IDEyLjYgNi40IDIzIDguMiAyMC4zIDMuNCAzMi4zIDYuOCAzMi4zIDIyLjEgMCA0LjEtMS4zIDcuNy0zLjYgMTAuNy0yLjggNC45LTEwLjggOS4xLTIxLjggMTEuOCAyNC4yLTMuNSAzNi43LTE5LjQgMzYuNy0zNi4zLS4xLTE2LjktMTEuNC0zNi40LTQzLjctNDAuNiIvPjwvc3ZnPg==" alt="" style="height: 18px; width: auto"></span><span class="serif" style="font-size: 16px; color: #FFFFFF">Germination</span><span class="gx-sicons"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span></div>
+<div class="gx-org"><span class="gx-av">KM</span><span style="flex: 1">Keystone Mutual</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10l4 4 4-4"/></svg></div>
+<div class="gx-sec">IMPACT DATA</div>
+<div class="gx-nav on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Overview</span></div><div class="gx-nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Reports</span></div><div class="gx-nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Exports</span></div><div class="gx-nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Audit trail</span></div>
+<div class="gx-sec">PARTNER CONSOLE</div>
+<div class="gx-nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Portfolios</span><span class="gx-badge">3</span></div><div class="gx-nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Commitments</span></div>
+<div class="gx-sec">PROFILE</div>
+<div class="gx-nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg><span>Certificates</span></div><div class="gx-nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.3 2.2 3.8 5"/></svg><span>Workforce Service</span></div><div class="gx-nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Partner profile</span></div>
+<div class="gx-sfoot"><div class="gx-nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Settings</span></div></div>
+</aside>
 
-<!-- sidebar -->
-<div class="dash-side" style="flex: 0 0 168px; background: #F7F9F3; border-right: 1px solid #EEF1EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; align-items: center; gap: 8px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OSAxNzUiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDg5IDE3NSI+PHBhdGggZmlsbD0iI0FBOTYyRSIgZD0iTTI2LjggMTU5LjVjMC04LjQgNi44LTE1LjMgMTUuMy0xNS4zczE1LjMgNi44IDE1LjMgMTUuM2MwIDguNC02LjggMTUuMy0xNS4zIDE1LjNzLTE1LjMtNi44LTE1LjMtMTUuMyIvPjxwYXRoIGZpbGw9IiM4RUI5MzYiIGQ9Ik01OC42LjFoLS4ydi0uMWMtMTMuOCAwLTMzLjIgMTUuMy0zMy4yIDE1LjNzMTkuMyAxNS4zIDMzLjEgMTUuM2guMmM4LjQgMCAxNS4zLTYuOCAxNS4zLTE1LjNzLTYuOC0xNS4yLTE1LjItMTUuMiIvPjxwYXRoIGQ9Ik0zOC44IDMxYzguNC40IDEwLjIgMTIuNyAxMC4yIDI5LjEgMCAxNi43LTEuOSAyOC43LTEwIDI5LjFoLS4yYy04LjItLjQtMTAuMS0xMi40LTEwLjEtMjkuMS0uMS0xNS4zIDItMjguNyAxMC4xLTI5LjFtMy41IDY3LjFjLTE1LjItMS4zLTM4LjUtMy42LTM4LjUtMTQuNiAwLTMuNSAxLjctNS4zIDQuNS03LjcgNi4zIDguNSAxNy42IDE0LjEgMzAuNSAxNC4xIDE5LjggMCAzNS44LTEzLjMgMzUuOC0yOS43IDAtNC45LTEuNS05LjctNC4xLTEzLjdsLS4zLS41LS4zLS41YzExLjEtMy4xIDE5LjEtMTEuNyAxOS4xLTIxLjkgMC0xMi45LTEyLjktMjMuMy0yOC43LTIzLjNoLTEuNGMxNS4zLjYgMjcuNCAxMC43IDI3LjQgMjMuMiAwIDkuNC02LjkgMTcuNS0xNi44IDIxLjItNi4zLTguNS0xNy42LTE0LjItMzAuNS0xNC4yLTIwIDAtMzYgMTMuMi0zNiAyOS42IDAgNS41IDIgMTEgNSAxNS4xLTE1LjEgMTEuNy03LjEgMzQuNyAxMC4xIDQ2LjJsLS40LS4xYy41LjMgMSAuNSAxLjUuOWguMmM2LjIgMy40IDEyLjYgNi40IDIzIDguMiAyMC4zIDMuNCAzMi4zIDYuOCAzMi4zIDIyLjEgMCA0LjEtMS4zIDcuNy0zLjYgMTAuNy0yLjggNC45LTEwLjggOS4xLTIxLjggMTEuOCAyNC4yLTMuNSAzNi43LTE5LjQgMzYuNy0zNi4zLS4xLTE2LjktMTEuNC0zNi40LTQzLjctNDAuNiIvPjwvc3ZnPg==" alt="" style="height: 26px; width: auto"><span class="serif" style="font-size: 16px; color: #152016">Germination</span></div>
-<div style="background: #FFFFFF; border: 1px solid #E5EADF; border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between"><span style="font-weight: 600; color: #152016">Keystone Mutual</span><span style="color: #A3AE9B">▾</span></div>
-<div style="display: flex; flex-direction: column; gap: 2px">
-<div style="font-size: 11px; letter-spacing: 0.08em; color: #7A8573; padding: 0 8px 6px">PORTFOLIO</div>
-<div style="background: #EEF5E1; color: #152016; font-weight: 600; padding: 7px 8px; border-radius: 6px">Overview</div>
-<div style="padding: 7px 8px">Shares portfolio</div>
-<div style="padding: 7px 8px">Commitments</div>
-<div style="padding: 7px 8px">Impact reports</div>
-<div style="padding: 7px 8px">Spotlight</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 2px">
-<div style="font-size: 11px; letter-spacing: 0.08em; color: #7A8573; padding: 0 8px 6px">LEDGER</div>
-<div style="padding: 7px 8px; display: flex; justify-content: space-between">Insights<span style="background: #D7DF23; color: #1B3A1E; font-size: 11px; font-weight: 600; padding: 0 7px; border-radius: 999px">3</span></div>
-<div style="padding: 7px 8px">Benchmarks</div>
-<div style="padding: 7px 8px">Audit trail</div>
-</div>
+<main class="gx-main">
+<div class="gx-head"><div><div class="gx-crumb">Keystone Mutual / Impact Data</div><div class="gx-title serif">Community impact</div></div>
+<div class="gx-actions"><span class="gx-select">FY2026 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10l4 4 4-4"/></svg></span><span class="gx-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export report</span><span class="gx-btn gx-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Fund a portfolio</span></div></div>
+<div class="gx-banner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/></svg><span>Ledger has <b>3 recommendations</b> for your Q1 portfolios</span><span class="gx-blink">Review</span></div>
+
+<div class="gx-kpis">
+<div class="gx-card gx-kpi gx-a1"><div class="gx-klabel">Shares funded</div><div class="gx-kval">1,284</div><div class="gx-kfoot"><span class="gx-tag">Funded</span> 86% of 1,500 committed</div></div>
+<div class="gx-card gx-kpi gx-a2"><div class="gx-klabel">Shares supported</div><div class="gx-kval">222</div><div class="gx-kfoot"><span class="gx-tag">Supported</span> Served by employees</div></div>
+<div class="gx-card gx-kpi gx-a3"><div class="gx-klabel">Hours confirmed</div><div class="gx-kval"><span class="gx-swap"><span class="gx-old">3,716</span><span class="gx-newv">3,740</span></span></div><div class="gx-kfoot">Confirmed by hosts</div></div>
+<div class="gx-card gx-kpi gx-a4"><div class="gx-klabel">Nonprofits reached</div><div class="gx-kval">31</div><div class="gx-kfoot">5 causes · 4 offices</div></div>
 </div>
 
-<!-- main -->
-<div class="dash-main" style="flex: 1 1 auto; min-width: 0; padding: 18px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
-<div><div style="font-size: 12px; color: #7A8573">Overview · FY2026</div><div class="serif" style="font-size: 22px; color: #152016">Community impact</div></div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<span style="border: 1px solid #E5EADF; border-radius: 8px; padding: 6px 10px">All causes ▾</span>
-<span style="border: 1px solid #E5EADF; border-radius: 8px; padding: 6px 10px">Jan – Dec 2026 ▾</span>
-<span style="background: #1B3A1E; color: #FFFFFF; border-radius: 8px; padding: 6px 12px; font-weight: 500">Export CSR report</span>
+<div class="gx-mid">
+<div class="gx-card gx-chart"><div class="gx-ch"><span class="gx-ct">Shares confirmed by month</span><span class="gx-legend"><span><i style="background: #1B3A1E"></i>Funded</span><span><i style="background: #B9C21A"></i>Supported</span></span></div>
+<div class="gx-cs">Reported on separate lines, never added together</div><svg viewBox="0 0 360 150" preserveAspectRatio="none" style="width: 100%; height: 150px; display: block" role="img" aria-label="Bar chart of Shares confirmed each month in 2026, funded and supported shown side by side. Funded rises from 64 in January to 162 in December; supported from 10 to 30."><line x1="0" x2="360" y1="88.0" y2="88.0" stroke="#EEF1EA"></line><line x1="0" x2="360" y1="48.0" y2="48.0" stroke="#EEF1EA"></line><line x1="0" x2="360" y1="8.0" y2="8.0" stroke="#EEF1EA"></line><line x1="0" x2="360" y1="128" y2="128" stroke="#DCE4D2"></line><rect class="gx-bar" x="5.0" y="82.8" width="9" height="45.2" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.35s"></rect><rect class="gx-bar" x="16.0" y="120.9" width="9" height="7.1" rx="1.5" fill="#B9C21A" style="animation-delay: 0.38s"></rect><text x="15.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">J</text><rect class="gx-bar" x="35.0" y="77.2" width="9" height="50.8" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.40s"></rect><rect class="gx-bar" x="46.0" y="119.5" width="9" height="8.5" rx="1.5" fill="#B9C21A" style="animation-delay: 0.43s"></rect><text x="45.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">F</text><rect class="gx-bar" x="65.0" y="71.5" width="9" height="56.5" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.45s"></rect><rect class="gx-bar" x="76.0" y="118.1" width="9" height="9.9" rx="1.5" fill="#B9C21A" style="animation-delay: 0.48s"></rect><text x="75.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">M</text><rect class="gx-bar" x="95.0" y="65.9" width="9" height="62.1" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.50s"></rect><rect class="gx-bar" x="106.0" y="119.5" width="9" height="8.5" rx="1.5" fill="#B9C21A" style="animation-delay: 0.53s"></rect><text x="105.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">A</text><rect class="gx-bar" x="125.0" y="61.6" width="9" height="66.4" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.55s"></rect><rect class="gx-bar" x="136.0" y="116.7" width="9" height="11.3" rx="1.5" fill="#B9C21A" style="animation-delay: 0.58s"></rect><text x="135.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">M</text><rect class="gx-bar" x="155.0" y="56.0" width="9" height="72.0" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.60s"></rect><rect class="gx-bar" x="166.0" y="115.3" width="9" height="12.7" rx="1.5" fill="#B9C21A" style="animation-delay: 0.63s"></rect><text x="165.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">J</text><rect class="gx-bar" x="185.0" y="51.8" width="9" height="76.2" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.65s"></rect><rect class="gx-bar" x="196.0" y="113.9" width="9" height="14.1" rx="1.5" fill="#B9C21A" style="animation-delay: 0.68s"></rect><text x="195.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">J</text><rect class="gx-bar" x="215.0" y="47.5" width="9" height="80.5" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.70s"></rect><rect class="gx-bar" x="226.0" y="115.3" width="9" height="12.7" rx="1.5" fill="#B9C21A" style="animation-delay: 0.73s"></rect><text x="225.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">A</text><rect class="gx-bar" x="245.0" y="43.3" width="9" height="84.7" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.75s"></rect><rect class="gx-bar" x="256.0" y="112.5" width="9" height="15.5" rx="1.5" fill="#B9C21A" style="animation-delay: 0.78s"></rect><text x="255.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">S</text><rect class="gx-bar" x="275.0" y="33.4" width="9" height="94.6" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.80s"></rect><rect class="gx-bar" x="286.0" y="111.1" width="9" height="16.9" rx="1.5" fill="#B9C21A" style="animation-delay: 0.83s"></rect><text x="285.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">O</text><rect class="gx-bar" x="305.0" y="24.9" width="9" height="103.1" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.85s"></rect><rect class="gx-bar" x="316.0" y="109.6" width="9" height="18.4" rx="1.5" fill="#B9C21A" style="animation-delay: 0.88s"></rect><text x="315.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">N</text><rect class="gx-bar" x="335.0" y="13.6" width="9" height="114.4" rx="1.5" fill="#1B3A1E" style="animation-delay: 0.90s"></rect><rect class="gx-bar" x="346.0" y="106.8" width="9" height="21.2" rx="1.5" fill="#B9C21A" style="animation-delay: 0.93s"></rect><text x="345.0" y="144" text-anchor="middle" font-size="9.5" fill="#8A9483">D</text></svg></div>
+<div class="gx-card gx-feed"><div class="gx-ch"><span class="gx-ct">Latest confirmations</span><span class="gx-live"><span></span>Live</span></div>
+<div class="gx-row gx-new"><span class="gx-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="gx-rmain"><span class="gx-rt">Riverside Food Collective</span><span class="gx-rs">Saturday pantry shift · 9 volunteers</span></span><span class="gx-rr"><span class="gx-num">2.6</span><span class="gx-rs">Just now</span></span></div>
+<div class="gx-row"><span class="gx-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="gx-rmain"><span class="gx-rt">Northside Legal Aid</span><span class="gx-rs">Tenant-rights intake clinic · 6 volunteers</span></span><span class="gx-rr"><span class="gx-num">4.2</span><span class="gx-rs">2h ago</span></span></div>
+<div class="gx-row"><span class="gx-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="gx-rmain"><span class="gx-rt">Greenway Tree Corps</span><span class="gx-rs">Street tree planting · 12 volunteers</span></span><span class="gx-rr"><span class="gx-num">3.1</span><span class="gx-rs">Yesterday</span></span></div>
+<div class="gx-row"><span class="gx-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="gx-rmain"><span class="gx-rt">Eastside Branch Library</span><span class="gx-rs">Adult literacy tutoring · 4 volunteers</span></span><span class="gx-rr"><span class="gx-num">1.8</span><span class="gx-rs">Mon</span></span></div>
 </div>
 </div>
 
-<!-- KPI row -->
-<div class="dash-kpis" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
-<div style="border: 1px solid #EEF1EA; border-radius: 10px; padding: 12px"><div style="color: #55604E">Shares funded</div><div class="num" style="font-size: 28px; color: #152016; margin-top: 6px">146.2</div><div style="font-size: 12px; color: #3E6614; margin-top: 2px">▲ 18% vs. Q3</div></div>
-<div style="border: 1px solid #EEF1EA; border-radius: 10px; padding: 12px"><div style="color: #55604E">Impact Index</div><div class="num" style="font-size: 28px; color: #152016; margin-top: 6px">74</div><div style="font-size: 12px; color: #3E6614; margin-top: 2px">Top 15% in sector</div></div>
-<div style="border: 1px solid #EEF1EA; border-radius: 10px; padding: 12px"><div style="color: #55604E">Trust level</div><div class="num" style="font-size: 28px; color: #152016; margin-top: 6px">82%</div><div style="font-size: 12px; color: #55604E; margin-top: 2px">Nonprofit-confirmed</div></div>
-<div style="border: 1px solid #EEF1EA; border-radius: 10px; padding: 12px"><div style="color: #55604E">Spotlights</div><div class="num" style="font-size: 28px; color: #152016; margin-top: 6px">3</div><div style="font-size: 12px; color: #55604E; margin-top: 2px">Incl. 1 gala</div></div>
+<div class="gx-card gx-ports"><div class="gx-ch"><span class="gx-ct">Your portfolios</span><span class="gx-rs">Est. time to fill</span></div>
+<div class="gx-prow"><span class="gx-pn"><span class="gx-rt">Legal aid · Q1 2027</span><span class="gx-rs">Philadelphia · 4 nonprofits</span></span><span class="gx-bar2"><span style="width: 82%"></span></span><span class="gx-num gx-pp">82%</span><span class="gx-rs">4 hosts</span><span class="gx-rs">~3 weeks</span></div>
+<div class="gx-prow"><span class="gx-pn"><span class="gx-rt">Food security · North</span><span class="gx-rs">Philadelphia · 6 nonprofits</span></span><span class="gx-bar2"><span style="width: 61%"></span></span><span class="gx-num gx-pp">61%</span><span class="gx-rs">6 hosts</span><span class="gx-rs">~5 weeks</span></div>
+<div class="gx-prow"><span class="gx-pn"><span class="gx-rt">Tree canopy 2027</span><span class="gx-rs">West Philadelphia · 3 nonprofits</span></span><span class="gx-bar2"><span style="width: 38%"></span></span><span class="gx-num gx-pp">38%</span><span class="gx-rs">3 hosts</span><span class="gx-rs">~8 weeks</span></div>
 </div>
+</main>
 
-<!-- chart + Ledger insights -->
-<div class="dash-row" style="display: flex; gap: 12px; flex-wrap: nowrap">
-<div style="flex: 1.25 1 290px; min-width: 0; border: 1px solid #EEF1EA; border-radius: 10px; padding: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; flex-wrap: wrap">
-<div style="font-weight: 600; color: #152016">Impact Index vs. sector benchmark</div>
-<div style="display: flex; gap: 12px; font-size: 12px; color: #55604E"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; height: 3px; background: #1B3A1E; border-radius: 2px"></span>Keystone Mutual</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; height: 0; border-top: 2px dashed #A3AE9B"></span>Financial services median</span></div>
+<section class="gx-ledger" aria-label="Ledger assistant">
+<div class="gx-lhead"><span class="gx-lmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/></svg></span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-weight: 600; color: #152016">Ledger</span><span class="gx-rs">Answers from your records only</span></span></div>
+<div class="gx-thread">
+<div class="gx-l gx-l0"><div class="gx-msg gx-me">Draft a Q4 line for our CSR report.</div></div>
+<div class="gx-typing"><span></span><span></span><span></span></div>
+<div class="gx-l gx-l1"><p>In Q4, Keystone Mutual funded <b>442 Shares</b> of new service across <b>14 nonprofits</b>, confirmed by each host.</p></div>
+<div class="gx-l gx-l2"><p>The largest was tenant-rights intake with Northside Legal Aid (48.6 Shares).</p></div>
+<div class="gx-l gx-l3"><div class="gx-cites"><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Q4 confirmations · 442</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>GS-26-004812</span></div></div>
+<div class="gx-l gx-l4"><div class="gx-check"><div class="gx-cklabel"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Claim check</div>
+<div class="gx-was">“We fed 400 families this year.”</div>
+<div class="gx-is">Suggested: “We funded 12 Shares of food security service with Riverside Food Collective.”</div>
+<div class="gx-ckbtns"><span class="gx-btn gx-sm gx-primary">Use wording</span><span class="gx-btn gx-sm">Why?</span></div></div></div>
 </div>
-<div style="position: relative">
-<svg viewBox="0 0 600 190" preserveAspectRatio="none" style="width: 100%; height: 200px; display: block" role="img" aria-label="Line chart: Keystone Mutual's Impact Index rises from 38 to 74 over 2026, while the financial services median rises from 40 to 51">
-<line x1="0" y1="45" x2="600" y2="45" stroke="#F2F4EE"></line><line x1="0" y1="95" x2="600" y2="95" stroke="#F2F4EE"></line><line x1="0" y1="145" x2="600" y2="145" stroke="#F2F4EE"></line>
-<path d="M0,135 L54.5,125 L109,117.5 L163.6,112.5 L218,100 L272.7,92.5 L327,85 L381.8,77.5 L436,72.5 L490.9,62.5 L545,52.5 L600,45 L600,190 L0,190 Z" fill="#EEF5E1"></path>
-<path d="M0,130 L54.5,127.5 L109,125 L163.6,122.5 L218,120 L272.7,117.5 L327,115 L381.8,112.5 L436,110 L490.9,107.5 L545,105 L600,102.5" fill="none" stroke="#A3AE9B" stroke-width="2" stroke-dasharray="5 4"></path>
-<path d="M0,135 L54.5,125 L109,117.5 L163.6,112.5 L218,100 L272.7,92.5 L327,85 L381.8,77.5 L436,72.5 L490.9,62.5 L545,52.5 L600,45" fill="none" stroke="#1B3A1E" stroke-width="2.5"></path>
-<line x1="545" y1="10" x2="545" y2="190" stroke="#B9D18F" stroke-dasharray="3 3"></line>
-<circle cx="545" cy="52.5" r="5" fill="#D7DF23" stroke="#1B3A1E" stroke-width="2"></circle><circle cx="545" cy="105" r="4" fill="#FFFFFF" stroke="#A3AE9B" stroke-width="2"></circle>
-</svg>
-<div style="position: absolute; top: 4px; right: 70px; background: #152016; color: #FFFFFF; border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.5"><div style="color: #A9C48A">Nov 2026</div><div>Keystone Mutual <span class="num" style="color: #D7DF23">72</span></div><div>Sector median <span class="num">50</span></div></div>
-<div style="display: flex; justify-content: space-between; font-size: 11px; color: #A3AE9B; margin-top: 4px"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+<div class="gx-input"><span style="flex: 1">Ask Ledger about your Shares…</span><span class="gx-send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></div>
+</section>
 </div>
 </div>
-
-<div class="dash-ins" style="flex: 1 1 250px; min-width: 0; background: #1B3A1E; color: #FFFFFF; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">Ledger insights</span><span style="font-size: 11px; color: #D7DF23">AI agent</span></div>
-<div style="background: #24482A; border-radius: 8px; padding: 10px 12px; line-height: 1.45"><span style="color: #D7DF23; font-weight: 600">Rebalance.</span> Legal-aid Shares deliver 2.1× your portfolio's average impact. Shifting 15% of Q1 funding raises your Index about 6 points.</div>
-<div style="background: #24482A; border-radius: 8px; padding: 10px 12px; line-height: 1.45"><span style="color: #D7DF23; font-weight: 600">Capacity.</span> 3 nonprofits in your portfolio have open shifts. Funding them now clears 40 Shares by March.</div>
-<div style="background: #24482A; border-radius: 8px; padding: 10px 12px; line-height: 1.45"><span style="color: #D7DF23; font-weight: 600">Spotlight.</span> Your Northside Legal Aid work qualifies for a January Impact Feed feature.</div>
-</div>
-</div>
-
-<!-- table -->
-<div style="border: 1px solid #EEF1EA; border-radius: 10px; overflow-x: auto">
-<div style="display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 1fr 1.4fr; gap: 10px; padding: 10px 14px; background: #F7F9F3; font-size: 12px; color: #55604E; min-width: 470px"><span>Nonprofit</span><span>Cause</span><span>Shares</span><span>Impact</span><span>Confirmed by</span></div>
-<div style="display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 1fr 1.4fr; gap: 10px; padding: 10px 14px; border-top: 1px solid #EEF1EA; min-width: 470px"><span style="font-weight: 600; color: #152016">Northside Legal Aid</span><span>Legal aid</span><span class="num">48.6</span><span><span style="background: #1B3A1E; color: #FFFFFF; padding: 2px 8px; border-radius: 999px; font-size: 12px">Major</span></span><span>The nonprofit</span></div>
-<div style="display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 1fr 1.4fr; gap: 10px; padding: 10px 14px; border-top: 1px solid #EEF1EA; min-width: 470px"><span style="font-weight: 600; color: #152016">Riverside Food Collective</span><span>Food security</span><span class="num">37.2</span><span><span style="background: #DDEBC5; color: #1B3A1E; padding: 2px 8px; border-radius: 999px; font-size: 12px">Meaningful</span></span><span>The nonprofit</span></div>
-<div style="display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 1fr 1.4fr; gap: 10px; padding: 10px 14px; border-top: 1px solid #EEF1EA; min-width: 470px"><span style="font-weight: 600; color: #152016">Greenway Tree Corps</span><span>Environment</span><span class="num">22.9</span><span><span style="background: #DDEBC5; color: #1B3A1E; padding: 2px 8px; border-radius: 999px; font-size: 12px">Meaningful</span></span><span>Nonprofit staff</span></div>
-</div>
-</div>
-
-</div>
-</div></div>
-<div class="hx-float" style="position: absolute; left: clamp(16px, 2.8vw, 40px); top: 58%; width: 300px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E5EADF; border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 12px 32px rgba(21,32,22,.10)"><span style="width: 26px; height: 26px; border-radius: 50%; background: #1B3A1E; color: #D7DF23; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex: none">✓</span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">Host confirmed</span><span style="font-size: 13px; line-height: 1.4; color: #55604E">Northside Legal Aid confirmed 6 volunteers · 24 hrs</span></span></div>
-<div class="hx-float" style="position: absolute; right: clamp(16px, 2.8vw, 40px); top: 52%; width: 280px; box-sizing: border-box; background: #FFFDF6; border: 1px solid #ECE6D2; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 32px rgba(21,32,22,.10)"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #4F7A19">SHARE RECORD</span><span class="serif" style="font-size: 20px; line-height: 1.15">Saturday tenant clinic</span><span style="font-size: 12px; color: #66705F">Hosted by Northside Legal Aid · Mar 14</span><span style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #ECE6D2; padding-top: 10px"><span class="num" style="font-size: 26px; color: #1B3A1E">4 Shares</span><span class="num" style="font-size: 11px; color: #7A8573">GS-2026-000812</span></span></div>
-</div>
-<div style="max-width: 1600px; margin: 0 auto; padding: 12px 0 clamp(64px, 6vw, 96px); font-size: 12px; color: #8A9483">Dashboard and Share record show sample data.</div>
+<div style="max-width: 1600px; margin: 0 auto; padding: 12px 0 clamp(64px, 6vw, 96px); font-size: 12px; color: #8A9483">Sample workspace with illustrative data. Ledger answers only from a member's own records.</div>
 </div>
 
 <!-- Logo grid -->
