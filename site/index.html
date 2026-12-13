@@ -146,56 +146,31 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 
 
 /* polish: balanced headline wrapping, checkable rules as a list */
-.pb5{padding:clamp(72px,7vw,112px) clamp(20px,4vw,64px) clamp(24px,3vw,40px);background-color:#F1F6E7;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.09 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),linear-gradient(180deg,#F7F9F3 0%,#EEF5E1 100%)}
-.pb5-wrap{max-width:1600px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.pb5-head{max-width:980px;margin-bottom:clamp(28px,3vw,44px)}
-.pb5-eye{font-size:14px;font-weight:500;color:#4F7A19;margin-bottom:14px}
-.pb5-q{margin:0;font-size:clamp(32px,3.4vw,54px);line-height:1.08;font-weight:400;letter-spacing:-.02em;color:#152016}
-.pb5-q span{color:#5E8F1E}
-.pb5-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pb5-tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;min-height:300px;padding:12px;background:rgba(255,255,255,.72);border:1px solid rgba(27,58,30,.10);border-radius:20px;box-sizing:border-box}
-.pb5-txt{display:flex;flex-direction:column;padding:clamp(18px,2vw,28px) clamp(14px,1.6vw,24px)}
-.pb-num{font-size:clamp(48px,4.6vw,80px);line-height:1;letter-spacing:-.025em;color:#152016;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pb-unit{margin-top:8px;font-size:clamp(16px,1.3vw,20px);font-weight:500;color:#5E8F1E}
-.pb-lab{margin-top:auto;padding-top:28px;font-size:clamp(15px,1.15vw,17px);line-height:1.45;color:#2E3A2A;max-width:300px}
-.pb-src{margin-top:8px;font-size:12px;color:#7A8573}
-.pb5-art{position:relative;overflow:hidden;border-radius:14px;min-height:240px}
-.art-green{background-color:#BFD98F;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.09 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),radial-gradient(90% 80% at 20% 0%,#E2EFCB 0,rgba(226,239,203,0) 70%),linear-gradient(160deg,#CFE3A9 0%,#8EB936 120%)}
-.art-gold{background-color:#FFE29A;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.09 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),radial-gradient(90% 80% at 20% 0%,#FFF5D6 0,rgba(255,245,214,0) 70%),linear-gradient(160deg,#FFEDB8 0%,#FFD978 55%,#C9A44C 140%)}
-.tg{position:absolute;display:block}
-.tg i{position:absolute;left:calc(var(--c) * var(--g));top:calc(var(--r) * var(--g));width:calc(var(--g) - var(--gap));height:calc(var(--g) - var(--gap));transition:transform .45s cubic-bezier(.2,.8,.2,1) calc(var(--d0) + var(--k) * 90ms),opacity .3s ease calc(var(--d0) + var(--k) * 90ms)}
-.tg-s{--g:24px;--gap:3px;--d0:.5s;top:0;right:0;width:96px;height:48px}
-.tg-b{--g:clamp(26px,2.6vw,40px);--gap:4px;--d0:.25s;right:0;bottom:0;width:calc(5 * var(--g));height:calc(4 * var(--g))}
-.mc{position:absolute;left:10%;right:10%;bottom:-14px;background:#FFFFFF;border-radius:10px;padding:16px 16px 26px;box-shadow:0 1px 2px rgba(21,32,22,.06),0 18px 40px rgba(21,32,22,.16);font:12px/1.4 Inter,system-ui,sans-serif;color:#3D4A38;transition:transform .9s cubic-bezier(.2,.7,.2,1) .35s,opacity .6s ease .35s}
-.mc-sheet{background:#FFFDF6;padding-top:22px}
-.mc-clip{position:absolute;top:-6px;left:50%;width:54px;height:14px;margin-left:-27px;border-radius:3px;background:#1B3A1E}
-.mc-h{font-size:10px;font-weight:600;letter-spacing:.08em;color:#7A8573;margin-bottom:8px}
-.mc-rows{display:grid;grid-template-columns:1fr auto;gap:0 12px;font-family:'Source Serif 4',Georgia,serif;font-size:14px;color:#1F3A2A}
-.mc-rows span,.mc-rows i{font-style:normal;padding:4px 0 3px;border-bottom:1px solid #EEE9D8}.mc-rows i{color:#7A8573}
-.mc-foot{margin-top:10px;font-size:11px;color:#8A9483}
-.mc-big{font-size:clamp(17px,1.4vw,21px);line-height:1.25;color:#152016}.mc-big b{font-weight:500;background:#FFF3CC}
-.mc-bars{display:flex;flex-direction:column;gap:6px;margin-top:12px}.mc-bars i{display:block;height:5px;border-radius:3px;background:#EDEFE8}
-.pb5-band{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(40px,6vw,120px);min-height:clamp(280px,22vw,340px);box-sizing:border-box;padding:clamp(40px,4.4vw,64px) clamp(28px,5vw,72px);border-radius:20px;background-color:#152016;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.09 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),radial-gradient(70% 90% at 0% 0%,rgba(62,102,20,.35),rgba(62,102,20,0) 70%)}
-.pb5-line{position:relative;z-index:2;margin:0;font-size:clamp(34px,3.6vw,58px);line-height:1.06;font-weight:400;letter-spacing:-.02em;color:#F7F9F3}
-.pb5-line span{display:block}.pb5-line .pb-l2{color:#8EB936}
-.pb5-rec{position:relative;z-index:2;margin-right:clamp(0px,4vw,64px)}
-.pb-share{width:min(440px,100%);box-sizing:border-box;text-align:left;background:#FFFFFF;border-radius:12px;padding:18px 20px;box-shadow:0 30px 60px rgba(0,0,0,.30)}
+.hv-pb{background:#F7F9F3;padding:clamp(96px,9vw,144px) clamp(20px,4vw,64px) clamp(32px,3vw,48px)}
+.hv-wrap{max-width:1600px;margin:0 auto}
+.hv-pb-h{margin:0 0 clamp(56px,6vw,96px);max-width:760px;font-size:clamp(30px,2.8vw,44px);line-height:1.12;font-weight:400;letter-spacing:-.015em;color:#152016}
+.hv-rows{border-bottom:1px solid #DCE4D2}
+.hv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:24px;padding:clamp(24px,2.4vw,36px) 0;border-top:1px solid #DCE4D2}
+.hv-lab{padding-top:6px;font-size:clamp(15px,1.1vw,17px);line-height:1.45;color:#2E3A2A;max-width:420px}
+.hv-src{display:block;margin-top:6px;font-size:12px;color:#8A9483}
+.hv-num{font-size:clamp(48px,4.6vw,76px);line-height:1;font-weight:400;letter-spacing:-.025em;color:#152016;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hv-close{display:flex;flex-direction:column;align-items:center;padding-top:clamp(112px,10vw,168px)}
+.hv-line{margin:0 0 clamp(40px,4vw,64px);text-align:center;font-size:clamp(34px,3.4vw,56px);line-height:1.08;font-weight:400;letter-spacing:-.02em;color:#152016}
+.hv-line span{color:rgba(21,32,22,.5)}
+.hv-panel{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:clamp(56px,7vw,112px) 20px;border-radius:8px;background:#1B3A1E url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000' preserveAspectRatio='none'><filter id='a' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.0016 .0034' numOctaves='4' seed='11'/><feColorMatrix values='0 0 0 0 .30  0 0 0 0 .47  0 0 0 0 .13  1.4 0 0 0 -.62'/></filter><filter id='b' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.010 .045' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .07  0 0 0 0 .13  0 0 0 0 .08  3 0 0 0 -1.5'/></filter><filter id='g' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='1600' height='1000' fill='%231B3A1E'/><rect width='1600' height='1000' filter='url(%23a)'/><rect width='1600' height='1000' filter='url(%23b)' opacity='.45'/><rect width='1600' height='1000' filter='url(%23g)'/></svg>") center/cover}
+.hv-card{width:min(460px,100%)}
+.pb-share{box-sizing:border-box;text-align:left;background:#FFFFFF;border-radius:8px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
 .ps-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ps-lbl{font-size:11px;font-weight:600;letter-spacing:.08em;color:#4F7A19}
-.ps-ok{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#3E6614;background:#EEF5E1;border-radius:999px;padding:2px 8px;transition:opacity .5s ease 1.4s,transform .5s cubic-bezier(.2,.7,.2,1) 1.4s}
+.ps-ok{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#3E6614;background:#EEF5E1;border-radius:999px;padding:2px 8px;transition:opacity .6s ease 1s}
 .ps-t{font-size:22px;color:#152016;margin-top:6px}
 .ps-row{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:#55604E}.ps-row .num{color:#152016;font-weight:500;white-space:nowrap}
 .ps-ser{margin-top:10px;padding-top:8px;border-top:1px dashed #DDE3D4;font-size:11px;color:#7A8573}
-.rv{transition:opacity .8s ease var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.io [data-io]:not(.is-in) .rv{opacity:0;transform:translateY(20px)}
-.io [data-io]:not(.is-in) .mc{opacity:0;transform:translateY(36px)}
-.io [data-io]:not(.is-in) .tg i{opacity:0;transform:scale(0)}
-.io [data-io]:not(.is-in) .ps-ok{opacity:0;transform:scale(.8)}
-@media (max-width:1180px){.pb5-tile{grid-template-columns:minmax(0,1fr)}.pb5-art{min-height:220px}.pb-lab{padding-top:20px}}
-@media (max-width:700px){.pb5-tiles{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.pb5-band{grid-template-columns:minmax(0,1fr);row-gap:36px;padding:40px 22px 104px}.pb5-rec{margin-right:0}.pb-share{width:100%}.tg-b{--g:24px}}
-@media (max-width:640px){.pb5-art{min-height:200px}.mc{left:7%;right:7%}}
-@media (prefers-reduced-motion:reduce){.rv,.mc,.tg i,.ps-ok{transition:none !important}}
+.rv{transition:opacity .9s ease var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.io [data-io]:not(.is-in) .rv{opacity:0;transform:translateY(16px)}
+.io [data-io]:not(.is-in) .ps-ok{opacity:0}
+@media (max-width:700px){.hv-row{grid-template-columns:minmax(0,1fr);gap:12px}.hv-num{order:-1}.hv-panel{padding:40px 14px}}
+@media (prefers-reduced-motion:reduce){.rv,.ps-ok{transition:none !important}}
 .ms-sx{background:#FFFFFF;padding:clamp(48px,5vw,80px) clamp(24px,4vw,64px) clamp(88px,8vw,152px)}
 .ms-pin{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:center}
 .ms-copy{display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -250,11 +225,19 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .sx-on .ms-plate.is-on{border-color:#8EB936;background:#FFFFFF}
 .sx-on .ms-plate.mp-record.is-on{border-color:#D7DF23;background:#1B3A1E}
 @media (prefers-reduced-motion:reduce){.pf-in{animation:none !important}.rv,.ps-ok,.ms-plate,.ms-d{transition:none !important}}
-/* ---------- hero wash (Edviro-style) */
-.hx-wash{background-color:#F4F8EA;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.09 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),radial-gradient(55% 75% at 88% 0%,rgba(142,185,54,.30),rgba(142,185,54,0) 70%),linear-gradient(180deg,#F7FAF0 0%,#EAF2DA 100%)}
-.hx-wash3{background-color:#F7F9F3;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.09 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-.hx-wash2{background-color:#EAF2DA;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.09 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),linear-gradient(180deg,#EAF2DA 0%,#F1F6E7 55%,#F7F9F3 100%)}
-.hx-stage[data-tile="green"]{background-color:#BFD98F;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.09 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),radial-gradient(70% 90% at 15% 0%,#E2EFCB 0,rgba(226,239,203,0) 65%),linear-gradient(165deg,#CFE3A9 0%,#A6CB62 60%,#8EB936 120%)}
+/* ---------- hero (Harvey-style) */
+.hv-hero{background:#F7F9F3;padding:clamp(64px,7vw,112px) clamp(24px,4vw,64px) 0}
+.hv-hin{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 48px;align-items:end}
+.hv-h1{margin:0;font-size:clamp(44px,5.6vw,84px);line-height:1.04;font-weight:400;letter-spacing:-.02em;color:#152016}
+.hv-side{padding-bottom:10px}
+.hv-sub{margin:0 0 24px;max-width:480px;font-size:clamp(17px,1.4vw,20px);line-height:1.4;color:#3D4A38}
+.hv-cta{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px}
+.hv-btn{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:4px;background:#1B3A1E;color:#FFFFFF;font:500 14px Inter,system-ui,sans-serif;text-decoration:none}
+.hv-btn:hover{background:#152016}
+.hv-join{font-size:14px;color:#1B3A1E;text-decoration:none;border-bottom:1px solid #8EB936;padding-bottom:2px}
+.hv-stagewrap{background:#F7F9F3;padding:clamp(48px,5vw,72px) clamp(24px,4vw,64px) 0}
+.hx-stage[data-tex]{background:#1B3A1E url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000' preserveAspectRatio='none'><filter id='a' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.0016 .0034' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .30  0 0 0 0 .47  0 0 0 0 .13  1.4 0 0 0 -.62'/></filter><filter id='b' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.010 .045' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .07  0 0 0 0 .13  0 0 0 0 .08  3 0 0 0 -1.5'/></filter><filter id='g' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='1600' height='1000' fill='%231B3A1E'/><rect width='1600' height='1000' filter='url(%23a)'/><rect width='1600' height='1000' filter='url(%23b)' opacity='.45'/><rect width='1600' height='1000' filter='url(%23g)'/></svg>") center/cover}
+@media (max-width:860px){.hv-hin{grid-template-columns:minmax(0,1fr);align-items:start}.hv-side{padding-bottom:0}}
 h1,h2{text-wrap:balance}
 
 /* ---------- hero: partner workspace (sample) ---------- */
@@ -382,21 +365,19 @@ h1,h2{text-wrap:balance}
 </div></header>
 
 <!-- Hero -->
-<div id="top" class="hx-wash" style=" padding: clamp(48px, 5vw, 72px) clamp(24px, 4vw, 64px) 0">
-<div style="max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; letter-spacing: 0.06em; color: #55604E">VERIFIED IN OUR 2026 PILOT<span class="num" style="background: #EEF5E1; color: #1B3A1E; border-radius: 6px; padding: 3px 8px; font-size: 12px; letter-spacing: 0">69 activities</span></div>
-<h1 class="serif" style="margin: 0; font-size: clamp(38px, 5vw, 72px); line-height: 1.04; font-weight: 400; letter-spacing: -0.02em; color: #152016">Service counts. <span style="color: #5E8F1E">Now you can count it.</span></h1>
-<p style="margin: 0; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.5; color: #55604E; max-width: 640px">Visibility for the companies that support service. Recognition for the volunteers and nonprofits who do it.</p>
-<div style="display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; margin-top: 8px">
-<form class="hx-form" action="demo.html" method="get" style="display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px; border: 1px solid #E5EADF; border-radius: 10px; background: #FFFFFF; width: 100%; max-width: 460px; box-sizing: border-box"><label for="hx-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Work email</label><input id="hx-email" name="email" type="email" placeholder="What's your work email?" autocomplete="email" style="flex: 1; min-width: 0; border: 0; background: transparent; font: 16px Inter, system-ui, sans-serif; color: #152016; outline: none; height: 44px"><button type="submit" style="background: #D7DF23; color: #1B3A1E; border: 0; border-radius: 6px; padding: 0 18px; height: 44px; font: 500 15px Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap">Book a demo</button></form>
-<a href="join.html" style="font-size: 15px; color: #1B3A1E; text-decoration: none; border-bottom: 1px solid #8EB936; padding-bottom: 2px">Nonprofit or volunteer? Join free →</a>
+<div id="top" class="hv-hero">
+<div class="hv-hin">
+<h1 class="hv-h1 serif">Service counts.<br>Now you can count it.</h1>
+<div class="hv-side">
+<p class="hv-sub">Visibility for the companies that support service. Recognition for the volunteers and nonprofits who do it.</p>
+<div class="hv-cta"><a class="hv-btn" href="demo.html">Book a demo</a><a class="hv-join" href="join.html">Nonprofit or volunteer? Join free →</a></div>
 </div>
 </div>
 </div>
 
 <!-- Hero stage: partner workspace (sample data), scales as one unit like Harvey/Ramp -->
-<div class="hx-wash2" style="padding: clamp(36px, 3.4vw, 48px) clamp(24px, 4vw, 64px) 0">
-<div class="hx-stage" style="max-width: 1600px; margin: 0 auto; position: relative; border-radius: 20px; overflow: hidden; container-type: inline-size" data-tile="green">
+<div class="hv-stagewrap">
+<div class="hx-stage" style="max-width: 1600px; margin: 0 auto; position: relative; border-radius: 8px; overflow: hidden; container-type: inline-size" data-tex="1">
 <div class="gx-frame">
 <div class="gx-win" role="img" aria-label="Sample Germination partner workspace for Keystone Mutual: impact overview with funded and supported Shares, confirmations from nonprofits, portfolios, and the Ledger assistant drafting a report line.">
 <aside class="gx-side">
@@ -463,34 +444,24 @@ h1,h2{text-wrap:balance}
 </div>
 
 <!-- Logo grid -->
-<div class="hx-wash3" style="padding: 40px clamp(24px, 4vw, 64px) 72px">
+<div style="padding: 24px clamp(24px, 4vw, 64px) 40px; background: #F7F9F3">
 <div style="max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
 <div style="text-align: center; font-size: 14px; color: #55604E">Founding partners and nonprofits <span style="color: #8A9483">· sample names</span></div>
 <div class="gs-logos" role="list" aria-label="Founding partners and nonprofits (sample names)" style="overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)"><div class="gs-logo-track" style="display: flex; width: max-content"><div class="gs-logo" role="listitem" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span class="serif" style="font-size: 22px">Keystone Mutual</span></div><div class="gs-logo" role="listitem" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span style="font-size: 17px; font-weight: 600; letter-spacing: 0.06em">HARBOR &amp; PINE <span style="font-weight: 400">LLP</span></span></div><div class="gs-logo" role="listitem" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span style="font-size: 19px; font-weight: 600">riverside<span style="color: #8EB936">food</span></span></div><div class="gs-logo" role="listitem" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span class="serif" style="font-size: 20px">Northside Legal Aid</span></div><div class="gs-logo" role="listitem" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span style="font-size: 15px; font-weight: 600; letter-spacing: 0.08em">GREENWAY TREE CORPS</span></div><div class="gs-logo" role="listitem" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span style="font-size: 17px">Eastside Branch Library</span></div><div class="gs-logo" aria-hidden="true" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span class="serif" style="font-size: 22px">Keystone Mutual</span></div><div class="gs-logo" aria-hidden="true" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span style="font-size: 17px; font-weight: 600; letter-spacing: 0.06em">HARBOR &amp; PINE <span style="font-weight: 400">LLP</span></span></div><div class="gs-logo" aria-hidden="true" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span style="font-size: 19px; font-weight: 600">riverside<span style="color: #8EB936">food</span></span></div><div class="gs-logo" aria-hidden="true" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span class="serif" style="font-size: 20px">Northside Legal Aid</span></div><div class="gs-logo" aria-hidden="true" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span style="font-size: 15px; font-weight: 600; letter-spacing: 0.08em">GREENWAY TREE CORPS</span></div><div class="gs-logo" aria-hidden="true" style="flex: none; height: 64px; display: flex; align-items: center; padding: 0 clamp(28px, 3.2vw, 52px); color: #7A8573; white-space: nowrap"><span style="font-size: 17px">Eastside Branch Library</span></div></div></div>
 </div>
 </div>
 
-<!-- The problem: statement; two figure tiles; a dark band with the line and a Share record -->
-<section id="problem" class="pb5" aria-label="The problem">
-<div class="pb5-wrap">
-<div class="pb5-head" data-io>
-<div class="pb5-eye rv">The problem</div>
-<h2 class="pb5-q serif rv" style="--d:.08s">Today, service lives in <span>sign&#8209;in sheets, inboxes and spreadsheets.</span></h2>
+<!-- The problem: statement; two figures as rows; the line and a Share record on a textured panel -->
+<section id="problem" class="hv-pb" aria-label="The problem">
+<div class="hv-wrap">
+<div data-io><h2 class="hv-pb-h serif rv">Today, service lives in sign&#8209;in sheets, inboxes and spreadsheets.</h2></div>
+<div class="hv-rows" data-io>
+<div class="hv-row rv" style="--d:.05s"><div class="hv-lab">Hours of volunteer service by Americans in a single year<span class="hv-src">AmeriCorps &amp; US Census Bureau, 2022–23</span></div><div class="hv-num serif" data-to="5" data-fmt="b">5 billion</div></div>
+<div class="hv-row rv" style="--d:.15s"><div class="hv-lab">Given to charity by US companies in 2025<span class="hv-src">Giving USA 2026</span></div><div class="hv-num serif" data-to="44" data-fmt="d">$44 billion</div></div>
 </div>
-<div class="pb5-tiles" data-io>
-<div class="pb5-tile rv" style="--d:.05s">
-<div class="pb5-txt"><div class="pb-num serif" data-to="5" data-fmt="b">5 billion</div><div class="pb-unit">hours</div><div class="pb-lab">of volunteer service by Americans in a single year</div><div class="pb-src">AmeriCorps &amp; US Census Bureau, 2022–23</div></div>
-<div class="pb5-art art-green" aria-hidden="true"><div class="tg tg-s" aria-hidden="true"><i style="--c:2;--r:0;--k:0;background:#D7DF23"></i><i style="--c:3;--r:0;--k:1;background:#FFFFFF"></i><i style="--c:3;--r:1;--k:2;background:#3E6614"></i></div><div class="mc mc-sheet"><div class="mc-clip"></div><div class="mc-h">SATURDAY PANTRY SHIFT · SIGN-IN</div><div class="mc-rows"><span>J. Martinez</span><i>9–1</i><span>A. Lee</span><i>9–12?</i><span>R. Kaur</span><i>—</i><span>D. Owens</span><i>9–1</i></div><div class="mc-foot">Hours: ______ &nbsp; Signed: ______</div></div></div>
-</div>
-<div class="pb5-tile rv" style="--d:.18s">
-<div class="pb5-txt"><div class="pb-num serif" data-to="44" data-fmt="d">$44 billion</div><div class="pb-unit">given</div><div class="pb-lab">to charity by US companies in 2025</div><div class="pb-src">Giving USA 2026</div></div>
-<div class="pb5-art art-gold" aria-hidden="true"><div class="tg tg-s" aria-hidden="true"><i style="--c:2;--r:0;--k:0;background:#FFFFFF"></i><i style="--c:3;--r:0;--k:1;background:#C9A44C"></i><i style="--c:3;--r:1;--k:2;background:#8EB936"></i></div><div class="mc mc-csr"><div class="mc-h">CSR SUMMARY · Q3</div><div class="mc-big serif">Employees volunteered <b>12,000 hours</b></div><div class="mc-bars"><i style="width:82%"></i><i style="width:64%"></i><i style="width:71%"></i></div><div class="mc-foot">Source: internal survey</div></div></div>
-</div>
-</div>
-<div class="pb5-band" data-io>
-<h2 class="pb5-line serif rv"><span>A hidden economy of good.</span> <span class="pb-l2">We’re putting it on the record.</span></h2>
-<div class="pb5-rec rv" style="--d:.5s"><div class="pb-share"><div class="ps-top"><span class="ps-lbl">SHARE RECORD</span><span class="ps-ok"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirmed by host</span></div><div class="ps-t serif">Tenant-rights intake clinic</div><div class="ps-row"><span>Northside Legal Aid · 6 volunteers · 24 hrs</span><span class="num">3.2 Shares</span></div><div class="ps-ser num">GS-26-004812 · issued once · permanent</div></div></div>
-<div class="tg tg-b" aria-hidden="true"><i style="--c:4;--r:0;--k:0;background:#FFD978"></i><i style="--c:3;--r:1;--k:1;background:#8EB936"></i><i style="--c:4;--r:1;--k:2;background:#C9A44C"></i><i style="--c:2;--r:2;--k:3;background:#D7DF23"></i><i style="--c:3;--r:2;--k:4;background:#C9A44C"></i><i style="--c:4;--r:2;--k:5;background:#8EB936"></i><i style="--c:1;--r:3;--k:6;background:#8EB936"></i><i style="--c:2;--r:3;--k:7;background:#FFD978"></i><i style="--c:3;--r:3;--k:8;background:#D7DF23"></i><i style="--c:4;--r:3;--k:9;background:#C9A44C"></i></div>
+<div class="hv-close" data-io>
+<h2 class="hv-line serif rv">A hidden economy of good.<br><span>We’re putting it on the record.</span></h2>
+<div class="hv-panel rv" style="--d:.15s"><div class="hv-card"><div class="pb-share"><div class="ps-top"><span class="ps-lbl">SHARE RECORD</span><span class="ps-ok"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirmed by host</span></div><div class="ps-t serif">Tenant-rights intake clinic</div><div class="ps-row"><span>Northside Legal Aid · 6 volunteers · 24 hrs</span><span class="num">3.2 Shares</span></div><div class="ps-ser num">GS-26-004812 · issued once · permanent</div></div></div></div>
 </div>
 </div>
 </section>
