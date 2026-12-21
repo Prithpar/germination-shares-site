@@ -1,4 +1,15 @@
 {
   "buildCommand": "",
-  "outputDirectory": "site"
+  "outputDirectory": "site",
+  "redirects": [
+    { "source": "/law-firms.html", "destination": "/civic-cup.html", "permanent": false },
+    { "source": "/demo.html", "destination": "/enroll.html", "permanent": false },
+    { "source": "/join.html", "destination": "/enroll.html", "permanent": false },
+    { "source": "/pricing.html", "destination": "/", "permanent": false },
+    { "source": "/exchange.html", "destination": "/", "permanent": false },
+    { "source": "/corporate-giving.html", "destination": "/", "permanent": false },
+    { "source": "/volunteers.html", "destination": "/", "permanent": false },
+    { "source": "/nonprofits.html", "destination": "/", "permanent": false },
+    { "source": "/health-systems.html", "destination": "/", "permanent": false }
+  ]
 }
