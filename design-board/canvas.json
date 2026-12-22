@@ -1,23 +1,148 @@
 {
-  "v": 3,
-  "createdOnFiles": {"v": 1, "at": "2026-12-20T22:55:00Z"},
-  "title": "Germination Shares website V2",
-  "launch": {"view": "focused", "file": "Main.dc.html"},
-  "pages": [],
-  "boards": {
-    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 8400, "title": "Homepage", "expand": "fill", "is_interactive": true},
-    "CivicCup.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 5000, "title": "The Civic Cup", "expand": "fill", "is_interactive": true},
-    "Shares.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 6900, "title": "Shares", "expand": "fill", "is_interactive": true},
-    "Ledger.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 4400, "title": "Ledger", "expand": "fill", "is_interactive": true},
-    "Registry.dc.html": {"x": 6080, "y": 0, "w": 1440, "h": 4300, "title": "The Registry", "expand": "fill", "is_interactive": true},
-    "Spotlight.dc.html": {"x": 7600, "y": 0, "w": 1440, "h": 5200, "title": "Spotlight", "expand": "fill", "is_interactive": true},
-    "About.dc.html": {"x": 9120, "y": 0, "w": 1440, "h": 3000, "title": "About", "expand": "fill", "is_interactive": true},
-    "FAQ.dc.html": {"x": 10640, "y": 0, "w": 1440, "h": 4700, "title": "FAQ", "expand": "fill", "is_interactive": true},
-    "Enroll.dc.html": {"x": 12160, "y": 0, "w": 1440, "h": 1300, "title": "Enroll your firm", "expand": "fill", "is_interactive": true}
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-20T22:55:00Z"
+ },
+ "title": "Germination Shares website V2",
+ "launch": {
+  "view": "focused",
+  "file": "Main.dc.html"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 8400,
+   "title": "Homepage",
+   "expand": "fill",
+   "is_interactive": true
   },
-  "order": ["Main.dc.html", "CivicCup.dc.html", "Shares.dc.html", "Ledger.dc.html", "Registry.dc.html", "Spotlight.dc.html", "About.dc.html", "FAQ.dc.html", "Enroll.dc.html"],
-  "notes": {
-    "n1": {"x": 13680, "y": 0, "w": 440, "fill": "orange", "size": 20, "text": "Before this goes public, confirm:\n\n1. Firm names, lawyers and figures in product views, standings and stories are samples (Harbor & Pine LLP, Larch & Vine LLP...). Swap in real ones only with written OK.\n2. 2026 pilot figures (69 projects, 22 participants, 8,000+ people, 2,800+ hours): confirm TGP is happy to publish them.\n3. Gala photos and press logos are The Germination Project's. Captions say so; confirm permission still stands.\n4. Ethics counsel (PA RPC 7.1, NJ Opinion 48): review the award wording and how winners are chosen before firms advertise an award.\n5. Wording to confirm: 'scoring approach published before enrollment', 'one team per firm', 'firm edition' of the report, opt-in lawyer names.\n6. Cost is not mentioned anywhere. Decide what to say.\n7. The enrollment form shows a thank-you but doesn't send data yet."}
+  "CivicCup.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 5000,
+   "title": "The Civic Cup",
+   "expand": "fill",
+   "is_interactive": true
   },
-  "designSystems": []
+  "Shares.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 6570,
+   "title": "Shares",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Ledger.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 4359,
+   "title": "Ledger",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Registry.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 3376,
+   "title": "The Registry",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Spotlight.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 5022,
+   "title": "Spotlight",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "About.dc.html": {
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 4020,
+   "title": "About",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FAQ.dc.html": {
+   "x": 10640,
+   "y": 0,
+   "w": 1440,
+   "h": 4700,
+   "title": "FAQ",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Enroll.dc.html": {
+   "x": 12160,
+   "y": 0,
+   "w": 1440,
+   "h": 1300,
+   "title": "Enroll your firm in the Civic Cup",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HomeGeneral.dc.html": {
+   "x": 0,
+   "y": 8520,
+   "w": 1440,
+   "h": 8370,
+   "title": "Homepage draft: general audience",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SignUp.dc.html": {
+   "x": 1520,
+   "y": 8520,
+   "w": 1440,
+   "h": 1300,
+   "title": "Create an account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SignIn.dc.html": {
+   "x": 3040,
+   "y": 8520,
+   "w": 1440,
+   "h": 910,
+   "title": "Sign in",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "CivicCup.dc.html",
+  "Shares.dc.html",
+  "Ledger.dc.html",
+  "Registry.dc.html",
+  "Spotlight.dc.html",
+  "About.dc.html",
+  "FAQ.dc.html",
+  "Enroll.dc.html",
+  "HomeGeneral.dc.html",
+  "SignUp.dc.html",
+  "SignIn.dc.html"
+ ],
+ "notes": {
+  "n1": {
+   "x": 13680,
+   "y": 0,
+   "w": 440,
+   "fill": "orange",
+   "size": 20,
+   "text": "Before this goes public, confirm:\n\n1. Firm names, lawyers and figures in product views, standings and stories are samples (Harbor & Pine LLP, Larch & Vine LLP...). Swap in real ones only with written OK.\n2. 2026 pilot figures (69 projects, 22 participants, 8,000+ people, 2,800+ hours): confirm TGP is happy to publish them.\n3. Gala photos and press logos are The Germination Project's. Captions say so; confirm permission still stands.\n4. Ethics counsel (PA RPC 7.1, NJ Opinion 48): review the award wording and how winners are chosen before firms advertise an award.\n5. Wording to confirm: 'scoring approach published before enrollment', 'one team per firm', 'firm edition' of the report, opt-in lawyer names.\n6. Cost is not mentioned anywhere. Decide what to say.\n7. The enrollment form shows a thank-you but doesn't send data yet."
+  }
+ },
+ "designSystems": []
 }

@@ -1,18 +1,18 @@
 """Turn the V2 design board pages into a plain multi-page website."""
 import re, os
 
-SRC = '/home/claude/v2/project'
-OUT = '/home/claude/site'
+SRC = '/home/claude/draft/design-board'
+OUT = '/home/claude/draft/site'
 
 PAGES = {
-    'Main': ('index.html', 'The Civic Cup homepage for Germination Shares: a 2027 pro bono recognition program for Philadelphia law firms, scored in Shares. Shows a sample firm team view, the four awards, how matters are reviewed, the 2026 pilot and how to enroll.'),
+    'Main': ('index.html', 'Homepage of Germination Shares, which scores service in Shares. Shows sample team standings and a team dashboard, why service matters to Philadelphia, how a Share is recorded and reviewed, and the 2027 Civic Cup for pro bono as the first case study.'),
     'CivicCup': ('civic-cup.html', 'Overview of the Civic Cup: four awards, how the 2027 year runs, what each pro bono record includes, what firms receive and what is asked of them.'),
-    'Shares': ('shares.html', 'Explains the Share, the unit Germination Shares uses to score pro bono matters by impact, complexity and scalability, with a sample Share record and its history.'),
-    'Ledger': ('ledger.html', 'Ledger by Germination, the AI agent that checks each pro bono record, removes client details and suggests scores before staff review. Includes sample conversations for lawyers, pro bono leads and reviewers.'),
-    'Registry': ('registry.html', 'The public Registry of Civic Cup Shares, with a sample Share lookup, sample firm standings and what is public versus private.'),
-    'Spotlight': ('spotlight.html', 'Spotlight, a news-style page of sample stories about Civic Cup lawyers and matters, the 2027 Civic Cup Report and the Germination Shares Gala.'),
-    'About': ('about.html', 'About Germination Shares: why it measures service by results, its principles and its founders.'),
-    'FAQ': ('faq.html', 'Searchable questions and answers about the Civic Cup: eligibility, teams, review, scoring, awards, privacy and what comes next.'),
+    'Shares': ('shares.html', 'Explains the Share, the unit Germination Shares uses to score service by impact, complexity and scalability, with a sample Share record and its history.'),
+    'Ledger': ('ledger.html', 'Ledger by Germination, the AI agent that checks each service record, removes private details and suggests scores before staff review. Includes sample conversations for volunteers, team leads and reviewers.'),
+    'Registry': ('registry.html', 'The public Registry of Shares, with a sample entry (searching takes an account), Shares by type of service, Civic Cup law firm standings and what is public versus private.'),
+    'Spotlight': ('spotlight.html', 'Spotlight, a news-style page of sample stories about service across Philadelphia, the 2027 Service Report, and the Germination Shares Gala for the city’s pro bono lawyers.'),
+    'About': ('about.html', 'About Germination Shares and The Germination Project: building civic leaders with Penn and other Philadelphia institutions, and how service is scored, told and celebrated like a championship.'),
+    'FAQ': ('faq.html', 'Searchable questions and answers about Germination Shares: who can join, recording service, scoring, privacy, and the Civic Cup for law firms.'),
     'Enroll': ('enroll.html', 'Enrollment interest form for law firms joining the 2027 Civic Cup, with the three steps to take part.'),
 }
 BLOBS = {
@@ -108,11 +108,11 @@ HOME_JS = r"""
   var gain=$('.hx-gain'), mt=$('.hx-mt'), ms=$('.hx-ms'), rank=$('.hx-rank'), count=$('.hx-count'), avs=$$('.hx-av');
   var bigTotal=document.querySelector('.hx-grid > div:last-child .hx-you-total');
   var S0={a:36.2,b:33.0,c:29.9,you:27.4,d:19.4,e:17.6,f:14.8}, vals={}, timers=[], inView=false, first=true;
-  var M=[ // your firm's four matters
-    {t:'Eviction defense', s:'Housing · lead counsel · 38 hours', g:4.2, m:[80,80,40], l:['High','High','Low'], av:0},
-    {t:'Record-clearing clinic', s:'Criminal records · 14 clients · 26 hours', g:3.5, m:[80,60,100], l:['High','Medium','High'], av:2},
-    {t:'Asylum application', s:'Immigration · lead counsel · 46 hours', g:6.1, m:[100,100,40], l:['High','High','Low'], av:1},
-    {t:'Nonprofit incorporation', s:'Nonprofits · corporate counsel · 17 hours', g:1.9, m:[60,60,80], l:['Medium','Medium','High'], av:3}
+  var M=[ // your team's four pieces of service
+    {t:'Reading tutoring', s:'Education · weekly tutor · 38 hours', g:4.2, m:[80,60,60], l:['High','Medium','Medium'], av:0},
+    {t:'Food pantry shifts', s:'Food access · intake and packing · 32 hours', g:3.6, m:[80,60,60], l:['High','Medium','Medium'], av:2},
+    {t:'Health screening day', s:'Health · organizer · 46 hours', g:6.1, m:[80,80,80], l:['High','High','High'], av:1},
+    {t:'Creek cleanup', s:'Environment · crew lead · 17 hours', g:1.9, m:[60,60,80], l:['Medium','Medium','High'], av:3}
   ];
   var PLAN=[{own:0},{other:'c',g:2.6,area:'Housing'},{own:1},{other:'b',g:2.8,area:'Immigration'},{own:2},{own:3}];
   function later(fn,ms){timers.push(setTimeout(fn,ms));}
@@ -201,7 +201,7 @@ HOME_JS = r"""
 })();
 (function(){
   var DG='#1B3A1E', base='font-family: Inter, system-ui, sans-serif; cursor: pointer; ';
-  var lines=['The lawyer records the matter and signs it.','Our AI-enabled software scores it. Our staff approve it.','Its Shares join the firm’s Civic Cup total.'];
+  var lines=['You record your service and sign it.','Our AI-enabled software scores it. Our staff approve it.','Its Shares are added to your record.'];
   var btns=[].slice.call(document.querySelectorAll('[data-step]')), panels=[].slice.call(document.querySelectorAll('[data-panel]')), cap=document.getElementById('st-caption');
   function set(k){
     btns.forEach(function(b,i){var on=i===k;
@@ -253,7 +253,7 @@ REG_JS = r"""
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var v=(inp.value||'').trim().toUpperCase().replace(/\s+/g,'');
-    rec.classList.toggle('miss', v!=='GS-2027-000148');
+    rec.classList.toggle('miss', v!=='GS-2027-000152');
     rec.classList.remove('flash'); void rec.offsetWidth; rec.classList.add('flash');
   });
 })();
@@ -277,7 +277,7 @@ def links(s):
 
 
 def home_static(body):
-    steps = [('Attest', 'The lawyer records the matter and signs it.'), ('Review', 'Our AI-enabled software scores it. Our staff approve it.'), ('Count', 'Its Shares join the firm’s Civic Cup total.')]
+    steps = [('Record', 'You record your service and sign it.'), ('Review', 'Our AI-enabled software scores it. Our staff approve it.'), ('Count', 'Its Shares are added to your record.')]
     btns = ''.join(
         f'<button type="button" role="tab" data-step="{i}" aria-selected="{"true" if i == 0 else "false"}"><span class="num">{i+1}</span>'
         f'<span style="display: flex; flex-direction: column; gap: 3px; text-align: left; flex: 1"><span style="font-size: 18px; font-weight: 600">{t}</span>'

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create an account — Germination Shares</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ---------- shared top menu (gn) ---------- */
+.gn{position:sticky;top:0;z-index:60;padding:0 clamp(24px,4vw,72px);font-family:Inter,system-ui,sans-serif}
+.gn-dark{background:rgba(11,26,13,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#FFFFFF}
+.gn-light{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #EEF1EA;color:#152016}
+.gn-in{max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;position:relative}
+.gn-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.gn-logo-tile{background:#FFFFFF;border-radius:10px;padding:4px 6px;display:inline-flex}
+.gn-shares{font-size:11px;font-weight:600;letter-spacing:.24em}
+.gn-dark .gn-shares{color:#D7DF23}.gn-light .gn-shares{color:#5E8F1E}
+.gn-desk{display:flex;gap:2px;align-items:center}
+.gn-top{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;cursor:pointer;font:500 14px Inter,system-ui,sans-serif;text-decoration:none;padding:9px 11px;border-radius:8px;transition:color .15s,background .15s}
+.gn-dark .gn-top{color:#C9D8C2}.gn-light .gn-top{color:#2E3A2A}
+.gn-dark .gn-top:hover,.gn-dark .gn-dd:hover>.gn-top,.gn-dark .gn-dd:focus-within>.gn-top{color:#FFFFFF;background:rgba(255,255,255,.08)}
+.gn-light .gn-top:hover,.gn-light .gn-dd:hover>.gn-top,.gn-light .gn-dd:focus-within>.gn-top{color:#152016;background:#F2F6EC}
+.gn-dark .gn-top.cur{color:#FFFFFF;font-weight:600}.gn-light .gn-top.cur{color:#152016;font-weight:600}
+.gn-dd{position:relative}
+.gn-caret{transition:transform .2s}
+.gn-dd:hover .gn-caret,.gn-dd:focus-within .gn-caret{transform:rotate(180deg)}
+.gn-panel{position:absolute;top:100%;left:-8px;padding-top:12px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;z-index:70}
+.gn-dd:hover>.gn-panel,.gn-dd:focus-within>.gn-panel{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .18s ease,visibility 0s}
+.gn-card{background:#FFFFFF;border:1px solid #E5EADF;border-radius:16px;box-shadow:0 24px 60px rgba(11,26,13,.22);padding:10px;min-width:300px}
+.gn-panel.wide .gn-card{min-width:620px;padding:16px}
+.gn-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gn-ml .gn-cols{grid-template-columns:1fr;gap:4px}
+.gn-h{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#55604E;padding:6px 10px 4px}
+.gn-item{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:10px;text-decoration:none;color:#152016;transition:background .15s}
+.gn-item:hover,.gn-item:focus-visible{background:#F2F6EC;color:#152016}
+.gn-t{font-weight:600;font-size:15px}
+.gn-d{font-size:13px;color:#55604E;line-height:1.35}
+.gn-sub{display:flex;align-items:center;gap:9px;padding:7px 10px 7px 20px;font-size:14px;color:#2E3A2A;text-decoration:none;border-radius:8px}
+.gn-sub:hover{background:#F2F6EC;color:#152016}
+.gn-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.gn-cta{display:flex;gap:10px;align-items:center}
+.gn-signin{font-size:14px;text-decoration:none;padding:8px 6px}
+.gn-dark .gn-signin{color:#C9D8C2}.gn-light .gn-signin{color:#2E3A2A}
+.gn-btn{display:inline-block;font-size:14px;text-decoration:none;border-radius:8px;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
+.gn-btn-lime{background:#D7DF23;color:#1B3A1E;font-weight:600;padding:10px 16px}
+.gn-btn-lime:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(215,223,35,.35);color:#1B3A1E}
+.gn-btn-line{font-weight:500;padding:9px 14px}
+.gn-dark .gn-btn-line{color:#FFFFFF;border:1px solid rgba(255,255,255,.28)}.gn-dark .gn-btn-line:hover{background:rgba(255,255,255,.08)}
+.gn-light .gn-btn-line{color:#1B3A1E;border:1px solid #CFD8C6}.gn-light .gn-btn-line:hover{background:#F2F6EC}
+.gn-m{display:none}
+.gn-m>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:500 15px Inter,system-ui,sans-serif;padding:9px 12px;border-radius:10px}
+.gn-m>summary::-webkit-details-marker{display:none}
+.gn-dark .gn-m>summary{color:#FFFFFF;border:1px solid rgba(255,255,255,.25)}.gn-light .gn-m>summary{color:#152016;border:1px solid #CFD8C6}
+.gn-burger{display:inline-flex;flex-direction:column;gap:4px}.gn-burger span{display:block;width:16px;height:2px;border-radius:2px}
+.gn-dark .gn-burger span{background:#FFFFFF}.gn-light .gn-burger span{background:#1B3A1E}
+.gn-mpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#FFFFFF;border:1px solid #E5EADF;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:8px 18px 18px;max-height:78vh;overflow-y:auto;z-index:80;color:#152016}
+.gn-mg{border-bottom:1px solid #EEF1EA}
+.gn-mg>summary{list-style:none;cursor:pointer;padding:15px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.gn-mg>summary::-webkit-details-marker{display:none}
+.gn-mg>summary::after{content:'+';font-weight:400;font-size:22px;color:#55604E}
+.gn-mg[open]>summary::after{content:'–'}
+.gn-ml{padding:0 0 12px}
+.gn-mlink{display:block;padding:15px 0;font-size:17px;font-weight:600;color:#152016;text-decoration:none;border-bottom:1px solid #EEF1EA}
+.gn-mcta{display:flex;flex-direction:column;gap:10px;padding-top:16px}
+.gn-mcta .gn-btn{text-align:center;font-size:16px;padding:13px 18px}
+.gn-mcta .gn-btn-line{color:#1B3A1E;border:1px solid #CFD8C6}
+@media (max-width:1280px){.gn-signin{display:none}}
+@media (max-width:1080px){.gn-desk,.gn-cta{display:none !important}.gn-m{display:block}}
+
+/* scroll progress, back to top, scrollbar */
+.gs-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:80;pointer-events:none}
+.gs-progress span{display:block;height:100%;background:linear-gradient(90deg,#8EB936,#D7DF23);transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
+.gs-top{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid rgba(215,223,35,.5);background:#1B3A1E;color:#D7DF23;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 30px rgba(15,35,17,.3);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.gs-top.on{opacity:1;transform:none;pointer-events:auto}
+.gs-top:hover{background:#24492A}
+.gs-top:focus-visible{outline:3px solid #D7DF23;outline-offset:3px}
+html{scrollbar-color:#8EB936 #EEF2E8;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#EEF2E8}
+::-webkit-scrollbar-thumb{background:#8EB936;border-radius:999px;border:2px solid #EEF2E8}
+::-webkit-scrollbar-thumb:hover{background:#3F6F12}
+@media (prefers-reduced-motion:reduce){.gs-top,.gs-progress span{transition:none}}
+body{margin:0;background:#F7F9F3}
+.serif{font-family:'Source Serif 4',Georgia,serif;font-weight:400}
+.eyebrow{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.18em}
+.wrap{max-width:1400px;margin:0 auto}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.in-1{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.in-2{animation:up .8s .08s cubic-bezier(.2,.8,.2,1) both}.in-3{animation:up .8s .18s cubic-bezier(.2,.8,.2,1) both}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fm .full{grid-column:1/-1}
+.fm label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2E3A2A}
+.fm input,.fm select,.fm textarea{font:400 16px Inter,system-ui,sans-serif;color:#152016;background:#FFFFFF;border:1px solid #C9D8C2;border-radius:10px;padding:12px 13px;outline:0;transition:border-color .2s,box-shadow .2s;width:100%;box-sizing:border-box}
+.fm textarea{min-height:96px;resize:vertical}
+.fm input:focus,.fm select:focus,.fm textarea:focus{border-color:#3F6F12;box-shadow:0 0 0 4px rgba(215,223,35,.35)}
+.fm button{grid-column:1/-1;margin-top:6px;border:0;cursor:pointer;background:#D7DF23;color:#1B3A1E;font:600 16px Inter,system-ui,sans-serif;border-radius:10px;padding:15px 22px;transition:transform .2s,box-shadow .2s}
+.fm button:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(215,223,35,.45)}
+.fm .fine{grid-column:1/-1;margin:0;font-size:12.5px;line-height:1.5;color:#7D8776}
+.thanks{display:none;flex-direction:column;gap:10px;align-items:flex-start}
+.sent .fm{display:none}.sent .thanks{display:flex}
+.thanks b{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;color:#152016}
+.thanks span{font-size:16px;line-height:1.55;color:#55604E}
+.thanks .ok{width:52px;height:52px;border-radius:50%;background:#D7DF23;display:flex;align-items:center;justify-content:center;color:#1B3A1E}
+/* demo */
+.dm{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:calc(100vh - 65px)}
+.dm-l{background:radial-gradient(70% 60% at 10% 0%,rgba(215,223,35,.18),rgba(215,223,35,0) 60%),#1B3A1E;color:#FFFFFF;padding:clamp(48px,6vw,96px) clamp(24px,4vw,72px);display:flex;flex-direction:column;gap:28px}
+.dm-l h1{margin:0;font-size:clamp(48px,5vw,84px);line-height:1;letter-spacing:-.04em}
+.dm-l h1 i{color:#D7DF23}
+.dm-l .sub{margin:0;max-width:500px;font-size:18px;line-height:1.55;color:#C9D8C2}
+.agenda{list-style:none;margin:0;padding:0;max-width:520px;border-top:1px solid rgba(255,255,255,.18)}
+.agenda li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.agenda .t{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;color:#D7DF23;padding-top:3px}
+.agenda b{display:block;font-size:17px;font-weight:600}
+.agenda span{font-size:15px;line-height:1.45;color:#C9D8C2}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who a{font-size:14px;color:#E6EEE1;text-decoration:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 13px}
+.who a:hover{background:#D7DF23;color:#1B3A1E;border-color:#D7DF23}
+.dm-r{padding:clamp(48px,6vw,96px) clamp(24px,4vw,72px);display:flex;align-items:flex-start;justify-content:center}
+.card{width:100%;max-width:600px;background:#FFFFFF;border:1px solid #DCE8C6;border-radius:24px;padding:clamp(24px,3vw,36px);box-shadow:0 30px 60px rgba(21,32,22,.08)}
+.card h2{margin:0 0 6px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:30px;color:#152016}
+.card .lead{margin:0 0 22px;font-size:15px;color:#55604E}
+.alt{margin-top:18px;padding-top:16px;border-top:1px dashed #C9D8C2;font-size:14px;color:#55604E}
+.alt a{color:#3F6F12;font-weight:600}
+/* join */
+.jn{padding:clamp(56px,6vw,96px) clamp(24px,4vw,72px) clamp(80px,7vw,120px);background:radial-gradient(50% 50% at 50% 0%,rgba(215,223,35,.28),rgba(215,223,35,0) 70%),#F7F9F3;text-align:center}
+.jn h1{margin:12px 0 0;font-size:clamp(52px,6vw,96px);line-height:.98;letter-spacing:-.045em;color:#152016}
+.jn h1 i{color:#3F6F12}
+.jn .sub{margin:16px auto 0;max-width:560px;font-size:18px;line-height:1.55;color:#2E3A2A}
+.jn .card{margin:36px auto 0;text-align:left}
+.role{position:absolute;opacity:0;pointer-events:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:14px;background:#EEF2E8;margin-bottom:22px}
+.seg label{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;padding:12px 10px;border-radius:10px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.seg label b{font-size:16px;color:#152016}
+.seg label span{font-size:12.5px;color:#55604E}
+#as-vol:checked~.card .seg label[for=as-vol],#as-npo:checked~.card .seg label[for=as-npo]{background:#FFFFFF;box-shadow:0 4px 14px rgba(21,32,22,.08)}
+#as-vol:focus-visible~.card .seg label[for=as-vol],#as-npo:focus-visible~.card .seg label[for=as-npo]{outline:2px solid #3F6F12}
+.npo-only{display:none !important}
+#as-npo:checked~.card .npo-only{display:flex !important}
+#as-npo:checked~.card .vol-only{display:none !important}
+.perks{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:14px;color:#55604E}
+.perks span::before{content:'✓ ';color:#3F6F12;font-weight:700}
+@media (max-width:1000px){.dm{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.fm{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.in-1,.in-2,.in-3{animation:none !important}}
+
+h1,h2,h3{text-wrap:balance}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #152016; background: #F7F9F3; width: 100%; overflow-x: clip">
+<header class="gn gn-light">
+<div class="gn-in">
+<a href="Main.dc.html" class="gn-brand"><img src="/_blob/6eb7303d1b41ac09510aabd150f148de" alt="Germination Shares home" style="height: 40px; width: auto"><span style="display: flex; flex-direction: column; line-height: 1.05"><span class="serif" style="font-size: 20px">Germination</span><span class="gn-shares">SHARES</span></span></a>
+<nav aria-label="Main" class="gn-desk"><a href="CivicCup.dc.html" class="gn-top">The Civic Cup</a><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">How it works<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel"><div class="gn-card"><a href="Shares.dc.html" class="gn-item"><span class="gn-t">Shares</span><span class="gn-d">The unit we score service in</span></a><a href="Ledger.dc.html" class="gn-item"><span class="gn-t">Ledger by Germination</span><span class="gn-d">Our AI agent checks and scores every record</span></a><a href="Registry.dc.html" class="gn-item"><span class="gn-t">The Registry</span><span class="gn-d">Where every Share is recorded</span></a></div></div></div><a href="Spotlight.dc.html" class="gn-top">Spotlight</a><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">About<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel"><div class="gn-card"><a href="About.dc.html" class="gn-item"><span class="gn-t">About</span><span class="gn-d">Why we started</span></a><a href="FAQ.dc.html" class="gn-item"><span class="gn-t">FAQ</span><span class="gn-d">Common questions</span></a></div></div></div></nav>
+<div class="gn-cta"><a href="SignIn.dc.html" class="gn-btn gn-btn-line">Sign in</a><a href="Enroll.dc.html" class="gn-btn gn-btn-lime">Enroll in the Civic Cup</a></div>
+<details class="gn-m"><summary aria-label="Open menu"><span class="gn-burger"><span></span><span></span><span></span></span>Menu</summary><div class="gn-mpanel"><a href="CivicCup.dc.html" class="gn-mlink">The Civic Cup</a><details class="gn-mg"><summary>How it works</summary><div class="gn-ml"><a href="Shares.dc.html" class="gn-item"><span class="gn-t">Shares</span><span class="gn-d">The unit we score service in</span></a><a href="Ledger.dc.html" class="gn-item"><span class="gn-t">Ledger by Germination</span><span class="gn-d">Our AI agent checks and scores every record</span></a><a href="Registry.dc.html" class="gn-item"><span class="gn-t">The Registry</span><span class="gn-d">Where every Share is recorded</span></a></div></details><a href="Spotlight.dc.html" class="gn-mlink">Spotlight</a><details class="gn-mg"><summary>About</summary><div class="gn-ml"><a href="About.dc.html" class="gn-item"><span class="gn-t">About</span><span class="gn-d">Why we started</span></a><a href="FAQ.dc.html" class="gn-item"><span class="gn-t">FAQ</span><span class="gn-d">Common questions</span></a></div></details><div class="gn-mcta"><a href="Enroll.dc.html" class="gn-btn gn-btn-lime">Enroll in the Civic Cup</a><a href="SignIn.dc.html" class="gn-btn gn-btn-line">Sign in</a></div></div></details>
+</div></header>
+
+<!-- Enroll -->
+<div class="dm"><div class="dm-l">
+<div class="in-1" style="font-size: 13px; color: #9FB397"><a href="Main.dc.html" style="color: #9FB397; text-decoration: none">Home</a> / Create an account</div>
+<h1 class="serif in-2">Create your <i>account.</i></h1>
+<p class="sub in-2">For anyone who serves: volunteers, students and professionals. Record your service, have it reviewed and earn Shares for it.</p>
+<ul class="agenda in-3"><li><span class="t">STEP 1</span><div><b>Record your service</b><span>What you did, where, your hours and what changed. No names of the people you served.</span></div></li><li><span class="t">STEP 2</span><div><b>We review it</b><span>Our AI-enabled software suggests a score. Our staff approve it.</span></div></li><li><span class="t">STEP 3</span><div><b>Earn Shares</b><span>Your Shares are added to your record, each with its own serial number.</span></div></li></ul>
+<div class="in-3" style="display: flex; flex-direction: column; gap: 12px"><span class="eyebrow" style="color: #9FB397">BEFORE YOU START</span><div class="who"><a href="Shares.dc.html">How Shares work</a><a href="Registry.dc.html">The Registry</a><a href="FAQ.dc.html">FAQ</a></div></div>
+</div><div class="dm-r"><div class="card in-2">
+<h2>Sign up</h2><p class="lead">We’re opening accounts in stages. We’ll email you when yours is ready.</p>
+<form class="fm" action="#">
+<label>First name<input name="first" autocomplete="given-name" required></label>
+<label>Last name<input name="last" autocomplete="family-name" required></label>
+<label class="full">Email<input name="email" type="email" autocomplete="email" required></label>
+<label>I am a<select name="type"><option>Volunteer</option><option>Student</option><option>Lawyer</option><option>Health professional</option><option>Other professional</option><option>School or employer checking a Share</option></select></label>
+<label>Organization or school (optional)<input name="org" autocomplete="organization"></label>
+<button type="submit">Create an account</button>
+<p class="fine">You must be 13 or older. If you’re 13 to 17, a parent or guardian will need to approve your account.</p>
+</form>
+<div class="thanks" role="status"><span class="ok"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>You’re on the list.</b><span>We’ll email you when your account is ready. In the meantime, read the <a href="FAQ.dc.html" style="color: #3F6F12">FAQ</a>.</span></div>
+<div class="alt">Already have an account? <a href="SignIn.dc.html">Sign in</a><br>Philadelphia law firm? <a href="Enroll.dc.html">Enroll in the Civic Cup →</a></div>
+</div></div></div>
+
+<!-- Footer (compact) -->
+<div style="padding: 32px clamp(24px, 4vw, 72px); background: #0B1A0D; font-size: 14px; color: #9FB397">
+<div class="wrap" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap"><span>© 2026 Germination Shares. Sample data shown.</span><span style="display: flex; gap: 18px; flex-wrap: wrap"><a href="Main.dc.html" style="color: #9FB397; text-decoration: none">Home</a><a href="CivicCup.dc.html" style="color: #9FB397; text-decoration: none">The Civic Cup</a><a href="Shares.dc.html" style="color: #9FB397; text-decoration: none">Shares</a><a href="Ledger.dc.html" style="color: #9FB397; text-decoration: none">Ledger</a><a href="Registry.dc.html" style="color: #9FB397; text-decoration: none">The Registry</a><a href="Spotlight.dc.html" style="color: #9FB397; text-decoration: none">Spotlight</a><a href="About.dc.html" style="color: #9FB397; text-decoration: none">About</a><a href="FAQ.dc.html" style="color: #9FB397; text-decoration: none">FAQ</a><a href="SignUp.dc.html" style="color: #9FB397; text-decoration: none">Create an account</a><a href="Enroll.dc.html" style="color: #9FB397; text-decoration: none">Enroll your firm in the Civic Cup</a></span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Germination Shares</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1B3A1E}a:hover{color:#0F2611}
+.serif{font-family:'Source Serif 4',Georgia,serif;font-weight:400}
+.num{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-0.04em}
+@keyframes gs-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes gs-pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes gs-pulse{0%,100%{box-shadow:0 0 0 0 rgba(142,185,54,.55)}50%{box-shadow:0 0 0 7px rgba(142,185,54,0)}}
+.gs-track{display:flex;width:max-content;animation:gs-marquee 44s linear infinite}
+.gs-pop{animation:gs-pop .45s cubic-bezier(.2,.8,.2,1) both}
+.gs-dot{animation:gs-pulse 1.8s ease-in-out infinite}
+.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(27,58,30,.12)}
+.navlink{transition:color .15s}.navlink:hover{color:#5E8F1E !important}
+@media (min-width:1001px){.hero-dash-inner{max-height:clamp(580px, calc(28vw + 200px), 720px);overflow:hidden}.hero-dash-inner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(rgba(255,255,255,0),#FFFFFF);pointer-events:none}}
+@media (min-width:1001px) and (max-width:1699px){.dash-side{display:none !important}}
+@media (min-width:1001px) and (max-width:1559px){.hero-dash-inner{max-height:660px !important}}
+@media (max-width:1000px){.dash-side{display:none !important}.dash-row{flex-wrap:wrap !important}}
+@media (max-width:560px){.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.dash-main{padding:14px !important}}
+@media (max-width:1100px){.nav-links{display:none !important}.nav-burger{display:inline-flex !important}}
+@media (min-width:1101px){.m-panel{display:none !important}}
+@media (max-width:480px){.nav-cta{display:none !important}}
+.xsec{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 58%,#E9F2DA 0%,rgba(233,242,218,0) 70%),#F7F9F3;border-top:1px solid #EEF1EA;border-bottom:1px solid #EEF1EA}
+.xsec::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#CBD8BC 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 55% 50% at 50% 60%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 55% 50% at 50% 60%,#000 20%,transparent 75%);pointer-events:none}
+.flow{position:relative;height:520px}.flow svg.flow-lines{position:absolute;inset:0;width:100%;height:100%}
+.fnode{position:absolute;width:26%;height:21%;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;text-decoration:none;color:#152016;border:1px solid transparent;background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(140deg,#DDE8CF,#FFFFFF 45%,#E6EDDC) border-box;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 28px rgba(21,32,22,.07),0 2px 6px rgba(21,32,22,.04);transition:transform .25s ease,box-shadow .25s ease}
+.fnode:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(27,58,30,.14),0 2px 6px rgba(21,32,22,.05)}
+.fl1,.fl2,.fl3{left:0}.fr1,.fr2,.fr3{right:0}.fl1,.fr1{top:8%}.fl2,.fr2{top:39.5%}.fl3,.fr3{top:71%}
+.fhub{position:absolute;left:37%;width:26%;top:24%;height:52%;box-sizing:border-box;z-index:1;color:#FFFFFF;border-radius:28px;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#33633A 0%,#1B3A1E 55%,#122914 100%);border:1px solid rgba(215,223,35,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 8px rgba(215,223,35,.07),0 30px 70px rgba(27,58,30,.35),0 0 90px rgba(142,185,54,.35)}
+.fhub-logo{width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#FFFFFF,#E8F0DC);box-shadow:0 10px 24px rgba(0,0,0,.25),inset 0 -2px 0 rgba(27,58,30,.08)}
+.fchip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:5px 10px;border-radius:999px}
+.fring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px dashed rgba(94,143,30,.35);transform:translate(-50%,-50%);pointer-events:none}
+.fring1{width:34%;aspect-ratio:1;animation:gs-spin 60s linear infinite}.fring2{width:46%;aspect-ratio:1;border-color:rgba(94,143,30,.18);animation:gs-spin 90s linear infinite reverse}
+@keyframes gs-spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (max-width:900px){.flow{height:auto;display:flex;flex-direction:column;gap:10px}.flow svg.flow-lines,.flow-heads,.fring{display:none !important}.fnode,.fhub{position:static;width:auto;height:auto}.fhub{order:3;margin:10px 0}.fl1{order:0}.fl2{order:1}.fl3{order:2}.fr1{order:4}.fr2{order:5}.fr3{order:6}.fmh1{order:-1}.fmh2{order:3}.fmh{display:block !important}}
+.fmh{display:none;font-size:24px;color:#152016;margin-top:8px}
+.sp-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:300px 300px;gap:16px}
+.sp-hero,.sp-side,.sp-feed{position:relative;border-radius:26px;overflow:hidden;min-width:0}
+.sp-hero{grid-column:span 7;grid-row:span 2}.sp-side{grid-column:span 5}.sp-feed{grid-column:span 5;background:radial-gradient(120% 120% at 100% 0%,#33633A,#1B3A1E 55%,#122914);display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:28px 0 0 28px}
+.sp-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,12,0) 35%,rgba(10,22,12,.82) 100%)}
+.sp-cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.sp-eyebrow{font-size:12px;font-weight:700;letter-spacing:0.16em;color:#D7DF23}
+.sp-glass{font-size:14px;font-weight:600;color:#FFFFFF;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sp-phone{width:230px;flex:none;align-self:flex-start;margin-right:28px;margin-bottom:-200px;background:#0B1A0D;border-radius:32px 32px 0 0;padding:9px 9px 0;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.sp-hero,.sp-side{transition:transform .35s ease}.sp-hero:hover,.sp-side:hover{transform:scale(1.01)}
+@media (max-width:1100px){.sp-grid{grid-template-rows:auto}.sp-hero{grid-column:span 12;grid-row:auto;height:420px}.sp-side{grid-column:span 6;height:300px}.sp-feed{grid-column:span 6}}
+@media (max-width:700px){.sp-cmp{grid-template-columns:minmax(0,1fr) !important}.sp-hero{height:380px}.sp-side,.sp-feed{grid-column:span 12}.sp-feed{flex-direction:column;align-items:flex-start;padding:24px 24px 0;height:420px}.sp-phone{align-self:center;margin-right:0}.sp-shade{background:linear-gradient(180deg,rgba(10,22,12,.05) 10%,rgba(10,22,12,.9) 70%) !important}.sp-hero{height:440px !important}}
+.sp-vs-grid .sp-step{transition:transform .25s ease,background .25s ease}.sp-vs-grid .sp-step:hover{transform:translateX(4px);background:rgba(255,255,255,.12) !important}
+@keyframes spPulse{0%{box-shadow:0 0 0 0 rgba(27,58,30,.55)}70%{box-shadow:0 0 0 7px rgba(27,58,30,0)}100%{box-shadow:0 0 0 0 rgba(27,58,30,0)}}.sp-pulse{animation:spPulse 2s infinite}
+@media (max-width:900px){.sp-vs-grid{grid-template-columns:minmax(0,1fr) !important}}
+@media (prefers-reduced-motion:reduce){.sp-pulse{animation:none}.sp-vs-grid .sp-step{transition:none}}
+@media (max-width:1000px){.df-grid{grid-template-columns:minmax(0,1fr) !important;gap:48px !important}}
+@media (max-width:560px){.df-kpis{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.df-out{grid-template-columns:minmax(0,1fr) !important}.df-row{grid-template-columns:minmax(0,1fr) 34px auto !important;gap:10px !important}.df-row>span:nth-child(3){display:none}}
+@media (max-width:1200px) and (min-width:1001px){.df-pair{grid-template-columns:minmax(0,1fr) !important}.df-deal{transform:none !important}}
+@media (max-width:640px){.df-pair,.df-chips{grid-template-columns:minmax(0,1fr) !important}.df-share,.df-deal{transform:none !important}}
+@media (max-width:900px){.tr-rules{grid-template-columns:minmax(0,1fr) !important}.pr-cards{grid-template-columns:minmax(0,1fr) !important}}
+@media (max-width:600px){.rrow{grid-template-columns:26px minmax(0,1fr) !important;row-gap:2px !important}.rrow>span:nth-child(3){grid-column:2}}
+@media (max-width:1200px){.share-tabs{flex-direction:row !important;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:4px}.share-tabs::-webkit-scrollbar{display:none}.share-tabs button{flex:none;padding:10px 14px !important;gap:10px !important}.share-tabs .num{width:28px !important;height:28px !important;font-size:14px !important}.st-line,.st-arrow{display:none !important}.st-caption{display:block !important}.share-stage{min-height:0 !important;flex-basis:100% !important}}
+@keyframes gs-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}.gs-prog{transform-origin:left;animation:gs-fill 3.4s linear both}
+.faq>summary{list-style:none}.faq>summary::-webkit-details-marker{display:none}.faq>summary::after{content:"+";font-size:26px;font-weight:400;color:#5E8F1E;flex:none}.faq[open]>summary::after{content:"\2212"}.faq>summary:hover{color:#3E6614}
+.m-group>summary{list-style:none}.m-group>summary::-webkit-details-marker{display:none}.m-group>summary::after{content:"+";font-size:22px;font-weight:400;color:#5E8F1E}.m-group[open]>summary::after{content:"\2212"}
+.gs-logo-track{animation:gs-marquee 36s linear infinite}.gs-logos:hover .gs-logo-track{animation-play-state:paused}
+@media (max-width:600px){.gs-logo{width:210px !important;height:80px !important}.gs-logo-track{animation-duration:26s}}
+@media (prefers-reduced-motion:reduce){.gs-logo-track{animation:none}.gs-logos{overflow-x:auto !important}}
+@media (max-width:600px){#top h1{font-size:clamp(26px,8.6vw,40px) !important}}
+@media (max-width:560px){.nav-sec{display:none !important}}
+/* ---------- shared top menu (gn) ---------- */
+.gn{position:sticky;top:0;z-index:60;padding:0 clamp(24px,4vw,72px);font-family:Inter,system-ui,sans-serif}
+.gn-dark{background:rgba(11,26,13,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#FFFFFF}
+.gn-light{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #EEF1EA;color:#152016}
+.gn-in{max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;position:relative}
+.gn-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.gn-logo-tile{background:#FFFFFF;border-radius:10px;padding:4px 6px;display:inline-flex}
+.gn-shares{font-size:11px;font-weight:600;letter-spacing:.24em}
+.gn-dark .gn-shares{color:#D7DF23}.gn-light .gn-shares{color:#5E8F1E}
+.gn-desk{display:flex;gap:2px;align-items:center}
+.gn-top{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;cursor:pointer;font:500 14px Inter,system-ui,sans-serif;text-decoration:none;padding:9px 11px;border-radius:8px;transition:color .15s,background .15s}
+.gn-dark .gn-top{color:#C9D8C2}.gn-light .gn-top{color:#2E3A2A}
+.gn-dark .gn-top:hover,.gn-dark .gn-dd:hover>.gn-top,.gn-dark .gn-dd:focus-within>.gn-top{color:#FFFFFF;background:rgba(255,255,255,.08)}
+.gn-light .gn-top:hover,.gn-light .gn-dd:hover>.gn-top,.gn-light .gn-dd:focus-within>.gn-top{color:#152016;background:#F2F6EC}
+.gn-dark .gn-top.cur{color:#FFFFFF;font-weight:600}.gn-light .gn-top.cur{color:#152016;font-weight:600}
+.gn-dd{position:relative}
+.gn-caret{transition:transform .2s}
+.gn-dd:hover .gn-caret,.gn-dd:focus-within .gn-caret{transform:rotate(180deg)}
+.gn-panel{position:absolute;top:100%;left:-8px;padding-top:12px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;z-index:70}
+.gn-dd:hover>.gn-panel,.gn-dd:focus-within>.gn-panel{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .18s ease,visibility 0s}
+.gn-card{background:#FFFFFF;border:1px solid #E5EADF;border-radius:16px;box-shadow:0 24px 60px rgba(11,26,13,.22);padding:10px;min-width:300px}
+.gn-panel.wide .gn-card{min-width:620px;padding:16px}
+.gn-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gn-ml .gn-cols{grid-template-columns:1fr;gap:4px}
+.gn-h{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#55604E;padding:6px 10px 4px}
+.gn-item{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:10px;text-decoration:none;color:#152016;transition:background .15s}
+.gn-item:hover,.gn-item:focus-visible{background:#F2F6EC;color:#152016}
+.gn-t{font-weight:600;font-size:15px}
+.gn-d{font-size:13px;color:#55604E;line-height:1.35}
+.gn-sub{display:flex;align-items:center;gap:9px;padding:7px 10px 7px 20px;font-size:14px;color:#2E3A2A;text-decoration:none;border-radius:8px}
+.gn-sub:hover{background:#F2F6EC;color:#152016}
+.gn-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.gn-cta{display:flex;gap:10px;align-items:center}
+.gn-signin{font-size:14px;text-decoration:none;padding:8px 6px}
+.gn-dark .gn-signin{color:#C9D8C2}.gn-light .gn-signin{color:#2E3A2A}
+.gn-btn{display:inline-block;font-size:14px;text-decoration:none;border-radius:8px;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
+.gn-btn-lime{background:#D7DF23;color:#1B3A1E;font-weight:600;padding:10px 16px}
+.gn-btn-lime:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(215,223,35,.35);color:#1B3A1E}
+.gn-btn-line{font-weight:500;padding:9px 14px}
+.gn-dark .gn-btn-line{color:#FFFFFF;border:1px solid rgba(255,255,255,.28)}.gn-dark .gn-btn-line:hover{background:rgba(255,255,255,.08)}
+.gn-light .gn-btn-line{color:#1B3A1E;border:1px solid #CFD8C6}.gn-light .gn-btn-line:hover{background:#F2F6EC}
+.gn-m{display:none}
+.gn-m>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:500 15px Inter,system-ui,sans-serif;padding:9px 12px;border-radius:10px}
+.gn-m>summary::-webkit-details-marker{display:none}
+.gn-dark .gn-m>summary{color:#FFFFFF;border:1px solid rgba(255,255,255,.25)}.gn-light .gn-m>summary{color:#152016;border:1px solid #CFD8C6}
+.gn-burger{display:inline-flex;flex-direction:column;gap:4px}.gn-burger span{display:block;width:16px;height:2px;border-radius:2px}
+.gn-dark .gn-burger span{background:#FFFFFF}.gn-light .gn-burger span{background:#1B3A1E}
+.gn-mpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#FFFFFF;border:1px solid #E5EADF;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:8px 18px 18px;max-height:78vh;overflow-y:auto;z-index:80;color:#152016}
+.gn-mg{border-bottom:1px solid #EEF1EA}
+.gn-mg>summary{list-style:none;cursor:pointer;padding:15px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.gn-mg>summary::-webkit-details-marker{display:none}
+.gn-mg>summary::after{content:'+';font-weight:400;font-size:22px;color:#55604E}
+.gn-mg[open]>summary::after{content:'–'}
+.gn-ml{padding:0 0 12px}
+.gn-mlink{display:block;padding:15px 0;font-size:17px;font-weight:600;color:#152016;text-decoration:none;border-bottom:1px solid #EEF1EA}
+.gn-mcta{display:flex;flex-direction:column;gap:10px;padding-top:16px}
+.gn-mcta .gn-btn{text-align:center;font-size:16px;padding:13px 18px}
+.gn-mcta .gn-btn-line{color:#1B3A1E;border:1px solid #CFD8C6}
+@media (max-width:1280px){.gn-signin{display:none}}
+@media (max-width:1080px){.gn-desk,.gn-cta{display:none !important}.gn-m{display:block}}
+
+/* homepage: pinned menu needs a non-scrolling wrapper; anchors land below the menu */
+#how,#solutions,#spotlight,#difference,#trust,#partners,#founders,#faq,#cta{scroll-margin-top:84px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sp-hero,.sp-side,.sp-feed{position:relative}
+.sp-link{position:absolute;inset:0;z-index:6;border-radius:inherit}
+.sp-link:focus-visible{outline:3px solid #D7DF23;outline-offset:3px}
+.sp-hero,.sp-side,.sp-feed{transition:transform .3s}
+.sp-hero:hover,.sp-side:hover,.sp-feed:hover{transform:translateY(-3px)}
+
+/* scroll progress, back to top, scrollbar */
+.gs-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:80;pointer-events:none}
+.gs-progress span{display:block;height:100%;background:linear-gradient(90deg,#8EB936,#D7DF23);transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
+.gs-top{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid rgba(215,223,35,.5);background:#1B3A1E;color:#D7DF23;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 30px rgba(15,35,17,.3);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.gs-top.on{opacity:1;transform:none;pointer-events:auto}
+.gs-top:hover{background:#24492A}
+.gs-top:focus-visible{outline:3px solid #D7DF23;outline-offset:3px}
+html{scrollbar-color:#8EB936 #EEF2E8;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#EEF2E8}
+::-webkit-scrollbar-thumb{background:#8EB936;border-radius:999px;border:2px solid #EEF2E8}
+::-webkit-scrollbar-thumb:hover{background:#3F6F12}
+@media (prefers-reduced-motion:reduce){.gs-top,.gs-progress span{transition:none}}
+
+/* polish: balanced headline wrapping, checkable rules as a list */
+h1,h2{text-wrap:balance}
+.tr-rules>div{padding:14px 0;border-top:1px solid #EEF1EA}
+.tr-rules>div:first-child{border-top:0;padding-top:0}
+.tr-rules>div:last-child{padding-bottom:0}
+
+/* Civic Cup homepage */
+@media (max-width:860px){.hx-grid{grid-template-columns:minmax(0,1fr) !important}.hx-grid>div:first-child{border-right:0 !important;border-bottom:1px solid #EEF1EA}}
+.hx-row{position:relative;transition:background .4s,box-shadow .4s}
+.hx-bar{transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.hx-status{transition:background .3s,color .3s}
+.hx-replay:hover{text-decoration:underline}
+.hx-m{transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.hx-ck,.hx-ml,.hx-float,.hx-gain{transition:opacity .35s,transform .35s}
+.hx-av{transition:box-shadow .3s}
+.hx-red{animation:none}
+
+
+#how,#cup,#difference,#spotlight,#trust,#started,#next,#faq,#cta{scroll-margin-top:84px}
+@media (max-width:520px){.st-grid{grid-template-columns:minmax(0,1fr) !important}}
+@media (max-width:1100px){.aw-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:640px){.aw-grid,.tl-row,.nx-grid,.cmp-row{grid-template-columns:minmax(0,1fr) !important}.cmp-row{gap:4px !important}}
+@media (max-width:900px){.nx-grid,.tl-row{grid-template-columns:minmax(0,1fr) !important}}
+@media (max-width:720px){.hero-dash .dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.18s}.js .rv.d3{transition-delay:.28s}
+@media (max-width:1000px){.pb-grid{grid-template-columns:minmax(0,1fr) !important}}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{display:flex;gap:10px;width:max-content;animation:mq 80s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-i{flex:none;padding:10px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #E5EADF;font-size:15px;color:#3D4A38;white-space:nowrap}
+@keyframes mq{to{transform:translateX(calc(-50% - 5px))}}
+.pb-rank li{transition:opacity .5s,transform .5s}
+.js .rv:not(.in) .pb-rank li,.js .pb-rank.rv:not(.in) li{opacity:0;transform:translateX(-10px)}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1 !important;transform:none !important;transition:none !important}.mq-track{animation:none;flex-wrap:wrap;width:auto}.mq-i[aria-hidden]{display:none}.js .pb-rank.rv:not(.in) li{opacity:1;transform:none}}
+h1,h2,h3{text-wrap:balance}
+.oneline{font-size:clamp(28px,2.6vw,46px)}
+.pb-stats>div+div{border-left:1px solid #EEF1EA}
+@media (max-width:820px){.pb-stats>div+div{border-left:0;border-top:1px solid #EEF1EA;padding-top:24px !important}}
+@media (min-width:1000px){.oneline{white-space:nowrap}}
+.wn-row.rv .wn-new{transition:background .6s}
+@media (max-width:760px){.wn-row{grid-template-columns:minmax(0,1fr) !important}.wn>div:first-child{display:none !important}.wn-row>div:first-child{padding-bottom:0 !important}.wn-row>div{padding-left:0 !important;padding-right:0 !important}.wn-row .wn-new{padding:16px !important;border-radius:10px;margin-bottom:18px}.wn-row>div:nth-child(2)::before{content:"Today: ";font-weight:600;color:#E4ECDD}.wn-row .wn-new::before{content:"With Shares: ";font-weight:600;color:#D7DF23}}
+.cc-gnode::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #D7DF23;opacity:0}
+@keyframes ccpulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+.js .cc-gala .cc-photo{transform:scale(1.1);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+.js .cc-gala.in .cc-photo{transform:scale(1)}
+.js .cc-gala .cc-pill{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;transition-delay:var(--d)}
+.js .cc-gala.in .cc-pill{opacity:1;transform:none}
+.cc-node{background:#D7DF23;border:2px solid #D7DF23;color:#1B3A1E;transition:background .35s,border-color .35s,color .35s,transform .35s}
+.js .cc-ms{opacity:.38;transition:opacity .45s}
+.js .cc-ms.on{opacity:1}
+.js .cc-ms .cc-node{background:#1B3A1E;border-color:rgba(215,223,35,.5);color:rgba(215,223,35,.6);transform:scale(.85)}
+.js .cc-ms.on .cc-node{background:#D7DF23;border-color:#D7DF23;color:#1B3A1E;transform:none}
+.js .cc-gala-ms.on .cc-gnode::after{animation:ccpulse 2.8s ease-out .4s infinite}
+.cc-fill{will-change:transform}
+.cc-pair .sp-side,.cc-pair .sp-feed{grid-column:auto !important;grid-row:auto !important;box-sizing:border-box}
+.cc-pair .sp-feed{flex-direction:column !important;align-items:flex-start !important;justify-content:flex-start !important;box-sizing:border-box;padding:26px 26px 0 !important;gap:18px !important}
+.cc-pair .sp-feed>div:first-of-type{max-width:none !important}
+.cc-pair .sp-phone{width:min(240px,80%);align-self:center;margin:0}
+@media (max-width:1100px){.cc-pair{grid-template-columns:minmax(0,1fr) !important}}
+@media (max-width:900px){.cc-grid{grid-template-columns:minmax(0,1fr) !important}.cc-gala{min-height:380px !important}}
+@media (prefers-reduced-motion:reduce){.js .cc-tl .cc-fill,.js .cc-tl .cc-ms,.js .cc-tl .cc-node,.js .cc-gala .cc-photo,.js .cc-gala .cc-pill{transform:none !important;opacity:1 !important;transition:none !important}.cc-gnode::after{animation:none !important}}
+.gt{position:absolute;top:clamp(48px,5vw,88px);display:grid;grid-template-columns:repeat(2,44px);grid-auto-rows:44px;gap:6px;pointer-events:none;z-index:0}
+.gt-l{left:max(28px,calc(50% - 640px))}
+.gt-r{right:max(28px,calc(50% - 640px))}
+.gt span{border-radius:3px;opacity:0;transform:scale(.86);transition:opacity 2.4s ease,transform 2.4s ease,background-color 0s 2.4s}
+.gt span.on{opacity:.78;transform:none;transition:opacity 2.4s ease,transform 2.4s ease}
+@media (max-width:1240px){.gt{display:none}}
+.gp-link{transition:transform .25s ease,box-shadow .25s ease}.gp-link:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(21,32,22,.22)}.gp-go{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:14px;font-weight:600;color:#D7DF23;border-bottom:1px solid rgba(215,223,35,.45);padding-bottom:2px}.gp-link:hover .gp-go{border-bottom-color:#D7DF23}.gp-link:focus-visible{outline:3px solid #D7DF23;outline-offset:3px}
+@keyframes ph-run{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}.ph-run{animation:ph-run 9s linear infinite}
+@media (max-width:1000px){.in-tiles{display:none !important}}
+@media (max-width:900px){.ph{grid-template-columns:minmax(0,1fr) !important}}
+@media (prefers-reduced-motion:reduce){.ph-run{animation:none}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #152016; background: #FFFFFF; width: 100%; overflow-x: clip">
+
+<!-- Nav: shared pinned menu (compact vertical dropdowns) -->
+<header class="gn gn-light">
+<div class="gn-in">
+<a href="#top" class="gn-brand"><img src="/_blob/6eb7303d1b41ac09510aabd150f148de" alt="Germination Shares home" style="height: 40px; width: auto"><span style="display: flex; flex-direction: column; line-height: 1.05"><span class="serif" style="font-size: 20px">Germination</span><span class="gn-shares">SHARES</span></span></a>
+<nav aria-label="Main" class="gn-desk"><a href="CivicCup.dc.html" class="gn-top">The Civic Cup</a><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">How it works<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel"><div class="gn-card"><a href="Shares.dc.html" class="gn-item"><span class="gn-t">Shares</span><span class="gn-d">The unit we score service in</span></a><a href="Ledger.dc.html" class="gn-item"><span class="gn-t">Ledger by Germination</span><span class="gn-d">Our AI agent checks and scores every record</span></a><a href="Registry.dc.html" class="gn-item"><span class="gn-t">The Registry</span><span class="gn-d">Where every Share is recorded</span></a></div></div></div><a href="Spotlight.dc.html" class="gn-top">Spotlight</a><div class="gn-dd"><button type="button" class="gn-top" aria-haspopup="true">About<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="gn-caret"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><div class="gn-panel"><div class="gn-card"><a href="About.dc.html" class="gn-item"><span class="gn-t">About</span><span class="gn-d">Why we started</span></a><a href="FAQ.dc.html" class="gn-item"><span class="gn-t">FAQ</span><span class="gn-d">Common questions</span></a></div></div></div></nav>
+<div class="gn-cta"><a href="SignIn.dc.html" class="gn-btn gn-btn-line">Sign in</a><a href="Enroll.dc.html" class="gn-btn gn-btn-lime">Enroll in the Civic Cup</a></div>
+<details class="gn-m"><summary aria-label="Open menu"><span class="gn-burger"><span></span><span></span><span></span></span>Menu</summary><div class="gn-mpanel"><a href="CivicCup.dc.html" class="gn-mlink">The Civic Cup</a><details class="gn-mg"><summary>How it works</summary><div class="gn-ml"><a href="Shares.dc.html" class="gn-item"><span class="gn-t">Shares</span><span class="gn-d">The unit we score service in</span></a><a href="Ledger.dc.html" class="gn-item"><span class="gn-t">Ledger by Germination</span><span class="gn-d">Our AI agent checks and scores every record</span></a><a href="Registry.dc.html" class="gn-item"><span class="gn-t">The Registry</span><span class="gn-d">Where every Share is recorded</span></a></div></details><a href="Spotlight.dc.html" class="gn-mlink">Spotlight</a><details class="gn-mg"><summary>About</summary><div class="gn-ml"><a href="About.dc.html" class="gn-item"><span class="gn-t">About</span><span class="gn-d">Why we started</span></a><a href="FAQ.dc.html" class="gn-item"><span class="gn-t">FAQ</span><span class="gn-d">Common questions</span></a></div></details><div class="gn-mcta"><a href="Enroll.dc.html" class="gn-btn gn-btn-lime">Enroll in the Civic Cup</a><a href="SignIn.dc.html" class="gn-btn gn-btn-line">Sign in</a></div></div></details>
+</div></header>
+
+<!-- Hero -->
+<div id="top" class="hx" style="position: relative; background: #FFFFFF; padding: clamp(48px, 5vw, 88px) clamp(20px, 4vw, 64px) clamp(56px, 6vw, 104px)">
+<div class="gt gt-l" aria-hidden="true"><span></span><span class="on" style="background: #D7DF23"></span><span class="on" style="background: #8EB936"></span><span></span><span></span><span></span><span></span><span class="on" style="background: #A99A2F"></span><span class="on" style="background: #D7DF23"></span><span></span></div><div class="gt gt-r" aria-hidden="true"><span class="on" style="background: #8EB936"></span><span></span><span></span><span class="on" style="background: #D7DF23"></span><span class="on" style="background: #EEF1EA"></span><span></span><span></span><span></span><span></span><span class="on" style="background: #8EB936"></span></div>
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: clamp(36px, 4vw, 56px)">
+<div style="max-width: 860px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+<h1 class="serif" style="margin: 0; font-size: clamp(34px, 4.4vw, 62px); line-height: 1.06; font-weight: 400; letter-spacing: -0.02em; color: #152016">Measure what service achieves.<br><span style="font-style: italic; color: #1B3A1E">For everyone who serves.</span></h1>
+<p style="margin: 0; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.55; color: #55604E; max-width: 680px">We built <span style="color: #1B3A1E; font-weight: 600">Shares</span> to recognize the full value of service: from the time and skill given to the lives changed.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a href="SignUp.dc.html" style="background: #D7DF23; color: #1B3A1E; font-weight: 600; font-size: 16px; text-decoration: none; padding: 15px 22px; border-radius: 10px; white-space: nowrap">Create an account</a>
+<a href="Shares.dc.html" style="color: #1B3A1E; font-weight: 500; font-size: 16px; text-decoration: none; padding: 14px 21px; border-radius: 10px; border: 1px solid #CFD8C6; white-space: nowrap">How Shares work →</a>
+</div>
+<span style="font-size: 14px; line-height: 1.5; color: #55604E; margin-top: -4px">Philadelphia law firm? <a href="Enroll.dc.html" style="color: #1B3A1E; font-weight: 600; text-decoration: underline; text-decoration-color: #D7DF23; text-decoration-thickness: 2px; text-underline-offset: 4px">Enroll your firm in the Civic Cup</a></span>
+</div>
+
+<!-- Hero visual: Shares by cause + your dashboard (preview) -->
+<div class="hx-app" style="width: 100%; background: #FFFFFF; border: 1px solid #E5EADF; border-radius: 22px; box-shadow: 0 40px 90px rgba(21,32,22,.13); overflow: hidden; color: #152016">
+<div style="background: #F7F9F3; border-bottom: 1px solid #E5EADF; padding: 11px 16px; display: flex; align-items: center; gap: 12px; font-size: 12px; color: #6E7968"><span style="display: flex; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #DCE4D2"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #DCE4D2"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #DCE4D2"></span></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">app.germinationshares.com / dashboard</span><span style="background: #EEF1EA; color: #55604E; font-weight: 600; padding: 3px 9px; border-radius: 999px">Preview</span></div>
+<div class="hx-grid" style="transition: opacity .5s; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)">
+
+<!-- Left: Shares by cause -->
+<div style="padding: clamp(18px, 2.2vw, 30px); display: flex; flex-direction: column; gap: 16px; border-right: 1px solid #EEF1EA">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><div class="serif" style="font-size: clamp(26px, 2.4vw, 32px); line-height: 1.1; color: #152016">Shares in Philadelphia</div><div style="font-size: 13px; color: #55604E; margin-top: 3px">Types of service, ranked by Shares</div></div>
+<div style="text-align: right"><div class="num hx-city" style="font-variant-numeric: tabular-nums; font-size: 34px; line-height: 1; color: #1B3A1E">279.3</div><div style="font-size: 12px; color: #55604E; margin-top: 6px">citywide, 2027 · sample</div></div>
+</div>
+<div class="hx-board" style="display: flex; flex-direction: column; gap: 6px">
+<div class="hx-row" data-cause="housing" style="margin: 0 -12px; display: grid; grid-template-columns: 14px 28px minmax(0, 1fr) 96px; gap: 12px; align-items: center; padding: 6px 12px; border-radius: 12px"><span class="hx-rk" style="font-size: 14px; color: #55604E">1</span><span class="" style="width: 28px; height: 28px; border-radius: 8px; background: #A99A2F; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l5-4.500L13 8v5H3z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column; gap: 7px; min-width: 0"><span style="font-size: 15px; font-weight: 600; line-height: 1.1">Housing</span><span style="height: 6px; background: #EEF1EA; border-radius: 99px"><span class="hx-bar" style="display: block; height: 6px; width: 100%; background: #1B3A1E; border-radius: 99px"></span></span></span><span style="display: flex; justify-content: flex-end; align-items: baseline; gap: 8px"><span class="hx-float" style="font-size: 12px; font-weight: 700; color: #4F7A19; opacity: 0">+0.0</span><span class="num hx-val" style="font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; font-size: 18px">46.7</span></span></div>
+<div class="hx-row" data-cause="food" style="margin: 0 -12px; display: grid; grid-template-columns: 14px 28px minmax(0, 1fr) 96px; gap: 12px; align-items: center; padding: 6px 12px; border-radius: 12px"><span class="hx-rk" style="font-size: 14px; color: #55604E">2</span><span class="" style="width: 28px; height: 28px; border-radius: 8px; background: #8EB936; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 7h10a5 5 0 0 1-10 0zM8 7V3" stroke="#1B3A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column; gap: 7px; min-width: 0"><span style="font-size: 15px; font-weight: 600; line-height: 1.1">Food access</span><span style="height: 6px; background: #EEF1EA; border-radius: 99px"><span class="hx-bar" style="display: block; height: 6px; width: 96%; background: #1B3A1E; border-radius: 99px"></span></span></span><span style="display: flex; justify-content: flex-end; align-items: baseline; gap: 8px"><span class="hx-float" style="font-size: 12px; font-weight: 700; color: #4F7A19; opacity: 0">+0.0</span><span class="num hx-val" style="font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; font-size: 18px">45.0</span></span></div>
+<div class="hx-row" data-cause="health" style="margin: 0 -12px; display: grid; grid-template-columns: 14px 28px minmax(0, 1fr) 96px; gap: 12px; align-items: center; padding: 6px 12px; border-radius: 12px"><span class="hx-rk" style="font-size: 14px; color: #55604E">3</span><span class="" style="width: 28px; height: 28px; border-radius: 8px; background: #1B3A1E; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="#D7DF23" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column; gap: 7px; min-width: 0"><span style="font-size: 15px; font-weight: 600; line-height: 1.1">Health</span><span style="height: 6px; background: #EEF1EA; border-radius: 99px"><span class="hx-bar" style="display: block; height: 6px; width: 96%; background: #1B3A1E; border-radius: 99px"></span></span></span><span style="display: flex; justify-content: flex-end; align-items: baseline; gap: 8px"><span class="hx-float" style="font-size: 12px; font-weight: 700; color: #4F7A19; opacity: 0">+0.0</span><span class="num hx-val" style="font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; font-size: 18px">44.9</span></span></div>
+<div class="hx-row" data-cause="education" style="margin: 0 -12px; display: grid; grid-template-columns: 14px 28px minmax(0, 1fr) 96px; gap: 12px; align-items: center; padding: 6px 12px; border-radius: 12px"><span class="hx-rk" style="font-size: 14px; color: #55604E">4</span><span class="" style="width: 28px; height: 28px; border-radius: 8px; background: #D7DF23; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 5C6.500 3.500 4.500 3.500 3 4v8c1.500-.5 3.500-.5 5 1 1.500-1.500 3.500-1.500 5-1V4c-1.500-.5-3.500-.5-5 1zM8 5v8" stroke="#1B3A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column; gap: 7px; min-width: 0"><span style="font-size: 15px; font-weight: 600; line-height: 1.1">Education</span><span style="height: 6px; background: #EEF1EA; border-radius: 99px"><span class="hx-bar" style="display: block; height: 6px; width: 95%; background: #1B3A1E; border-radius: 99px"></span></span></span><span style="display: flex; justify-content: flex-end; align-items: baseline; gap: 8px"><span class="hx-float" style="font-size: 12px; font-weight: 700; color: #4F7A19; opacity: 0">+0.0</span><span class="num hx-val" style="font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; font-size: 18px">44.5</span></span></div>
+<div class="hx-row" data-cause="legal" style="margin: 0 -12px; display: grid; grid-template-columns: 14px 28px minmax(0, 1fr) 96px; gap: 12px; align-items: center; padding: 6px 12px; border-radius: 12px"><span class="hx-rk" style="font-size: 14px; color: #55604E">5</span><span class="" style="width: 28px; height: 28px; border-radius: 8px; background: #3F6F12; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M5 13h6M3 5h10M3 5l-1 4h3zM13 5l-1 4h3z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column; gap: 7px; min-width: 0"><span style="font-size: 15px; font-weight: 600; line-height: 1.1">Legal aid</span><span style="height: 6px; background: #EEF1EA; border-radius: 99px"><span class="hx-bar" style="display: block; height: 6px; width: 92%; background: #1B3A1E; border-radius: 99px"></span></span></span><span style="display: flex; justify-content: flex-end; align-items: baseline; gap: 8px"><span class="hx-float" style="font-size: 12px; font-weight: 700; color: #4F7A19; opacity: 0">+0.0</span><span class="num hx-val" style="font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; font-size: 18px">43.1</span></span></div>
+<div class="hx-row" data-cause="environment" style="margin: 0 -12px; display: grid; grid-template-columns: 14px 28px minmax(0, 1fr) 96px; gap: 12px; align-items: center; padding: 6px 12px; border-radius: 12px"><span class="hx-rk" style="font-size: 14px; color: #55604E">6</span><span class="" style="width: 28px; height: 28px; border-radius: 8px; background: #C9DDA6; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V8M8 9C4.500 9 3 7 3 4c3 0 5 1.500 5 5zM8 8c0-2.500 1.500-4 5-4 0 3-1.500 4.500-5 4.500" stroke="#1B3A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column; gap: 7px; min-width: 0"><span style="font-size: 15px; font-weight: 600; line-height: 1.1">Environment</span><span style="height: 6px; background: #EEF1EA; border-radius: 99px"><span class="hx-bar" style="display: block; height: 6px; width: 65%; background: #1B3A1E; border-radius: 99px"></span></span></span><span style="display: flex; justify-content: flex-end; align-items: baseline; gap: 8px"><span class="hx-float" style="font-size: 12px; font-weight: 700; color: #4F7A19; opacity: 0">+0.0</span><span class="num hx-val" style="font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; font-size: 18px">30.5</span></span></div>
+<div class="hx-row" data-cause="seniors" style="margin: 0 -12px; display: grid; grid-template-columns: 14px 28px minmax(0, 1fr) 96px; gap: 12px; align-items: center; padding: 6px 12px; border-radius: 12px"><span class="hx-rk" style="font-size: 14px; color: #55604E">7</span><span class="" style="width: 28px; height: 28px; border-radius: 8px; background: #EADFA8; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13S3 10 3 6.500A2.500 2.500 0 0 1 8 5.500a2.500 2.500 0 0 1 5 1C13 10 8 13 8 13z" stroke="#1B3A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column; gap: 7px; min-width: 0"><span style="font-size: 15px; font-weight: 600; line-height: 1.1">Older adults</span><span style="height: 6px; background: #EEF1EA; border-radius: 99px"><span class="hx-bar" style="display: block; height: 6px; width: 53%; background: #1B3A1E; border-radius: 99px"></span></span></span><span style="display: flex; justify-content: flex-end; align-items: baseline; gap: 8px"><span class="hx-float" style="font-size: 12px; font-weight: 700; color: #4F7A19; opacity: 0">+0.0</span><span class="num hx-val" style="font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; font-size: 18px">24.6</span></span></div>
+</div>
+</div>
+
+<!-- Right: your dashboard -->
+<div style="padding: clamp(18px, 2.2vw, 30px); display: flex; flex-direction: column; gap: 16px; background: #FBFCF8">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div class="serif" style="font-size: clamp(26px, 2.4vw, 32px); line-height: 1.1; color: #152016">Your dashboard</div>
+<div style="text-align: right"><div class="num hx-you-total" style="font-variant-numeric: tabular-nums; font-size: 34px; line-height: 1; color: #1B3A1E">16.2</div><div style="font-size: 12px; color: #55604E; margin-top: 4px; display: flex; gap: 6px; justify-content: flex-end; align-items: center">your Shares · <span class="hx-rank" style="font-size: 11px; font-weight: 700; background: #EEF1EA; color: #3D4A38; padding: 2px 8px; border-radius: 999px; transition: background .4s, color .4s">2027</span></div></div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span class="hx-team" style="display: flex; gap: 8px"><span class="hx-av" style="width: 30px; height: 30px; border-radius: 8px; background: #D7DF23; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 5C6.500 3.500 4.500 3.500 3 4v8c1.500-.5 3.500-.5 5 1 1.500-1.500 3.500-1.500 5-1V4c-1.500-.5-3.500-.5-5 1zM8 5v8" stroke="#1B3A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="hx-av" style="width: 30px; height: 30px; border-radius: 8px; background: #8EB936; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 7h10a5 5 0 0 1-10 0zM8 7V3" stroke="#1B3A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="hx-av" style="width: 30px; height: 30px; border-radius: 8px; background: #1B3A1E; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="#D7DF23" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="hx-av" style="width: 30px; height: 30px; border-radius: 8px; background: #C9DDA6; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V8M8 9C4.500 9 3 7 3 4c3 0 5 1.500 5 5zM8 8c0-2.500 1.500-4 5-4 0 3-1.500 4.500-5 4.500" stroke="#1B3A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span style="font-size: 13px; color: #55604E">4 causes · <span class="hx-count">7</span> services counted</span></div>
+<div class="hx-matter" style="transition: opacity .35s; background: #FFFFFF; border: 1px solid #E5EADF; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 12px; color: #6E7968">LATEST SERVICE</span><span class="hx-status" style="font-size: 11px; font-weight: 700; background: #1B3A1E; color: #D7DF23; padding: 4px 10px; border-radius: 999px">Reviewed · counted</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px"><div><div class="hx-mt" style="font-size: 17px; font-weight: 600">Health screening day</div><div class="hx-ms" style="font-size: 13px; color: #55604E; margin-top: 3px">Health · organizer · 30 hours</div></div><div class="num hx-gain" style="font-size: 28px; line-height: 1; color: #1B3A1E">+4.0</div></div>
+<div class="hx-checks" style="display: flex; gap: 8px 14px; flex-wrap: wrap; font-size: 12px; color: #3D4A38">
+<span class="hx-ck" style="display: inline-flex; align-items: center; gap: 6px"><span class="hx-tick" style="width: 16px; height: 16px; border-radius: 50%; background: #1B3A1E; color: #D7DF23; font-size: 10px; display: inline-flex; align-items: center; justify-content: center">✓</span>Signed by you</span>
+<span class="hx-ck" style="display: inline-flex; align-items: center; gap: 6px"><span class="hx-tick" style="width: 16px; height: 16px; border-radius: 50%; background: #1B3A1E; color: #D7DF23; font-size: 10px; display: inline-flex; align-items: center; justify-content: center">✓</span>No private details</span>
+<span class="hx-ck" style="display: inline-flex; align-items: center; gap: 6px"><span class="hx-tick" style="width: 16px; height: 16px; border-radius: 50%; background: #1B3A1E; color: #D7DF23; font-size: 10px; display: inline-flex; align-items: center; justify-content: center">✓</span>Scores suggested</span>
+</div>
+<div class="hx-meters" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: grid; grid-template-columns: 84px minmax(0, 1fr) 58px; gap: 10px; align-items: center; font-size: 12px"><span style="color: #55604E">Impact</span><span style="height: 6px; background: #EEF1EA; border-radius: 99px"><span class="hx-m" data-w="80" style="display: block; height: 6px; width: 80%; background: #1B3A1E; border-radius: 99px"></span></span><span class="hx-ml" style="font-weight: 600; text-align: right">High</span></div>
+<div style="display: grid; grid-template-columns: 84px minmax(0, 1fr) 58px; gap: 10px; align-items: center; font-size: 12px"><span style="color: #55604E">Complexity</span><span style="height: 6px; background: #EEF1EA; border-radius: 99px"><span class="hx-m" data-w="80" style="display: block; height: 6px; width: 80%; background: #1B3A1E; border-radius: 99px"></span></span><span class="hx-ml" style="font-weight: 600; text-align: right">High</span></div>
+<div style="display: grid; grid-template-columns: 84px minmax(0, 1fr) 58px; gap: 10px; align-items: center; font-size: 12px"><span style="color: #55604E">Scalability</span><span style="height: 6px; background: #EEF1EA; border-radius: 99px"><span class="hx-m" data-w="80" style="display: block; height: 6px; width: 80%; background: #1B3A1E; border-radius: 99px"></span></span><span class="hx-ml" style="font-weight: 600; text-align: right">High</span></div>
+</div>
+<div class="hx-by" style="font-size: 12px; color: #6E7968; border-top: 1px solid #F0F3EC; padding-top: 10px">Recorded by you · reviewed by Germination staff</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- Why: mission (part of The Germination Project) -->
+<div id="why" style="padding: clamp(72px, 7vw, 128px) clamp(24px, 4vw, 64px) clamp(56px, 5vw, 96px); background: #FFFFFF; border-top: 1px solid #EEF1EA">
+<div style="max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(32px, 3.4vw, 56px)">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px"><span style="align-self: flex-start; background: #EEF5E1; color: #3E6614; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; padding: 7px 13px; border-radius: 999px">A GERMINATION PROJECT INITIATIVE</span>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px"><h2 class="serif" style="margin: 0; font-size: clamp(31px, 5vw, 80px); line-height: 1.03; font-weight: 400; letter-spacing: -0.025em; color: #152016"><span style="display: block">A culture of service,</span><span style="display: block; font-style: italic; color: #4F7A19">starting in Philadelphia.</span></h2><div class="in-tiles" aria-hidden="true" style="display: grid; grid-template-columns: repeat(6, 34px); grid-auto-rows: 34px; gap: 5px; flex: none"><span style="border-radius: 3px; background: transparent"></span><span style="border-radius: 3px; background: transparent"></span><span style="border-radius: 3px; background: #E3EDCF"></span><span style="border-radius: 3px; background: transparent"></span><span style="border-radius: 3px; background: #D7DF23"></span><span style="border-radius: 3px; background: #8EB936"></span><span style="border-radius: 3px; background: transparent"></span><span style="border-radius: 3px; background: #E3EDCF"></span><span style="border-radius: 3px; background: #8EB936"></span><span style="border-radius: 3px; background: transparent"></span><span style="border-radius: 3px; background: #E3EDCF"></span><span style="border-radius: 3px; background: #1B3A1E"></span><span style="border-radius: 3px; background: #D7DF23"></span><span style="border-radius: 3px; background: transparent"></span><span style="border-radius: 3px; background: transparent"></span><span style="border-radius: 3px; background: #A99A2F"></span><span style="border-radius: 3px; background: #E3EDCF"></span><span style="border-radius: 3px; background: transparent"></span></div></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: clamp(36px, 6vw, 112px); align-items: stretch">
+<div class="rv" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; max-width: 660px; padding: clamp(4px, 1vw, 12px) 0">
+<p style="margin: 0; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.6; color: #3D4A38">Service holds a city together. In 2023, Americans gave 4.99 billion hours of it, worth <span style="font-weight: 600; color: #1B3A1E; box-shadow: inset 0 -0.35em 0 #EEF5E1">$167 billion</span>. Yet it is still counted only in self-reported hours.</p>
+<p style="margin: 0; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.6; color: #3D4A38"><span style="font-weight: 600; color: #1B3A1E">Germination Shares</span> gives service the standing it deserves: one verified standard for what it achieves, so the city can celebrate the people who serve and inspire many more to join them.</p>
+<div><a href="Shares.dc.html" style="display: inline-block; background: #1B3A1E; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none; padding: 13px 20px; border-radius: 10px; white-space: nowrap">What is a Share? →</a></div>
+<p style="margin: auto 0 0; padding-top: 18px; border-top: 1px solid #E5EADF; font-size: 16px; line-height: 1.6; color: #55604E">Part of The Germination Project. Built first for Philadelphia.</p>
+</div>
+<a class="rv d2 gp-link" href="https://germinationproject.com" target="_blank" rel="noopener" aria-label="The Germination Project website (opens in a new tab)" style="flex: 1 1 400px; min-width: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: clamp(28px, 2.6vw, 40px); border-radius: 24px; background: #1B3A1E; color: #FFFFFF; text-decoration: none">
+<svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; right: -40px; top: -40px; width: 220px; height: 220px; opacity: 0.09"><circle cx="100" cy="100" r="96" fill="none" stroke="#D7DF23" stroke-width="2"></circle><circle cx="100" cy="100" r="66" fill="none" stroke="#D7DF23" stroke-width="2"></circle><circle cx="100" cy="100" r="36" fill="none" stroke="#D7DF23" stroke-width="2"></circle><circle cx="100" cy="100" r="8" fill="#D7DF23"></circle></svg>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23">THE GERMINATION PROJECT</span>
+<div class="serif" style="font-size: clamp(28px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -0.01em">Philadelphia’s incubator for civic leaders.</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9D8C2">Since 2015, The Germination Project has found the city’s next business, political and civic leaders early and put them to work on Philadelphia through ongoing service.</p>
+<div style="border-top: 1px solid rgba(255,255,255,.16); padding-top: 18px; margin-top: auto"><span class="serif" style="font-size: clamp(22px, 1.9vw, 28px); font-style: italic; line-height: 1.25; color: #FFFFFF">“A fifty-year bet on the future of Philadelphia.”</span></div>
+<span class="gp-go">Visit germinationproject.com <span aria-hidden="true">↗</span></span>
+</a>
+</div>
+<div class="rv ph" style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(26px, 3vw, 48px) clamp(24px, 3.4vw, 56px); border-radius: 24px; background: radial-gradient(80% 130% at 82% 50%, #F4F9E6 0%, #E1EEC6 70%); border: 1px solid #CFE0AE; color: #152016">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h3 class="serif" style="margin: 0; font-size: clamp(30px, 3.1vw, 50px); line-height: 1.08; font-weight: 400; letter-spacing: -0.02em; color: #152016"><span style="display: block">Every city has a zeitgeist.</span><span style="display: block; text-wrap: balance; font-style: italic; color: #3F6F12">Let Philadelphia’s be service.</span></h3>
+<p style="margin: 4px 0; align-self: flex-start; box-sizing: border-box; max-width: 430px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; padding: 12px 18px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 6px 18px rgba(27,58,30,.08); font-size: 16px; line-height: 1.45; color: #2E3A2A"><span class="serif" style="font-size: 23px; font-style: italic; color: #3F6F12">zeit·geist</span> <span style="flex: 1 1 240px; text-wrap: balance">The spirit of a time, seen in what its people value, reward and pass on.</span></p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #2E3A2A; max-width: 620px">When service is seen, it spreads. Service strengthens the city, recognition calls more people to serve, and their service strengthens the city again. We call it circular investment.</p>
+<div><a href="About.dc.html" style="display: inline-block; background: #1B3A1E; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none; padding: 13px 20px; border-radius: 10px; white-space: nowrap">Why we started →</a></div>
+</div>
+<svg viewBox="70 0 380 340" role="img" aria-label="A circle: service leads to recognition, recognition leads to more service, and the cycle repeats" style="width: 100%; max-width: 350px; height: auto; justify-self: center; display: block">
+<circle cx="260" cy="196" r="130" fill="rgba(255,255,255,.55)" stroke="#A9C67A" stroke-width="2"></circle>
+<circle class="ph-run" cx="260" cy="196" r="130" pathLength="100" transform="rotate(-90 260 196)" fill="none" stroke="#5E8F1E" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 90"></circle>
+<path d="M-5 -6L4 0L-5 6" transform="translate(372.6 131.0) rotate(60)" fill="none" stroke="#3F6F12" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-5 -6L4 0L-5 6" transform="translate(260.0 326.0) rotate(180)" fill="none" stroke="#3F6F12" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-5 -6L4 0L-5 6" transform="translate(147.4 131.0) rotate(300)" fill="none" stroke="#3F6F12" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(260.0 66.0)"><circle r="27" fill="#EAF3D6"></circle><circle r="23" fill="#1B3A1E"></circle><g fill="none" stroke="#D7DF23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 9S-10 3.500 -10 -3A5 5 0 0 1 0 -5A5 5 0 0 1 10 -3C10 3.500 0 9 0 9Z"></path></g></g><g transform="translate(372.6 261.0)"><circle r="27" fill="#EAF3D6"></circle><circle r="23" fill="#1B3A1E"></circle><g fill="none" stroke="#D7DF23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -10L2.900 -3.500L10 -2.800L4.700 2L6.200 9L0 5.400L-6.200 9L-4.700 2L-10 -2.800L-2.900 -3.500Z"></path></g></g><g transform="translate(147.4 261.0)"><circle r="27" fill="#EAF3D6"></circle><circle r="23" fill="#1B3A1E"></circle><g fill="none" stroke="#D7DF23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="-4" cy="-4" r="4"></circle><path d="M-11 9C-10.500 3.500 -7.500 2 -4 2S2.500 3.500 3 9M4.500 -8A4 4 0 0 1 4.500 0M7 2.500C9.500 3.500 10.700 5.500 11 9"></path></g></g>
+<g font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#152016"><text x="260" y="26" text-anchor="middle">Service</text><text x="391" y="313" text-anchor="middle">Recognition</text><text x="129" y="313" text-anchor="middle">More service</text></g>
+<g text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-style="italic" font-size="27" fill="#3F6F12"><text x="260" y="194">circular</text><text x="260" y="225">investment</text></g>
+</svg>
+</div>
+</div>
+</div>
+
+<!-- How it works: Meet the Share (click-through) -->
+<div id="how" style="padding: clamp(64px, 6vw, 104px) clamp(24px, 4vw, 64px); background: #F7F9F3; border-top: 1px solid #EEF1EA; border-bottom: 1px solid #EEF1EA">
+<div style="max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(32px, 4vw, 72px); align-items: stretch">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: clamp(0px, 1vw, 12px) 0">
+<div style="display: flex; flex-direction: column; gap: 16px"><h2 class="serif" style="margin: 0; font-size: clamp(34px, 3.35vw, 56px); line-height: 1.08; font-weight: 400; letter-spacing: -0.015em; color: #152016">Meet the Share.</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: #3D4A38; max-width: 560px">One reviewed act of service, scored on impact, complexity and scalability, not hours alone.</p></div>
+<div role="tablist" aria-label="The life of a Share" class="share-tabs" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{ st.sel }}" onClick="{{ st.pick }}" style="{{ st.style }}"><span class="num" style="{{ st.numStyle }}">{{ st.num }}</span><span style="display: flex; flex-direction: column; gap: 3px; text-align: left; flex: 1"><span style="font-size: 18px; font-weight: 600">{{ st.title }}</span><span class="st-line" style="font-size: 15px; color: #55604E">{{ st.line }}</span></span><span class="st-arrow" style="{{ st.arrowStyle }}">→</span></button>
+</sc-for>
+</div>
+<p class="st-caption" style="display: none; margin: 0; font-size: 17px; line-height: 1.5; color: #3D4A38">{{ stageLine }}</p>
+<div><a href="Shares.dc.html" style="font-size: 16px; font-weight: 600; color: #1B3A1E; text-decoration: none; border-bottom: 2px solid #D7DF23; padding-bottom: 2px; white-space: nowrap">How Shares work →</a></div>
+</div>
+<div class="share-stage" style="flex: 1.15 1 520px; min-width: 0; background: #EEF5E1; background-image: radial-gradient(#D3DFC2 1px, transparent 1px); background-size: 22px 22px; border-radius: 28px; padding: clamp(20px, 2.6vw, 36px); display: flex; justify-content: center; align-items: center">
+<sc-if value="{{ p0 }}" hint-placeholder-val="{{ true }}">
+<div class="gs-pop" style="background: #FFFFFF; border-radius: 20px; box-shadow: 0 30px 70px rgba(21,32,22,.16); overflow: hidden; width: 100%; max-width: 580px"><div style="background: #1B3A1E; color: #FFFFFF; padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><div style="display: flex; align-items: center; gap: 10px; min-width: 0"><img src="/_blob/6eb7303d1b41ac09510aabd150f148de" alt="" style="height: 24px; width: auto; background: #FFFFFF; border-radius: 6px; padding: 2px 4px"><span style="font-size: 13px; font-weight: 600; color: #DDE8D2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">New service record</span></div><span style="font-size: 11px; font-weight: 700; background: #D7DF23; color: #1B3A1E; padding: 4px 10px; border-radius: 999px; white-space: nowrap">Step 1 · Record</span></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 12px; color: #152016; font-size: 13px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div><div style="color: #55604E; margin-bottom: 5px">Type of service</div><div style="border: 1px solid #DCE4D2; border-radius: 8px; padding: 9px 11px">Education: reading tutoring</div></div><div><div style="color: #55604E; margin-bottom: 5px">Where you served</div><div style="border: 1px solid #DCE4D2; border-radius: 8px; padding: 9px 11px">Neighborhood library</div></div></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1fr); gap: 10px"><div><div style="color: #55604E; margin-bottom: 5px">Your role</div><div style="border: 1px solid #DCE4D2; border-radius: 8px; padding: 9px 11px">Weekly tutor</div></div><div><div style="color: #55604E; margin-bottom: 5px">Hours</div><div style="border: 1px solid #DCE4D2; border-radius: 8px; padding: 9px 11px">24</div></div><div><div style="color: #55604E; margin-bottom: 5px">Dates</div><div style="border: 1px solid #DCE4D2; border-radius: 8px; padding: 9px 11px">Feb–Apr 2027</div></div></div>
+<div><div style="color: #55604E; margin-bottom: 5px">What changed (no names)</div><div style="border: 1px solid #DCE4D2; border-radius: 8px; padding: 9px 11px; line-height: 1.45">Six second graders now read at grade level.</div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start; background: #F7F9F3; border-radius: 10px; padding: 11px 12px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #1B3A1E; color: #D7DF23; display: flex; align-items: center; justify-content: center; font-size: 11px; flex: none">✓</span><span style="line-height: 1.45; color: #3D4A38">I attest that this record is accurate and names no one I served.</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><span style="font-size: 12px; color: #6E7968">Only the person who served can sign.</span><span style="background: #D7DF23; color: #1B3A1E; font-weight: 600; font-size: 13px; padding: 9px 14px; border-radius: 8px; white-space: nowrap">Submit for review</span></div>
+</div></div>
+</sc-if>
+<sc-if value="{{ p1 }}" hint-placeholder-val="{{ false }}">
+<div class="gs-pop" style="background: #FFFFFF; border-radius: 20px; box-shadow: 0 30px 70px rgba(21,32,22,.16); overflow: hidden; width: 100%; max-width: 580px"><div style="background: #1B3A1E; color: #FFFFFF; padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><div style="display: flex; align-items: center; gap: 10px; min-width: 0"><img src="/_blob/6eb7303d1b41ac09510aabd150f148de" alt="" style="height: 24px; width: auto; background: #FFFFFF; border-radius: 6px; padding: 2px 4px"><span style="font-size: 13px; font-weight: 600; color: #DDE8D2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">AI-assisted review</span></div><span style="font-size: 11px; font-weight: 700; background: #D7DF23; color: #1B3A1E; padding: 4px 10px; border-radius: 999px; white-space: nowrap">Step 2 · Review</span></div><div style="padding: 20px; display: flex; flex-direction: column; gap: 14px; color: #152016"><div><div style="font-size: 11px; color: #6E7968; letter-spacing: 0.08em">FEB–APR 2027 · EDUCATION</div><div class="serif" style="font-size: 23px; line-height: 1.15; margin-top: 4px">Reading tutoring</div></div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 70px; gap: 10px; align-items: center; font-size: 13px"><span style="color: #55604E">Impact</span><span style="height: 8px; background: #EEF1EA; border-radius: 99px"><span style="display: block; height: 8px; width: 80%; background: #1B3A1E; border-radius: 99px"></span></span><span style="font-weight: 600; text-align: right">High</span></div><div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 70px; gap: 10px; align-items: center; font-size: 13px"><span style="color: #55604E">Complexity</span><span style="height: 8px; background: #EEF1EA; border-radius: 99px"><span style="display: block; height: 8px; width: 60%; background: #1B3A1E; border-radius: 99px"></span></span><span style="font-weight: 600; text-align: right">Medium</span></div><div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 70px; gap: 10px; align-items: center; font-size: 13px"><span style="color: #55604E">Scalability</span><span style="height: 8px; background: #EEF1EA; border-radius: 99px"><span style="display: block; height: 8px; width: 60%; background: #1B3A1E; border-radius: 99px"></span></span><span style="font-weight: 600; text-align: right">Medium</span></div></div><div style="background: #F7F9F3; border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><div><div class="num" style="font-size: 40px; line-height: 1; color: #1B3A1E">2.7 <span style="font-size: 16px; font-weight: 600; color: #5E8F1E; letter-spacing: 0">Shares</span></div><div style="font-size: 12px; color: #55604E; margin-top: 6px">Serial GS-2027-000152</div></div><div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #3D4A38"><span>✓ Signed by the volunteer</span><span>✓ No private details found</span><span>✓ Approved by Germination staff</span></div></div></div></div>
+</sc-if>
+<sc-if value="{{ p2 }}" hint-placeholder-val="{{ false }}">
+<div class="gs-pop" style="background: #FFFFFF; border-radius: 20px; box-shadow: 0 30px 70px rgba(21,32,22,.16); overflow: hidden; width: 100%; max-width: 580px"><div style="background: #1B3A1E; color: #FFFFFF; padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><div style="display: flex; align-items: center; gap: 10px; min-width: 0"><img src="/_blob/6eb7303d1b41ac09510aabd150f148de" alt="" style="height: 24px; width: auto; background: #FFFFFF; border-radius: 6px; padding: 2px 4px"><span style="font-size: 13px; font-weight: 600; color: #DDE8D2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Your record</span></div><span style="font-size: 11px; font-weight: 700; background: #D7DF23; color: #1B3A1E; padding: 4px 10px; border-radius: 999px; white-space: nowrap">Step 3 · Count</span></div><div style="padding: 20px; display: flex; flex-direction: column; gap: 14px; color: #152016"><div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px"><div><div style="font-size: 11px; color: #6E7968; letter-spacing: 0.08em">YOUR 2027 TOTAL</div><div class="num" style="font-size: 40px; line-height: 1; color: #1B3A1E">16.2 <span style="font-size: 16px; font-weight: 600; color: #5E8F1E; letter-spacing: 0">Shares</span></div></div><div style="font-size: 12px; color: #55604E; text-align: right">4 causes<br>7 services counted</div></div><div><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F3EC"><div style="min-width: 0"><div style="font-size: 14px; font-weight: 600">Reading tutoring</div><div style="font-size: 12px; color: #6E7968">Weekly tutor · signed and reviewed</div></div><span class="num" style="font-size: 18px; color: #1B3A1E">+2.7</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F3EC"><div style="min-width: 0"><div style="font-size: 14px; font-weight: 600">Health screening day</div><div style="font-size: 12px; color: #6E7968">Organizer · signed and reviewed</div></div><span class="num" style="font-size: 18px; color: #1B3A1E">+4.0</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F3EC"><div style="min-width: 0"><div style="font-size: 14px; font-weight: 600">Food pantry shifts</div><div style="font-size: 12px; color: #6E7968">Intake and packing · signed and reviewed</div></div><span class="num" style="font-size: 18px; color: #1B3A1E">+2.0</span></div></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: #6E7968"><span>Every Share has its own serial number</span><span style="border: 1px solid #CFD8C6; color: #1B3A1E; font-weight: 600; font-size: 13px; padding: 8px 12px; border-radius: 8px">Look up a Share</span></div></div></div>
+</sc-if>
+</div>
+</div>
+</div>
+
+<!-- Why pro bono, and what Shares add -->
+<div id="new" style="padding: clamp(72px, 7vw, 128px) clamp(24px, 4vw, 64px); background: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(28px, 3vw, 44px)">
+<div class="rv" style="display: flex; flex-direction: column; gap: 18px; max-width: 1080px">
+<span style="display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #4F7A19"><span style="width: 28px; height: 2px; background: #4F7A19"></span>OUR FIRST CASE STUDY: PRO BONO</span>
+<h2 class="serif" style="margin: 0; font-size: clamp(36px, 3.9vw, 64px); line-height: 1.06; font-weight: 400; letter-spacing: -0.02em; color: #152016">We start with pro bono, <span style="font-style: italic; color: #1B3A1E; text-decoration: underline; text-decoration-color: #D7DF23; text-decoration-thickness: 0.09em; text-underline-offset: 0.16em; text-decoration-skip-ink: none">where service is already part of the profession.</span></h2>
+<p style="margin: 0; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.55; color: #3D4A38; max-width: 860px">Firms already record and report their pro bono, and annual rankings track the hours. The work reaches from a family’s home to courts on other continents. The Civic Cup adds a standard for what that service achieves, and a public stage for the lawyers behind it.</p>
+</div>
+<div class="rv mq" aria-label="Kinds of pro bono matters"><div class="mq-track"><span class="mq-i">Asylum claims</span><span class="mq-i">Rule-of-law work in Rwanda</span><span class="mq-i">Eviction defense</span><span class="mq-i">Veterans’ benefits</span><span class="mq-i">Wrongful-conviction appeals</span><span class="mq-i">Nonprofit incorporation</span><span class="mq-i">Protection-from-abuse orders</span><span class="mq-i">Small-business formation</span><span class="mq-i">Disability benefits</span><span class="mq-i">Tangled titles</span><span class="mq-i">Record clearing</span><span class="mq-i">Special education</span><span class="mq-i" aria-hidden="true">Asylum claims</span><span class="mq-i" aria-hidden="true">Rule-of-law work in Rwanda</span><span class="mq-i" aria-hidden="true">Eviction defense</span><span class="mq-i" aria-hidden="true">Veterans’ benefits</span><span class="mq-i" aria-hidden="true">Wrongful-conviction appeals</span><span class="mq-i" aria-hidden="true">Nonprofit incorporation</span><span class="mq-i" aria-hidden="true">Protection-from-abuse orders</span><span class="mq-i" aria-hidden="true">Small-business formation</span><span class="mq-i" aria-hidden="true">Disability benefits</span><span class="mq-i" aria-hidden="true">Tangled titles</span><span class="mq-i" aria-hidden="true">Record clearing</span><span class="mq-i" aria-hidden="true">Special education</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px" class="pb-grid">
+<div class="rv d1" style="display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 2.4vw, 36px); border-radius: 22px; background: #1B3A1E; color: #FFFFFF"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23">WHAT FIRMS GIVE</span>
+<span style="display: flex; align-items: baseline; gap: 10px"><span class="num cu" data-to="5.01" data-dec="2" data-suf="M" style="font-size: clamp(56px, 5.6vw, 92px); line-height: 0.95">5.01M</span><span style="font-size: 20px; font-weight: 600; color: #D7DF23">hours</span></span>
+<div style="font-size: 17px; line-height: 1.5; color: #E4ECDD">of pro bono from Am Law 200 firms in 2025, worth over <span style="color: #FFFFFF; font-weight: 600">$1 billion</span> in legal work at $220 an hour.</div>
+<div style="font-size: 12px; color: #A9BBA2; line-height: 1.4; margin-top: auto">The American Lawyer, 2026 Pro Bono Scorecard; Taproot Foundation rate</div></div>
+<div class="rv d2 pb-rank" style="display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 2.4vw, 36px); border-radius: 22px; background: #FFFFFF; border: 1px solid #E5EADF"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #4F7A19">WHAT THE CIVIC CUP ADDS</span>
+<ul style="list-style: none; margin: 0; padding: 4px 0 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; transition-delay: 0.35s"><span class="serif" style="width: 40px; height: 40px; border-radius: 50%; background: #D7DF23; color: #1B3A1E; display: flex; align-items: center; justify-content: center; font-size: 18px">S</span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 20px; font-weight: 600; color: #152016">Shares</span><span style="font-size: 16px; line-height: 1.55; color: #55604E">A standard for the civic value of service: each matter verified and scored on what it achieved, alongside the hours already reported.</span></span></li>
+<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; transition-delay: 0.5s"><span class="serif" style="width: 40px; height: 40px; border-radius: 50%; background: #D7DF23; color: #1B3A1E; display: flex; align-items: center; justify-content: center; font-size: 18px">✦</span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 20px; font-weight: 600; color: #152016">The Spotlight</span><span style="font-size: 16px; line-height: 1.55; color: #55604E">Stories, the Gala and the 2027 Service Report bring the work, and the lawyers behind it, to the city.</span></span></li>
+</ul>
+</div>
+<div class="rv d3" style="display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 2.4vw, 36px); border-radius: 22px; background: #FFFFFF; border: 1px solid #E5EADF"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #4F7A19">WHAT IT RETURNS</span>
+<span style="display: flex; align-items: baseline; gap: 10px"><span class="num cu" data-to="11" data-pre="$" style="font-size: clamp(56px, 5.6vw, 92px); line-height: 0.95; color: #1B3A1E">$11</span><span style="font-size: 20px; font-weight: 600; color: #5E8F1E">per $1</span></span>
+<div style="font-size: 17px; line-height: 1.5; color: #3D4A38">returned to Pennsylvania communities for every dollar invested in civil legal aid. <span style="color: #55604E">Across 50+ studies nationwide, the average is $7.</span></div>
+<div style="font-size: 12px; color: #6E7968; line-height: 1.4; margin-top: auto">Pennsylvania IOLTA Board study; Legal Services Corporation</div></div>
+</div>
+<div class="rv wn-panel" style="border-radius: 22px; background: #1B3A1E; color: #FFFFFF; padding: clamp(24px, 2.6vw, 40px) clamp(22px, 2.8vw, 44px); display: flex; flex-direction: column; gap: 20px">
+<h3 class="serif" style="margin: 4px 0 18px; text-align: center; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.2; font-weight: 400; color: #FFFFFF">Millions of hours a year, and no common measure of what they achieved.</h3>
+<div class="wn">
+<div style="display: grid; grid-template-columns: minmax(96px, 0.6fr) minmax(0, 1fr) minmax(0, 1.5fr)"><div></div><div style="padding: 0 18px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #A9BBA2">COUNTED TODAY</div><div class="wn-new" style="padding: 0 18px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23; border-left: 2px solid transparent">WITH SHARES</div></div>
+<div class="wn-row" style="display: grid; grid-template-columns: minmax(96px, 0.6fr) minmax(0, 1fr) minmax(0, 1.5fr); border-top: 1px solid rgba(255,255,255,.12)"><div style="padding: 12px 12px 12px 0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23; text-transform: uppercase; align-self: center">The unit</div><div style="padding: 12px 18px; font-size: 15px; line-height: 1.45; color: #A9BBA2">Hours given</div><div class="wn-new" style="padding: 12px 18px; font-size: 15px; line-height: 1.45; color: #FFFFFF; background: rgba(215,223,35,.09); border-left: 2px solid #D7DF23">Hours given, plus impact, complexity and scalability, in one standard unit</div></div><div class="wn-row" style="display: grid; grid-template-columns: minmax(96px, 0.6fr) minmax(0, 1fr) minmax(0, 1.5fr); border-top: 1px solid rgba(255,255,255,.12)"><div style="padding: 12px 12px 12px 0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23; text-transform: uppercase; align-self: center">The check</div><div style="padding: 12px 18px; font-size: 15px; line-height: 1.45; color: #A9BBA2">Firm-reported totals</div><div class="wn-new" style="padding: 12px 18px; font-size: 15px; line-height: 1.45; color: #FFFFFF; background: rgba(215,223,35,.09); border-left: 2px solid #D7DF23">Each matter attested, checked by our AI-enabled software and approved by our staff</div></div><div class="wn-row" style="display: grid; grid-template-columns: minmax(96px, 0.6fr) minmax(0, 1fr) minmax(0, 1.5fr); border-top: 1px solid rgba(255,255,255,.12)"><div style="padding: 12px 12px 12px 0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23; text-transform: uppercase; align-self: center">The record</div><div style="padding: 12px 18px; font-size: 15px; line-height: 1.45; color: #A9BBA2">An annual total for the firm</div><div class="wn-new" style="padding: 12px 18px; font-size: 15px; line-height: 1.45; color: #FFFFFF; background: rgba(215,223,35,.09); border-left: 2px solid #D7DF23">A permanent Registry entry for every matter, added to and never edited</div></div><div class="wn-row" style="display: grid; grid-template-columns: minmax(96px, 0.6fr) minmax(0, 1fr) minmax(0, 1.5fr); border-top: 1px solid rgba(255,255,255,.12)"><div style="padding: 12px 12px 12px 0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23; text-transform: uppercase; align-self: center">The reach</div><div style="padding: 12px 18px; font-size: 15px; line-height: 1.45; color: #A9BBA2">A separate measure for each field</div><div class="wn-new" style="padding: 12px 18px; font-size: 15px; line-height: 1.45; color: #FFFFFF; background: rgba(215,223,35,.09); border-left: 2px solid #D7DF23">One standard across law firms, health systems and companies</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- The Civic Cup + Spotlight: the year, the Gala and the stories -->
+<div id="cup" style="padding: clamp(72px, 7vw, 128px) clamp(24px, 4vw, 64px); background: #1B3A1E; color: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(36px, 4vw, 60px)">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px; max-width: 1120px">
+<span style="align-self: flex-start; background: #D7DF23; color: #1B3A1E; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; padding: 7px 13px; border-radius: 999px">THE 2027 CIVIC CUP</span>
+<h2 class="serif" style="margin: 0; font-size: clamp(36px, 3.8vw, 62px); line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">The Civic Cup recognizes the Philadelphia firms <span style="font-style: italic; color: #D7DF23">whose pro bono achieves the most.</span></h2>
+<p style="margin: 0; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.6; color: #C9D8C2; max-width: 860px">Each firm enters a team of five lawyers, and every matter they record is scored in Shares. The firm with the most Shares wins the Cup, three standout matters win project awards, and the year’s work is told in the Spotlight.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 28px"><a href="CivicCup.dc.html#awards" style="font-size: 16px; font-weight: 600; color: #D7DF23; text-decoration: none; border-bottom: 2px solid #D7DF23; padding-bottom: 2px; white-space: nowrap">See the awards →</a><a href="Spotlight.dc.html" style="font-size: 16px; font-weight: 600; color: #D7DF23; text-decoration: none; border-bottom: 2px solid #D7DF23; padding-bottom: 2px; white-space: nowrap">See the Spotlight →</a></div>
+</div>
+<div class="cc-grid" style="display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: stretch">
+<ol class="cc-tl" style="position: relative; list-style: none; margin: 0; padding: 4px 0 4px 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 30px">
+<span class="cc-track" aria-hidden="true" style="position: absolute; left: 12px; top: 12px; bottom: 40px; width: 2px; background: rgba(255,255,255,.16); border-radius: 2px"><span class="cc-fill" style="position: absolute; inset: 0; background: #D7DF23; border-radius: 2px; transform-origin: top"></span></span>
+<li class="cc-ms" style="position: relative; display: flex; flex-direction: column; gap: 5px"><span class="cc-node" style="position: absolute; left: -40px; top: 3px; width: 18px; height: 18px; border-radius: 50%"></span><span style="font-size: 13px; font-weight: 600; color: #D7DF23">January 2027</span><span style="font-size: 19px; font-weight: 600; color: #FFFFFF">Enrollment opens</span><span style="font-size: 15px; line-height: 1.5; color: #C9D8C2">Each firm names a team of five lawyers and a pro bono lead.</span></li>
+<li class="cc-ms" style="position: relative; display: flex; flex-direction: column; gap: 5px"><span class="cc-node" style="position: absolute; left: -40px; top: 3px; width: 18px; height: 18px; border-radius: 50%"></span><span style="font-size: 13px; font-weight: 600; color: #D7DF23">Spring–Summer 2027</span><span style="font-size: 19px; font-weight: 600; color: #FFFFFF">Record and review</span><span style="font-size: 15px; line-height: 1.5; color: #C9D8C2">Lawyers attest to each matter, and every record is reviewed before it counts.</span></li>
+<li class="cc-ms" style="position: relative; display: flex; flex-direction: column; gap: 5px"><span class="cc-node" style="position: absolute; left: -40px; top: 3px; width: 18px; height: 18px; border-radius: 50%"></span><span style="font-size: 13px; font-weight: 600; color: #D7DF23">Through the year</span><span style="font-size: 19px; font-weight: 600; color: #FFFFFF">The Spotlight series</span><span style="font-size: 15px; line-height: 1.5; color: #C9D8C2">Stories of service across the city, told without private details.</span></li>
+<li class="cc-ms cc-gala-ms" style="position: relative; display: flex; flex-direction: column; gap: 5px"><span class="cc-node cc-gnode" style="position: absolute; left: -44px; top: 0; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M12 6h16v8a8 8 0 0 1-16 0V6Z" stroke="currentColor" stroke-width="4"/><path d="M20 22v8M13 34h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><span style="font-size: 13px; font-weight: 600; color: #D7DF23">Late 2027</span><span style="font-size: 22px; font-weight: 600; color: #FFFFFF">The Gala</span><span style="font-size: 15px; line-height: 1.5; color: #C9D8C2">Standings are final. The Civic Cup goes to the firm with the most Shares, and three project awards are presented.</span></li>
+<li class="cc-ms" style="position: relative; display: flex; flex-direction: column; gap: 5px"><span class="cc-node" style="position: absolute; left: -40px; top: 3px; width: 18px; height: 18px; border-radius: 50%"></span><span style="font-size: 13px; font-weight: 600; color: #D7DF23">After the Gala</span><span style="font-size: 19px; font-weight: 600; color: #FFFFFF">The 2027 Service Report</span><span style="font-size: 15px; line-height: 1.5; color: #C9D8C2">What service achieved across the city, with the Civic Cup results.</span></li>
+</ol>
+<div id="spotlight" style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div class="cc-gala rv" style="position: relative; border-radius: 26px; overflow: hidden; min-height: 420px; display: flex; flex-direction: column; justify-content: flex-end">
+<a href="Spotlight.dc.html#gala" class="sp-link" aria-label="The Gala on Spotlight"></a>
+<div class="cc-photo" style="position: absolute; inset: 0; background-image: url('/_blob/258bdddc6057bd91576f380a30508e7b'); background-size: cover; background-position: center"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,28,14,.92) 0%, rgba(12,28,14,.55) 45%, rgba(12,28,14,.05) 75%)"></div>
+<span style="position: absolute; top: 18px; left: 18px; font-size: 12px; color: #FFFFFF; background: rgba(0,0,0,.35); padding: 6px 11px; border-radius: 999px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)">Photo: a Germination Project gala</span>
+<div style="position: relative; padding: clamp(22px, 2.6vw, 36px); display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23">THE GERMINATION SHARES GALA · LATE 2027</span>
+<div class="serif" style="font-size: clamp(24px, 2.2vw, 34px); line-height: 1.12; color: #FFFFFF; max-width: 560px">The year’s pro bono, recognized in front of the city.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="cc-pill" style="--d: 0.60s; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #D7DF23; color: #1B3A1E">The Civic Cup</span><span class="cc-pill" style="--d: 0.75s; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)">The Harvest Award</span><span class="cc-pill" style="--d: 0.90s; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)">The Hard Ground Award</span><span class="cc-pill" style="--d: 1.05s; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)">The Banyan Award</span></div>
+</div>
+</div>
+<div class="cc-pair" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div class="sp-side rv d1" style="height: 320px; background-image: url('/_blob/78cd4a6be79ce38b57b733bcf8fe2411'); background-size: cover; background-position: center"><a href="Spotlight.dc.html" class="sp-link" aria-label="The Service Report on Spotlight"></a>
+<div class="sp-shade"></div>
+<div class="sp-cap"><span class="sp-eyebrow">THE 2027 SERVICE REPORT</span><div class="serif" style="font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; color: #FFFFFF">What service achieved across Philadelphia, published after the Gala.</div></div>
+</div>
+<div class="sp-feed rv d2" style="height: 320px; border: 1px solid rgba(255,255,255,.12); background: radial-gradient(120% 120% at 100% 0%, #3C7444, #24492A 60%, #1F4024)"><a href="Spotlight.dc.html" class="sp-link" aria-label="Spotlight stories"></a>
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 260px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23">THE SPOTLIGHT SERIES</span><div class="serif" style="font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; color: #FFFFFF">Stories of service across the city, told without private details.</div></div>
+<div class="sp-phone"><div style="background: #FFFFFF; border-radius: 26px; overflow: hidden; color: #152016">
+<div style="padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EEF1EA"><span class="serif" style="font-size: 17px">Spotlight</span><span style="font-size: 10px; font-weight: 600; background: #FFF4D1; color: #6B5310; padding: 2px 7px; border-radius: 999px">Sample</span></div>
+<div style="padding: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="border-radius: 14px; overflow: hidden; border: 1px solid #EEF1EA"><div style="height: 96px; background: linear-gradient(135deg, #D7DF23, #8EB936 55%, #1B3A1E)"></div><div style="padding: 9px 11px"><div style="font-size: 10px; color: #4F7A19; font-weight: 700; letter-spacing: 0.1em">EDUCATION · 2.7 SHARES</div><div class="serif" style="font-size: 15px; line-height: 1.2; margin-top: 3px">Twelve weeks of tutoring, and six students read at grade level</div></div></div>
+<div style="border-radius: 14px; border: 1px solid #EEF1EA; padding: 9px 11px; display: flex; gap: 10px; align-items: center"><span style="width: 36px; height: 36px; border-radius: 9px; background: #D7DF23; flex: none"></span><span><span style="font-size: 10px; color: #4F7A19; font-weight: 700; letter-spacing: 0.1em">HARD GROUND AWARD</span><br><span style="font-size: 13px">An asylum case, carried from intake to hearing</span></span></div>
+</div></div></div>
+</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center; padding-top: clamp(16px, 2vw, 32px); border-top: 1px solid rgba(255,255,255,.12)">
+<div style="font-size: 13px; color: #A9BBA2">The Germination Project’s work has been covered by</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px clamp(24px, 3.2vw, 56px)"><span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; color: #E4ECDD; white-space: nowrap">The Philadelphia Citizen</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 21px; color: #E4ECDD; white-space: nowrap">The Philadelphia Inquirer</span><span style="font-family: Inter, sans-serif; font-weight: 800; font-size: 23px; letter-spacing: -0.02em; color: #E4ECDD; white-space: nowrap">6abc</span><span style="font-family: Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.02em; color: #E4ECDD; white-space: nowrap">CBS Philadelphia</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; letter-spacing: 0.01em; color: #E4ECDD; white-space: nowrap">Philadelphia Magazine</span><span style="font-family: Inter, sans-serif; font-weight: 600; font-size: 18px; color: #E4ECDD; white-space: nowrap">Penn Today</span></div>
+<div style="font-size: 12px; color: #A9BBA2">Editorial coverage is never for sale.</div>
+</div>
+</div>
+</div>
+
+<!-- Where Shares started -->
+<div id="started" style="padding: clamp(64px, 6vw, 112px) clamp(24px, 4vw, 64px); background: #F7F9F3; color: #152016; border-bottom: 1px solid #EEF1EA">
+<div style="max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 80px); align-items: center">
+<div class="rv" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; background: #1B3A1E; color: #D7DF23; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; padding: 7px 13px; border-radius: 999px">WHERE SHARES STARTED</span>
+<h2 class="serif" style="margin: 0; font-size: clamp(32px, 3.2vw, 52px); line-height: 1.08; font-weight: 400; letter-spacing: -0.015em; color: #152016">Tested with high school teams <span style="font-style: italic; color: #4F7A19">before the Cup.</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3D4A38; max-width: 560px">Over a four-month pilot in 2026, Germination Fellows recorded their service projects, and each one was reviewed and scored in Shares. The same method now scores high school teams through The Germination Project.</p>
+</div>
+<div class="st-grid" style="flex: 1 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div class="rv" style="background: #FFFFFF; border: 1px solid #E5EADF; border-radius: 18px; padding: 22px 24px"><div class="num cu" data-to="69" style="font-size: clamp(36px, 3.4vw, 52px); line-height: 1; color: #1B3A1E">69</div><div style="font-size: 14px; color: #55604E; margin-top: 8px; line-height: 1.4; ">service projects scored in the four-month 2026 pilot</div></div>
+<div class="rv" style="background: #FFFFFF; border: 1px solid #E5EADF; border-radius: 18px; padding: 22px 24px"><div class="num cu" data-to="8000" data-suf="+" style="font-size: clamp(36px, 3.4vw, 52px); line-height: 1; color: #1B3A1E">8,000+</div><div style="font-size: 14px; color: #55604E; margin-top: 8px; line-height: 1.4; ">people reached by those projects</div></div>
+<div class="rv" style="background: #FFFFFF; border: 1px solid #E5EADF; border-radius: 18px; padding: 22px 24px"><div class="num cu" data-to="2800" data-suf="+" style="font-size: clamp(36px, 3.4vw, 52px); line-height: 1; color: #1B3A1E">2,800+</div><div style="font-size: 14px; color: #55604E; margin-top: 8px; line-height: 1.4; ">hours of service reviewed, from 22 participants</div></div>
+<div class="rv" style="background: #D7DF23; border: 1px solid #D7DF23; border-radius: 18px; padding: 22px 24px"><div class="num cu" data-to="90" style="font-size: clamp(36px, 3.4vw, 52px); line-height: 1; color: #1B3A1E">90</div><div style="font-size: 14px; color: #1B3A1E; margin-top: 8px; line-height: 1.4; font-weight: 600">high school students earning Shares today</div></div>
+</div>
+</div>
+</div>
+
+<!-- Coming next -->
+<div id="next" style="padding: clamp(64px, 6vw, 112px) clamp(24px, 4vw, 64px); background: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><h2 class="serif" style="margin: 0; font-size: clamp(34px, 3.35vw, 56px); line-height: 1.08; font-weight: 400; letter-spacing: -0.015em; color: #152016">Who can <span style="font-style: italic">earn Shares?</span></h2><p style="margin: 0; font-size: 19px; line-height: 1.5; color: #55604E">The same Share and the same review, for every kind of service.</p></div>
+<div class="nx-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 18px; background: #1B3A1E; color: #FFFFFF"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23">ANYONE WHO SERVES</span><span class="serif" style="font-size: 28px; line-height: 1.1">Volunteers and students</span><span style="font-size: 15px; line-height: 1.45; color: #DCE7D6">Tutoring, food drives, health clinics, cleanups and more. Create an account and record your service.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 18px; border: 1px solid #E5EADF; background: #FFFFFF; color: #152016"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #4F7A19">2027</span><span class="serif" style="font-size: 28px; line-height: 1.1">Law firms</span><span style="font-size: 15px; line-height: 1.45; color: #55604E">Pro bono, through the Civic Cup in Philadelphia.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 18px; border: 1px solid #E5EADF; background: #FFFFFF; color: #152016"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #4F7A19">COMING NEXT</span><span class="serif" style="font-size: 28px; line-height: 1.1">Health systems and companies</span><span style="font-size: 15px; line-height: 1.45; color: #55604E">Community benefit and employee volunteering.</span></div>
+</div>
+</div>
+</div>
+
+<!-- FAQ -->
+<div id="faq" style="padding: clamp(72px, 7vw, 120px) clamp(24px, 4vw, 64px); background: #F7F9F3; border-top: 1px solid #EEF1EA; border-bottom: 1px solid #EEF1EA">
+<div style="max-width: 1600px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 96px); align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px"><h2 class="serif" style="margin: 0; font-size: clamp(34px, 3.35vw, 56px); line-height: 1.08; font-weight: 400; letter-spacing: -0.015em; color: #152016">Questions, answered.</h2><div><a href="FAQ.dc.html" style="font-size: 16px; font-weight: 600; color: #1B3A1E; text-decoration: none; border-bottom: 2px solid #D7DF23; padding-bottom: 2px; white-space: nowrap">All questions →</a></div></div></div>
+<div style="flex: 2 1 560px; min-width: 0; border-top: 1px solid #E5EADF">
+<details class="faq" style="border-bottom: 1px solid #E5EADF"><summary style="cursor: pointer; padding: 22px 0; font-size: 19px; font-weight: 600; color: #152016; display: flex; justify-content: space-between; align-items: center; gap: 16px">Who can earn Shares?</summary><p style="margin: 0 0 22px; font-size: 17px; line-height: 1.6; color: #55604E; max-width: 720px">Anyone who serves: volunteers, students and professionals. Create an account, record your service and sign that it’s accurate.</p></details>
+<details class="faq" style="border-bottom: 1px solid #E5EADF"><summary style="cursor: pointer; padding: 22px 0; font-size: 19px; font-weight: 600; color: #152016; display: flex; justify-content: space-between; align-items: center; gap: 16px">How is service scored?</summary><p style="margin: 0 0 22px; font-size: 17px; line-height: 1.6; color: #55604E; max-width: 720px">By its impact, complexity and scalability, with hours as the base. Our AI-enabled software suggests a score, and our staff approve it.</p></details>
+<details class="faq" style="border-bottom: 1px solid #E5EADF"><summary style="cursor: pointer; padding: 22px 0; font-size: 19px; font-weight: 600; color: #152016; display: flex; justify-content: space-between; align-items: center; gap: 16px">Do you collect details about the people I served?</summary><p style="margin: 0 0 22px; font-size: 17px; line-height: 1.6; color: #55604E; max-width: 720px">No. We never collect their names, addresses or other personal details. You describe what changed without them.</p></details>
+<details class="faq" style="border-bottom: 1px solid #E5EADF"><summary style="cursor: pointer; padding: 22px 0; font-size: 19px; font-weight: 600; color: #152016; display: flex; justify-content: space-between; align-items: center; gap: 16px">What is the Civic Cup?</summary><p style="margin: 0 0 22px; font-size: 17px; line-height: 1.6; color: #55604E; max-width: 720px">Our first program, for Philadelphia law firms. Teams of five lawyers record their pro bono through 2027, and the firm whose team earns the most Shares wins the Cup.</p></details>
+</div>
+</div>
+</div>
+
+<!-- Final CTA -->
+<div id="cta" style="padding: clamp(64px, 6vw, 112px) clamp(24px, 4vw, 64px) clamp(72px, 7vw, 128px); background: #FFFFFF">
+<div style="max-width: 1648px; margin: 0 auto; background: #1B3A1E; color: #FFFFFF; border-radius: 32px; padding: clamp(48px, 6vw, 96px) clamp(24px, 4vw, 64px)">
+<div style="max-width: 1552px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
+<div style="flex: 1.5 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; justify-content: center">
+<div style="display: inline-flex; align-self: flex-start; background: #D7DF23; color: #1B3A1E; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; padding: 7px 13px; border-radius: 999px">FOR ANYONE WHO SERVES</div>
+<h2 class="serif" style="margin: 0; font-size: clamp(38px, 4.4vw, 72px); line-height: 1.04; font-weight: 400; letter-spacing: -0.02em">Put your service on the record.</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="SignUp.dc.html" style="background: #D7DF23; color: #1B3A1E; font-weight: 600; font-size: 16px; text-decoration: none; padding: 15px 24px; border-radius: 10px">Create an account</a>
+<a href="Shares.dc.html" style="color: #FFFFFF; font-weight: 500; font-size: 16px; text-decoration: none; padding: 14px 23px; border-radius: 10px; border: 1px solid #4C6B48">How Shares work</a>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: #24482A; border-radius: 24px; padding: clamp(28px, 3vw, 40px); display: flex; flex-direction: column; gap: 16px; justify-content: center">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #D7DF23">FOR LAW FIRMS · THE 2027 CIVIC CUP</div>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.45">
+<span style="display: flex; gap: 12px"><span style="color: #D7DF23">✓</span><span>A team of five lawyers</span></span>
+<span style="display: flex; gap: 12px"><span style="color: #D7DF23">✓</span><span>One partner or pro bono counsel as our contact</span></span>
+<span style="display: flex; gap: 12px"><span style="color: #D7DF23">✓</span><span>An attestation on each matter</span></span>
+</div>
+<div style="margin-top: 6px"><a href="Enroll.dc.html" style="display: inline-block; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none; padding: 13px 20px; border-radius: 10px; border: 1px solid rgba(215,223,35,.6)">Enroll your firm in the Civic Cup</a></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<div style="background: #FFFFFF; border-top: 1px solid #E5EADF; color: #55604E; padding: 64px clamp(24px, 4vw, 64px) 40px">
+<div style="max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; font-size: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 340px">
+<div style="display: flex; align-items: center; gap: 10px"><img src="/_blob/6eb7303d1b41ac09510aabd150f148de" alt="" style="height: 34px; width: auto"><span class="serif" style="font-size: 19px; color: #152016">Germination Shares</span></div>
+<span style="line-height: 1.6">We score service in Shares, for anyone who serves. Our first program, the 2027 Civic Cup, recognizes Philadelphia law firms’ pro bono.</span>
+<a href="SignUp.dc.html" style="align-self: flex-start; background: #D7DF23; color: #1B3A1E; font-weight: 600; text-decoration: none; padding: 10px 16px; border-radius: 8px">Create an account</a>
+</div>
+<div style="display: flex; gap: clamp(28px, 4vw, 64px); flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 11px; min-width: 140px"><span style="color: #152016; font-weight: 600">The Civic Cup</span><a href="CivicCup.dc.html" style="color: #55604E; text-decoration: none">Overview</a><a href="CivicCup.dc.html#awards" style="color: #55604E; text-decoration: none">The awards</a><a href="Enroll.dc.html" style="color: #55604E; text-decoration: none">Enroll in the Civic Cup</a></div>
+<div style="display: flex; flex-direction: column; gap: 11px; min-width: 140px"><span style="color: #152016; font-weight: 600">How it works</span><a href="Shares.dc.html" style="color: #55604E; text-decoration: none">Shares</a><a href="Ledger.dc.html" style="color: #55604E; text-decoration: none">Ledger by Germination</a><a href="Registry.dc.html" style="color: #55604E; text-decoration: none">The Registry</a></div>
+<div style="display: flex; flex-direction: column; gap: 11px; min-width: 140px"><span style="color: #152016; font-weight: 600">Explore</span><a href="Spotlight.dc.html" style="color: #55604E; text-decoration: none">Spotlight</a><a href="FAQ.dc.html" style="color: #55604E; text-decoration: none">FAQ</a></div>
+<div style="display: flex; flex-direction: column; gap: 11px; min-width: 140px"><span style="color: #152016; font-weight: 600">Company</span><a href="About.dc.html" style="color: #55604E; text-decoration: none">About</a><a href="Enroll.dc.html" style="color: #55604E; text-decoration: none">Contact</a></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #EEF1EA; padding-top: 24px; font-size: 13px; color: #6E7968">
+<span>© 2026 Germination Shares. Figures in product views are samples; firm names are hidden.</span>
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#top" style="color: #6E7968; text-decoration: none">Privacy</a><a href="#top" style="color: #6E7968; text-decoration: none">Terms</a></div>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8370}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { stage: 0 };
+  }
+  renderVals() {
+    const s = this.state;
+    const DG = '#1B3A1E';
+    const base = 'font-family: Inter, system-ui, sans-serif; cursor: pointer; ';
+    const stepDefs = [
+      { title: 'Record', line: 'You record your service and sign it.' },
+      { title: 'Review', line: 'Our AI-enabled software scores it. Our staff approve it.' },
+      { title: 'Count', line: 'Its Shares are added to your record.' }
+    ];
+    const stage = s.stage;
+    const steps = stepDefs.map((d, i) => ({
+      num: String(i + 1), title: d.title, line: d.line, sel: stage === i ? 'true' : 'false',
+      pick: () => this.setState({ stage: i }),
+      style: base + 'display: flex; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 14px; text-align: left; color: #152016; border: 1px solid ' + (stage === i ? '#C9D6BB' : '#EEF1EA') + '; background: ' + (stage === i ? '#FFFFFF' : '#FAFBF8') + '; box-shadow: ' + (stage === i ? '0 10px 30px rgba(21,32,22,.08)' : 'none') + '; transition: all .2s;',
+      numStyle: 'font-size: 18px; width: 38px; height: 38px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: ' + (stage === i ? '#D7DF23' : '#EEF1EA') + '; color: ' + (stage === i ? DG : '#55604E') + ';',
+      arrowStyle: 'font-size: 18px; color: ' + (stage === i ? DG : '#B6C0AE') + '; flex: none;'
+    }));
+    return { steps, stageLine: stepDefs[stage].line, p0: stage === 0, p1: stage === 1, p2: stage === 2 };
+  }
+}
+</script>
+</body>
+</html>
